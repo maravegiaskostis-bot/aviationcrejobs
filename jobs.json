@@ -1,6 +1,26 @@
 {
   "jobs": [
     {
+      "featured": false,
+      "requirements": [
+        "High School Diploma.",
+        "Ability to swim well.",
+        "Normal vision (contact lenses accepted).",
+        "Flexible working in shifts, weekends, and public holidays.",
+        "Flexible to be based at any base of the Company.",
+        "Military obligations fulfilled (if applicable).",
+        "Fluency in Greek and English (verbal and written). Knowledge of additional languages will be considered an asset.",
+        "IT literate (MS Office)."
+      ],
+      "region": "Europe",
+      "logoCode": "SKY",
+      "title": "Cabin Crew Member ",
+      "company": "SKY express",
+      "extraInfo": "Competitive Salary & Allowances.\nContinuous Training & Professional Development.\nTravel benefits on SKY express flights (including a’ grade family members).\nJoin an airline with a strong commitment to safety, reliability, and operational excellence.\nA supportive and collaborative work culture that values innovation and safety.",
+      "category": "cabin",
+      "posted": "11 Dec 2026"
+    },
+    {
       "license": "EASA",
       "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-Captains-for-A320/1353411555/",
       "featured": false,
