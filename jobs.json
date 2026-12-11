@@ -1,6 +1,29 @@
 {
   "jobs": [
     {
+      "license": "EASA",
+      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-Captains-for-A320/1353411555/",
+      "featured": false,
+      "requirements": [
+        "EASA ATPL(A) with a valid Type Rating, in an aircraft with MTOW above 40 tones",
+        "Flying Experience: 5000 hours Total Time on Commercial Air Transport (CAT), in an aircraft with MTOW above 40 tones",
+        "Flying Experience on aircraft with MTOW above 40 tones: 2000 hours as PIC, or flying experience on any AIRBUS FBW aircraft: 1000 hours as PIC",
+        "Minimum ICAO English Language Proficiency: Level 4",
+        "Valid Class 1 Medical Certificate",
+        "Have unrestricted right to live and work in the EU"
+      ],
+      "base": "Athens (ATH),Greec",
+      "region": "Europe",
+      "aircraft": [
+        "A320"
+      ],
+      "logoCode": "AEG",
+      "title": "Non-Type Rated Captains for A320",
+      "company": "Aegean Airlines",
+      "extraInfo": "A working environment where you feel valued and appreciated \nExcellent career and development opportunities within the organization\nPermanent contract with a secure and stable Airline Group, member of Star Alliance\nAttractive remuneration package, with 14 salaries in yearly basis\nPrivate health insurance scheme\nPension scheme\nLoss of license insurance\nEligibility of an annual profitability bonus based on company performance\nIncreased flying allowances by 50% during summer period\nWorldwide staff travel benefits",
+      "category": "pilot"
+    },
+    {
       "license": null,
       "applyUrl": "https://jobs.aegeanair.com/job/Cabin-Crew-Member-%28Based-in-Athens%29/1353551255/",
       "featured": false,
