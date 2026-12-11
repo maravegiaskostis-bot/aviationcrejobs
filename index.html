@@ -240,7 +240,9 @@
             <p class="text-center">Free job board for Pilots, Cabin Crew &amp; Aircraft Maintenance Engineers. Applications are handled by each employer.</p>
             <div class="flex gap-4">
                 <button onclick="openPostJobModal()" class="hover:text-white">Post a Job</button>
-                <!-- Add your privacy policy link here before applying for AdSense -->
+                <a href="/about.html" class="hover:text-white">About</a>
+                <a href="/contact.html" class="hover:text-white">Contact</a>
+                <a href="/privacy.html" class="hover:text-white">Privacy Policy</a>
             </div>
         </div>
     </footer>
@@ -463,6 +465,7 @@
             if (q.has('posted')) showToast('Thanks! Your job was submitted and will be reviewed shortly.');
             if (q.has('subscribed')) showToast("You're subscribed to the weekly job digest.");
             if (q.has('posted') || q.has('subscribed')) history.replaceState(null, '', location.pathname);
+            if (location.hash === '#post') openPostJobModal();
         });
 
         // Admin login links (invite / password reset emails) open the site with a token: send them to the admin panel
