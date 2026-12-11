@@ -41,12 +41,27 @@ collections:
                 multiple: true
                 required: false
                 options:
+                  - { label: "Airbus A220", value: "A220" }
                   - { label: "Airbus A320 Family", value: "A320" }
+                  - { label: "Airbus A330", value: "A330" }
+                  - { label: "Airbus A350", value: "A350" }
+                  - { label: "Airbus A380", value: "A380" }
                   - { label: "Boeing 737 NG / MAX", value: "B737" }
-                  - { label: "Widebody (A350 / B777 / B787)", value: "Widebody" }
-                  - { label: "Regional Jet (Embraer / CRJ)", value: "Embraer" }
-                  - { label: "Turboprop (ATR / Dash 8)", value: "ATR" }
-                  - { label: "Corporate / VIP BizJet", value: "BizJet" }
+                  - { label: "Boeing 747", value: "B747" }
+                  - { label: "Boeing 757 / 767", value: "B767" }
+                  - { label: "Boeing 777", value: "B777" }
+                  - { label: "Boeing 787", value: "B787" }
+                  - { label: "Embraer E-Jets (E170-E195)", value: "Embraer" }
+                  - { label: "Embraer E-Jets E2", value: "E2" }
+                  - { label: "ATR 42 / 72", value: "ATR" }
+                  - { label: "De Havilland Dash 8 / Q400", value: "Dash8" }
+                  - { label: "Bombardier CRJ", value: "CRJ" }
+                  - { label: "Gulfstream", value: "Gulfstream" }
+                  - { label: "Bombardier Global / Challenger", value: "Global" }
+                  - { label: "Dassault Falcon", value: "Falcon" }
+                  - { label: "Other Business Jet", value: "BizJet" }
+                  - { label: "Other Widebody", value: "Widebody" }
+                  - { label: "Helicopter", value: "Helicopter" }
               - label: "Licence / Authority"
                 name: "license"
                 widget: "select"
