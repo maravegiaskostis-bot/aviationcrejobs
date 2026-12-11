@@ -1,0 +1,66 @@
+backend:
+  name: git-gateway
+  branch: main
+
+site_url: https://aviationcrewjobs.com
+display_url: https://aviationcrewjobs.com
+media_folder: "images/uploads"
+
+collections:
+  - name: "site"
+    label: "Jobs"
+    files:
+      - name: "jobs"
+        label: "All Jobs"
+        file: "jobs.json"
+        fields:
+          - label: "Jobs"
+            name: "jobs"
+            widget: "list"
+            add_to_top: true
+            summary: "{{fields.company}} — {{fields.title}} (closes {{fields.closes}})"
+            fields:
+              - { label: "Company / Airline", name: "company", widget: "string" }
+              - { label: "Job title", name: "title", widget: "string" }
+              - { label: "Logo letters (2-3, e.g. AEG)", name: "logoCode", widget: "string" }
+              - label: "Role type"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "Pilot / Flight Crew", value: "pilot" }
+                  - { label: "Cabin Crew", value: "cabin" }
+                  - { label: "Maintenance & Engineering", value: "mechanic" }
+              - { label: "Base / Location", name: "base", widget: "string", hint: "e.g. Athens (ATH), Greece" }
+              - label: "Region"
+                name: "region"
+                widget: "select"
+                options: ["Europe", "Middle East", "North America", "Central Asia", "Asia-Pacific", "Africa"]
+              - label: "Aircraft"
+                name: "aircraft"
+                widget: "select"
+                multiple: true
+                required: false
+                options:
+                  - { label: "Airbus A320 Family", value: "A320" }
+                  - { label: "Boeing 737 NG / MAX", value: "B737" }
+                  - { label: "Widebody (A350 / B777 / B787)", value: "Widebody" }
+                  - { label: "Regional Jet (Embraer / CRJ)", value: "Embraer" }
+                  - { label: "Turboprop (ATR / Dash 8)", value: "ATR" }
+                  - { label: "Corporate / VIP BizJet", value: "BizJet" }
+              - label: "Licence / Authority"
+                name: "license"
+                widget: "select"
+                required: false
+                options: ["EASA", "FAA", "UK CAA", "GCAA"]
+              - { label: "Contract", name: "contract", widget: "string", required: false, hint: "e.g. Full-time, Permanent" }
+              - { label: "Salary", name: "salary", widget: "string", required: false }
+              - { label: "Posted date", name: "posted", widget: "string", hint: "e.g. 11 Dec 2026" }
+              - { label: "Closing date", name: "closes", widget: "string", required: false, hint: "e.g. 31 Dec 2026 — the job hides itself automatically after this date" }
+              - label: "Requirements"
+                name: "requirements"
+                widget: "list"
+                required: false
+                field: { label: "Requirement", name: "item", widget: "string" }
+              - { label: "More info", name: "extraInfo", widget: "text", required: false }
+              - { label: "Apply link (employer's job page)", name: "applyUrl", widget: "string" }
+              - { label: "Featured (pin to top)", name: "featured", widget: "boolean", default: false, required: false }

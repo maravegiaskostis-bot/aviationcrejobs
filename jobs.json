@@ -1,0 +1,127 @@
+{
+  "jobs": [
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Aegean Airlines",
+      "logoCode": "AEG",
+      "title": "Non-Type Rated First Officers (A320 & ATR 42/72)",
+      "base": "Athens (ATH), Greece",
+      "region": "Europe",
+      "aircraft": [
+        "A320",
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "Full-time, Permanent",
+      "salary": "",
+      "posted": "11 Dec 2026",
+      "closes": "31 Dec 2026",
+      "requirements": [
+        "EASA CPL(A) with ATPL(A) theory completed, or EASA ATPL(A)",
+        "Valid multi-engine IR(A), valid until the end of the course",
+        "Minimum 70 hours PIC on aeroplanes",
+        "MCC certificate and Advanced UPRT certificate (FCL.745.A)",
+        "ICAO English Level 4 or higher",
+        "Valid EASA Class 1 Medical",
+        "Unrestricted right to live and work in the EU"
+      ],
+      "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance and staff travel.",
+      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-First-Officers-A320-&-ATR-4272/1345969155/"
+    },
+    {
+      "featured": false,
+      "category": "mechanic",
+      "company": "SKY express",
+      "logoCode": "SKY",
+      "title": "Aircraft Stores Personnel",
+      "base": "Greece",
+      "region": "Europe",
+      "aircraft": [],
+      "license": "",
+      "contract": "",
+      "salary": "",
+      "posted": "11 Dec 2026",
+      "requirements": [],
+      "extraInfo": "Stores and parts role in SKY express maintenance. Full details, base and requirements are on the SKY express application page.",
+      "applyUrl": "https://eforms.skyexpress.aero/eforms/hrtechsp_02/98/",
+      "closes": ""
+    },
+    {
+      "featured": false,
+      "category": "mechanic",
+      "company": "SKY express",
+      "logoCode": "SKY",
+      "title": "Aircraft Engineers — Licensed B1 & Avionics B2",
+      "base": "Greece",
+      "region": "Europe",
+      "aircraft": [
+        "A320",
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "",
+      "salary": "",
+      "posted": "11 Dec 2026",
+      "requirements": [
+        "EASA Part-66 B1 or B2 licence"
+      ],
+      "extraInfo": "SKY express operates Airbus A320 family and ATR aircraft. Full details, base and requirements are on the SKY express application page.",
+      "applyUrl": "https://eforms.skyexpress.aero/eforms/hr_b1_b2/180/",
+      "closes": ""
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Air Astana",
+      "logoCode": "KC",
+      "title": "First Officer — Non-Type Rated",
+      "base": "Almaty (ALA), Kazakhstan",
+      "region": "Central Asia",
+      "aircraft": [],
+      "license": "",
+      "contract": "",
+      "salary": "",
+      "posted": "11 Dec 2026",
+      "closes": "31 Dec 2026",
+      "requirements": [
+        "Current and valid CPL with frozen ATPL",
+        "Minimum 400 total flight hours",
+        "Minimum 200 hours on multi-engine, multi-crew aeroplanes",
+        "Class 1 Medical",
+        "ICAO English Level 4",
+        "Maximum age 45",
+        "Flown a multi-engine, multi-crew aeroplane within the last 6 months (other applicants may be considered based on overall experience)"
+      ],
+      "extraInfo": "Further details are on the Air Astana careers page.",
+      "applyUrl": "https://job.airastana.com/vacancies/detail/b37e4923-2b57-b267-67e4-cf65dbcb655b"
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Marathon Airlines",
+      "logoCode": "MAR",
+      "title": "Captain — Embraer E175/E195",
+      "base": "Athens (ATH), Greece",
+      "region": "Europe",
+      "aircraft": [
+        "Embraer"
+      ],
+      "license": "EASA",
+      "contract": "Full-time",
+      "salary": "",
+      "posted": "11 Dec 2026",
+      "requirements": [
+        "3,000+ total flight hours",
+        "500+ hours on type",
+        "Valid EASA licence",
+        "Valid Class 1 Medical",
+        "No accident or incident history; no criminal record or security restrictions",
+        "Flexible for irregular hours, travel and worldwide operations"
+      ],
+      "extraInfo": "Apply with a cover letter and CV covering your licences, ratings and command/FO experience. Only shortlisted candidates are contacted.",
+      "applyUrl": "https://flymarathon.aero/careers/captain-embraer-e175-e195/",
+      "closes": ""
+    }
+  ]
+}

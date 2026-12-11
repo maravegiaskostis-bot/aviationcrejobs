@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Aviation Crew Jobs — Job Board & Career Ecosystem</title>
+    <meta name="description" content="Aviation Crew Jobs: a free job board for pilots, cabin crew and aircraft maintenance engineers. Browse vacancies and apply directly on each airline's own website.">
+    <meta name="claude:search" content="Aviation Crew Jobs is a free aviation job board for pilots, cabin crew and maintenance engineers. Browse jobs with filters and apply on each employer's own website; employers can submit a job for free. Navy and sky blue design with spaces for Google AdSense ads.">
+
+    <!-- ============================================================
+         GOOGLE ADSENSE: once Google approves your site, paste the
+         script tag they give you on the line below.
+         ============================================================ -->
+
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#163863', 900: '#0f294a', 950: '#091a30' },
+                        skybrand: { 500: '#0284c7', 600: '#0369a1' },
+                        gold: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-navy-900">
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-white shadow-sm">
+                        <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-navy-900">Aviation Crew Jobs</span>
+                </a>
+                <button onclick="openPostJobModal()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                    + Post a Job <span class="hidden sm:inline text-sky-300">(Free)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Welcome hero -->
+        <div class="mb-6 bg-gradient-to-r from-navy-950 via-navy-900 to-sky-900 rounded-2xl p-5 sm:px-8 sm:py-7 text-white shadow-md border border-navy-800 relative overflow-hidden">
+            <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+                <svg class="w-64 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+            </div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Aviation jobs for Pilots, Cabin Crew &amp; Engineers</h1>
+                    <p class="text-sm text-slate-300 mt-1">Browse vacancies in one place, then apply directly on the airline's own website. Free for everyone.</p>
+                </div>
+                <button onclick="openPostJobModal()" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow">
+                    Hiring? Post a Job Free →
+                </button>
+            </div>
+        </div>
+
+        <!-- Search & newsletter -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                <div class="lg:col-span-5 relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+                    <input type="text" id="filter-search" oninput="renderJobs()" placeholder="Search aircraft (A320, B737), airline, base (ATH, DXB)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white">
+                </div>
+                <div class="lg:col-span-3">
+                    <select id="filter-category" onchange="renderJobs()" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <option value="all">All roles (Pilots, Cabin, Tech)</option>
+                        <option value="pilot">Flight Crew (Pilots &amp; Instructors)</option>
+                        <option value="cabin">Cabin Crew</option>
+                        <option value="mechanic">Maintenance &amp; Engineering</option>
+                    </select>
+                </div>
+                <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?subscribed=1" class="lg:col-span-4 flex items-center gap-2 bg-sky-50/80 border border-sky-100 rounded-xl p-1.5">
+                    <input type="hidden" name="form-name" value="newsletter">
+                    <p class="hidden"><label>Leave empty: <input name="bot-field"></label></p>
+                    <input type="email" name="email" required placeholder="Get the weekly job digest..." class="w-full bg-transparent px-2.5 py-1 text-xs sm:text-sm focus:outline-none text-slate-800">
+                    <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3 py-2 rounded-lg whitespace-nowrap transition">Join Free</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Filters -->
+            <aside class="lg:col-span-3 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-navy-900 text-sm uppercase tracking-wider">Filter Vacancies</h3>
+                    <button onclick="resetFilters()" class="text-xs text-sky-600 hover:underline font-medium">Reset</button>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Aircraft / Fleet Type</label>
+                        <select id="filter-aircraft" onchange="renderJobs()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="all">All Aircraft Types</option>
+                            <option value="A320">Airbus A320 Family</option>
+                            <option value="B737">Boeing 737 NG / MAX</option>
+                            <option value="Widebody">Widebody (A350 / B777 / B787)</option>
+                            <option value="Embraer">Regional Jet (Embraer E-Jet / CRJ)</option>
+                            <option value="ATR">Turboprop (ATR / Dash 8)</option>
+                            <option value="BizJet">Corporate / VIP BizJet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">License / Authority</label>
+                        <select id="filter-license" onchange="renderJobs()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="all">All Authorities</option>
+                            <option value="EASA">EASA (Europe)</option>
+                            <option value="FAA">FAA (USA)</option>
+                            <option value="UK CAA">UK CAA</option>
+                            <option value="GCAA">GCAA / ICAO (Middle East)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Region</label>
+                        <select id="filter-region" onchange="renderJobs()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="all">All Regions</option>
+                            <option value="Europe">Europe</option>
+                            <option value="Middle East">Middle East</option>
+                            <option value="North America">North America</option>
+                            <option value="Central Asia">Central Asia</option>
+                            <option value="Asia-Pacific">Asia-Pacific</option>
+                            <option value="Africa">Africa</option>
+                        </select>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-navy-900 block mb-1">How applying works</strong>
+                            Click <em>Apply</em> on any job and you'll go straight to the employer's own careers page to apply.
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Job feed -->
+            <section class="lg:col-span-6 space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-base font-bold text-navy-900">
+                        Active Vacancies <span id="job-count-badge" class="ml-1.5 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+                    </h2>
+                    <span class="text-xs text-slate-500">★ Featured roles appear first</span>
+                </div>
+                <div id="job-listings-container" class="space-y-3.5"></div>
+            </section>
+
+            <!-- Right column: ads -->
+            <aside class="lg:col-span-3 space-y-5 lg:sticky lg:top-20">
+                <!-- GOOGLE ADSENSE SIDEBAR SLOT: replace the placeholder box inside with your AdSense ad unit code -->
+                <div class="ad-slot bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center">
+                    <span class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Advertisement</span>
+                    <div class="bg-slate-50 rounded-xl min-h-[250px] flex items-center justify-center border border-slate-100">
+                        <span class="text-xs text-slate-400">Ad space (300×250)</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-b from-navy-900 to-navy-950 rounded-2xl p-5 text-white text-center border border-navy-800">
+                    <h4 class="font-bold text-base mb-1.5">Recruiting aviation staff?</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">List your vacancy for free and reach pilots, cabin crew and engineers.</p>
+                    <button onclick="openPostJobModal()" class="w-full bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">Post a Job Free</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Job detail modal -->
+    <div id="job-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeJobModal()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
+            <button onclick="closeJobModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            <div id="job-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Post a Job modal (free; submissions arrive in your Netlify dashboard under Forms) -->
+    <div id="postjob-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closePostJobModal()">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
+            <button onclick="closePostJobModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-sky-600">Post a Job — Free</span>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-1">Submit your vacancy</h3>
+            <p class="text-xs text-slate-500 mb-4">We review every submission and publish it within 1–2 working days.</p>
+
+            <form name="post-job" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?posted=1" class="space-y-3 text-sm">
+                <input type="hidden" name="form-name" value="post-job">
+                <p class="hidden"><label>Leave empty: <input name="bot-field"></label></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Company / Airline *</label>
+                        <input name="company" required class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Job title *</label>
+                        <input name="title" required placeholder="e.g. A320 First Officer" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Role type</label>
+                        <select name="category" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl">
+                            <option>Pilot</option><option>Cabin Crew</option><option>Maintenance / Engineering</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Base / Location *</label>
+                        <input name="base" required placeholder="e.g. Athens (ATH)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Link to apply (your careers page) *</label>
+                    <input name="apply_url" type="url" required placeholder="https://..." class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Requirements &amp; details</label>
+                    <textarea name="details" rows="4" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Your contact email *</label>
+                    <input name="email" type="email" required class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl">
+                </div>
+                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl transition">Submit Job for Free</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-navy-900 mt-16 py-10 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2 text-white font-bold text-sm">
+                <span class="text-sky-400">✈</span> Aviation Crew Jobs
+            </div>
+            <p class="text-center">Free job board for Pilots, Cabin Crew &amp; Aircraft Maintenance Engineers. Applications are handled by each employer.</p>
+            <div class="flex gap-4">
+                <button onclick="openPostJobModal()" class="hover:text-white">Post a Job</button>
+                <!-- Add your privacy policy link here before applying for AdSense -->
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Jobs are loaded from jobs.json, which you edit in the admin panel at /admin
+        let JOBS_DATA = [];
+
+        // Hide jobs whose closing date has passed (dates like "31 Dec 2026")
+        const MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+        function parseDate(str) {
+            const m = String(str || '').trim().match(/^(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4})$/);
+            if (!m || MONTHS[m[2].toLowerCase()] === undefined) return null;
+            return new Date(+m[3], MONTHS[m[2].toLowerCase()], +m[1], 23, 59, 59);
+        }
+        function isOpen(job) {
+            const d = parseDate(job.closes);
+            return !d || d >= new Date();
+        }
+
+        async function loadJobs() {
+            const container = document.getElementById('job-listings-container');
+            try {
+                const res = await fetch('jobs.json?v=' + Date.now());
+                const data = await res.json();
+                JOBS_DATA = (data.jobs || []).filter(isOpen);
+            } catch (e) {
+                container.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-sm text-slate-500">Jobs could not be loaded. Please refresh the page.</div>';
+                return;
+            }
+            renderJobs();
+        }
+
+        const catLabelOf = c => c === 'pilot' ? 'Flight Crew' : c === 'cabin' ? 'Cabin Crew' : 'Maintenance';
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+        function applyLink(job, big) {
+            const cls = big
+                ? 'block w-full text-center bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm py-3 rounded-xl shadow transition'
+                : 'inline-flex items-center gap-1 bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition';
+            return `<a href="${esc(job.applyUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="${cls}">Apply on ${esc(job.company)}'s site ↗</a>`;
+        }
+
+        function renderJobs() {
+            const search = document.getElementById('filter-search').value.toLowerCase().trim();
+            const cat = document.getElementById('filter-category').value;
+            const aircraft = document.getElementById('filter-aircraft').value;
+            const license = document.getElementById('filter-license').value;
+            const region = document.getElementById('filter-region').value;
+
+            const filtered = JOBS_DATA.map((j, i) => ({ ...j, _i: i })).filter(job => {
+                if (cat !== 'all' && job.category !== cat) return false;
+                if (aircraft !== 'all' && ![].concat(job.aircraft).includes(aircraft)) return false;
+                if (license !== 'all' && job.license !== license) return false;
+                if (region !== 'all' && job.region !== region) return false;
+                if (search) {
+                    const hay = `${job.title} ${job.company} ${job.base} ${[].concat(job.aircraft).join(' ')} ${job.license}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+            filtered.sort((a, b) => (b.featured === a.featured) ? 0 : b.featured ? 1 : -1);
+
+            document.getElementById('job-count-badge').textContent = filtered.length;
+            const container = document.getElementById('job-listings-container');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+                        <p class="font-bold text-navy-900 mb-1">No matching vacancies found</p>
+                        <p class="text-xs text-slate-500 mb-4">Try clearing one of your filters.</p>
+                        <button onclick="resetFilters()" class="bg-sky-600 text-white text-xs font-semibold px-4 py-2 rounded-xl">Reset All Filters</button>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((job, index) => {
+                const cardBorder = job.featured
+                    ? 'border-2 border-amber-400 bg-gradient-to-r from-amber-50/40 via-white to-white shadow-md'
+                    : 'border border-slate-200 bg-white hover:border-sky-300 shadow-sm';
+                const featBadge = job.featured ? `<span class="inline-flex items-center gap-1 bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">★ Featured</span>` : '';
+                const sampleBadge = job.sample ? `<span class="bg-rose-100 text-rose-700 text-[10px] font-bold uppercase px-2 py-0.5 rounded">Sample</span>` : '';
+                const salary = job.salary ? `<span class="bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded-md font-semibold">${esc(job.salary)}</span>` : '';
+
+                html += `
+                <article onclick="openJobModal(${job._i})" class="${cardBorder} rounded-2xl p-4 sm:p-5 transition cursor-pointer">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl ${job.featured ? 'bg-navy-900 text-amber-400' : 'bg-slate-100 text-navy-900'} font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200">${esc(job.logoCode)}</div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                ${featBadge}${sampleBadge}
+                                <span class="text-xs font-semibold text-sky-700">${esc(job.company)}</span>
+                                <span class="text-slate-300">•</span>
+                                <span class="text-[11px] font-medium text-slate-500">${catLabelOf(job.category)}</span>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base leading-snug">${esc(job.title)}</h3>
+                            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-600">
+                                <span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">📍 ${esc(job.base)}</span>
+                                ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">✈ ${esc([].concat(job.aircraft).join(' / '))}</span>` : ''}
+                                ${job.license ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">${esc(job.license)}</span>` : ''}
+                                ${salary}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-400">${job.contract ? esc(job.contract) + ' • ' : ''}Posted ${esc(job.posted)}${job.closes ? ' • Closes ' + esc(job.closes) : ''}</span>
+                        ${applyLink(job, false)}
+                    </div>
+                </article>`;
+
+                // Mobile in-feed ad slot after the 3rd job (GOOGLE ADSENSE: replace placeholder with an in-feed ad unit)
+                if (index === 2) {
+                    html += `
+                    <div class="ad-slot lg:hidden bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center">
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Advertisement</span>
+                        <div class="bg-slate-50 rounded-xl min-h-[100px] flex items-center justify-center border border-slate-100">
+                            <span class="text-xs text-slate-400">Ad space</span>
+                        </div>
+                    </div>`;
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        function resetFilters() {
+            ['filter-category', 'filter-aircraft', 'filter-license', 'filter-region'].forEach(id => document.getElementById(id).value = 'all');
+            document.getElementById('filter-search').value = '';
+            renderJobs();
+        }
+
+        function openJobModal(i) {
+            const job = JOBS_DATA[i];
+            if (!job) return;
+            document.getElementById('job-modal-body').innerHTML = `
+                <div class="flex items-center gap-2 mb-2">
+                    ${job.featured ? '<span class="bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded">★ Featured</span>' : ''}
+                    <span class="text-xs font-bold text-sky-700">${esc(job.company)}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mb-2 pr-8">${esc(job.title)}</h2>
+                <div class="flex flex-wrap gap-2 text-xs text-slate-600 mb-4 pb-4 border-b border-slate-100">
+                    <span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">📍 ${esc(job.base)}</span>
+                    ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✈ ${esc([].concat(job.aircraft).join(' / '))}</span>` : ''}
+                    ${job.license ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">${esc(job.license)}</span>` : ''}
+                    ${job.contract ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">${esc(job.contract)}</span>` : ''}
+                    ${job.closes ? `<span class="bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg font-semibold">Closes ${esc(job.closes)}</span>` : ''}
+                    ${job.salary ? `<span class="bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg font-bold">${esc(job.salary)}</span>` : ''}
+                </div>
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+                    ${job.requirements && job.requirements.length ? `
+                    <div>
+                        <h4 class="font-bold text-navy-900 mb-1.5">Requirements</h4>
+                        <ul class="list-disc pl-5 space-y-1">${job.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+                    </div>` : ''}
+                    ${job.extraInfo ? `<div><h4 class="font-bold text-navy-900 mb-1">More info</h4><p class="text-slate-600">${esc(job.extraInfo)}</p></div>` : ''}
+                </div>
+                <div class="mt-5">
+                    ${applyLink(job, true)}
+                    <p class="text-[11px] text-slate-400 text-center mt-2">You'll apply on the employer's own website.</p>
+                </div>`;
+            document.getElementById('job-modal').classList.remove('hidden');
+        }
+        function closeJobModal() { document.getElementById('job-modal').classList.add('hidden'); }
+        function openPostJobModal() { document.getElementById('postjob-modal').classList.remove('hidden'); }
+        function closePostJobModal() { document.getElementById('postjob-modal').classList.add('hidden'); }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-navy-900 border-l-4 border-emerald-400 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium pointer-events-auto transition duration-300';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadJobs();
+            const q = new URLSearchParams(location.search);
+            if (q.has('posted')) showToast('Thanks! Your job was submitted and will be reviewed shortly.');
+            if (q.has('subscribed')) showToast("You're subscribed to the weekly job digest.");
+            if (q.has('posted') || q.has('subscribed')) history.replaceState(null, '', location.pathname);
+        });
+
+        // Admin login links (invite / password reset emails) open the site with a token: send them to the admin panel
+        if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+            const sc = document.createElement('script');
+            sc.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+            sc.onload = () => {
+                netlifyIdentity.on('login', () => { location.href = '/admin/'; });
+            };
+            document.head.appendChild(sc);
+        }
+    </script>
+</body>
+</html>
