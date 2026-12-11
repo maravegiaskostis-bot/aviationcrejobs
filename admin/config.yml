@@ -30,6 +30,9 @@ collections:
                   - { label: "Pilot / Flight Crew", value: "pilot" }
                   - { label: "Cabin Crew", value: "cabin" }
                   - { label: "Maintenance & Engineering", value: "mechanic" }
+                  - { label: "Operations Control (OCC)", value: "occ" }
+                  - { label: "Administrative & Office", value: "administrative" }
+                  - { label: "Other", value: "other" }
               - { label: "Base / Location", name: "base", widget: "string", hint: "e.g. Athens (ATH), Greece" }
               - label: "Region"
                 name: "region"
