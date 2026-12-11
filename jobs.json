@@ -1,6 +1,24 @@
 {
   "jobs": [
     {
+      "license": null,
+      "applyUrl": "https://jobs.aegeanair.com/job/Cabin-Crew-Member-%28Based-in-Athens%29/1353551255/",
+      "featured": false,
+      "requirements": [
+        "High school graduate",
+        "Fluency in English (written and spoken)",
+        "Additional language knowledge (either French, Russian, Italian or German) is an asset"
+      ],
+      "base": "Athens (ATH),Greece",
+      "region": "Europe",
+      "logoCode": "AEG",
+      "title": "Cabin Crew Member",
+      "company": "Aegean Airlines",
+      "extraInfo": "Your application shall contain your CV including a recent passport photo.\n\nAll applications will be treated as strictly confidential. Please note that only shortlisted candidates will be contacted.",
+      "category": "cabin",
+      "posted": "11 Dec 2026"
+    },
+    {
       "license": "EASA",
       "applyUrl": "https://jobs.aegeanair.com/job/Cabin-Crew-Member-%28based-in-Larnaca%29/1366097155/",
       "featured": false,
@@ -43,7 +61,7 @@
       "logoCode": "AEG",
       "title": "Type Rated Captains for A320",
       "closes": "31 Dec 2026",
-      "company": "AEGEAN AIRLINES",
+      "company": "Aegean Airlines",
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance and staff travel.",
       "category": "pilot",
       "posted": "11 Dec 2026"
