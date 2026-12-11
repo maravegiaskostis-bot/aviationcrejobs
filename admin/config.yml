@@ -1,6 +1,7 @@
 backend:
   name: github
   branch: main
+  repo: maravegiaskostis bot
 
 site_url: https://aviationcrewjobs.com
 display_url: https://aviationcrewjobs.com
