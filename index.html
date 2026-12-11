@@ -109,12 +109,6 @@
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Aircraft / Fleet Type</label>
                         <select id="filter-aircraft" onchange="renderJobs()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="all">All Aircraft Types</option>
-                            <option value="A320">Airbus A320 Family</option>
-                            <option value="B737">Boeing 737 NG / MAX</option>
-                            <option value="Widebody">Widebody (A350 / B777 / B787)</option>
-                            <option value="Embraer">Regional Jet (Embraer E-Jet / CRJ)</option>
-                            <option value="ATR">Turboprop (ATR / Dash 8)</option>
-                            <option value="BizJet">Corporate / VIP BizJet</option>
                         </select>
                     </div>
                     <div>
@@ -249,6 +243,46 @@
     </footer>
 
     <script>
+        // Aircraft types grouped by manufacturer. The codes (left) must match the admin panel list.
+        const AIRCRAFT_GROUPS = [
+            ['Airbus', [['A220','A220'], ['A320','A320 Family (A319/A320/A321)'], ['A330','A330'], ['A350','A350'], ['A380','A380']]],
+            ['Boeing', [['B737','737 NG / MAX'], ['B747','747'], ['B767','757 / 767'], ['B777','777'], ['B787','787 Dreamliner']]],
+            ['Embraer', [['Embraer','E-Jets (E170–E195)'], ['E2','E-Jets E2']]],
+            ['Turboprops', [['ATR','ATR 42 / 72'], ['Dash8','De Havilland Dash 8 / Q400']]],
+            ['Bombardier', [['CRJ','CRJ Series']]],
+            ['Business Jets', [['Gulfstream','Gulfstream'], ['Global','Bombardier Global / Challenger'], ['Falcon','Dassault Falcon'], ['BizJet','Other Business Jet']]],
+            ['Other', [['Widebody','Other Widebody'], ['Helicopter','Helicopter']]]
+        ];
+        const AIRCRAFT_LABEL = {};
+        AIRCRAFT_GROUPS.forEach(([g, types]) => types.forEach(([code, label]) => {
+            AIRCRAFT_LABEL[code] = (g === 'Airbus' || g === 'Boeing' || g === 'Embraer') && !label.startsWith(g) ? g + ' ' + label : label;
+        }));
+        function buildAircraftFilter() {
+            const sel = document.getElementById('filter-aircraft');
+            AIRCRAFT_GROUPS.forEach(([g, types]) => {
+                const og = document.createElement('optgroup');
+                og.label = g;
+                const all = document.createElement('option');
+                all.value = 'group:' + g; all.textContent = 'All ' + g;
+                og.appendChild(all);
+                types.forEach(([code, label]) => {
+                    const o = document.createElement('option');
+                    o.value = code; o.textContent = label;
+                    og.appendChild(o);
+                });
+                sel.appendChild(og);
+            });
+        }
+        function aircraftMatches(job, filter) {
+            const list = [].concat(job.aircraft || []);
+            if (filter.startsWith('group:')) {
+                const grp = AIRCRAFT_GROUPS.find(([g]) => g === filter.slice(6));
+                return grp ? list.some(a => grp[1].some(([c]) => c === a)) : false;
+            }
+            return list.includes(filter);
+        }
+        const aircraftText = job => [].concat(job.aircraft || []).map(a => AIRCRAFT_LABEL[a] || a).join(' / ');
+
         // Jobs are loaded from jobs.json, which you edit in the admin panel at /admin
         let JOBS_DATA = [];
 
@@ -296,11 +330,11 @@
 
             const filtered = JOBS_DATA.map((j, i) => ({ ...j, _i: i })).filter(job => {
                 if (cat !== 'all' && job.category !== cat) return false;
-                if (aircraft !== 'all' && ![].concat(job.aircraft).includes(aircraft)) return false;
+                if (aircraft !== 'all' && !aircraftMatches(job, aircraft)) return false;
                 if (license !== 'all' && job.license !== license) return false;
                 if (region !== 'all' && job.region !== region) return false;
                 if (search) {
-                    const hay = `${job.title} ${job.company} ${job.base} ${[].concat(job.aircraft).join(' ')} ${job.license}`.toLowerCase();
+                    const hay = `${job.title} ${job.company} ${job.base} ${aircraftText(job)} ${job.license}`.toLowerCase();
                     if (!hay.includes(search)) return false;
                 }
                 return true;
@@ -343,7 +377,7 @@
                             <h3 class="font-bold text-navy-900 text-base leading-snug">${esc(job.title)}</h3>
                             <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-600">
                                 <span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">📍 ${esc(job.base)}</span>
-                                ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">✈ ${esc([].concat(job.aircraft).join(' / '))}</span>` : ''}
+                                ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">✈ ${esc(aircraftText(job))}</span>` : ''}
                                 ${job.license ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">${esc(job.license)}</span>` : ''}
                                 ${salary}
                             </div>
@@ -386,7 +420,7 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mb-2 pr-8">${esc(job.title)}</h2>
                 <div class="flex flex-wrap gap-2 text-xs text-slate-600 mb-4 pb-4 border-b border-slate-100">
                     <span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">📍 ${esc(job.base)}</span>
-                    ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✈ ${esc([].concat(job.aircraft).join(' / '))}</span>` : ''}
+                    ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✈ ${esc(aircraftText(job))}</span>` : ''}
                     ${job.license ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">${esc(job.license)}</span>` : ''}
                     ${job.contract ? `<span class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">${esc(job.contract)}</span>` : ''}
                     ${job.closes ? `<span class="bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg font-semibold">Closes ${esc(job.closes)}</span>` : ''}
@@ -420,6 +454,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            buildAircraftFilter();
             loadJobs();
             const q = new URLSearchParams(location.search);
             if (q.has('posted')) showToast('Thanks! Your job was submitted and will be reviewed shortly.');
