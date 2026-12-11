@@ -1,5 +1,5 @@
 backend:
-  name: git-hub
+  name: github
   branch: main
 
 site_url: https://aviationcrewjobs.com
