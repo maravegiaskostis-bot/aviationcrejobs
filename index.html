@@ -56,7 +56,7 @@
                     <span class="text-lg sm:text-xl font-extrabold tracking-tight text-navy-900">Aviation Crew Jobs</span>
                 </a>
                 <div class="flex items-center gap-2">
-                    <a href="/airline.html" class="text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition">Login</a>
+                    <a id="login-btn" href="/airline.html" class="text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition">Login</a>
                     <button onclick="openPostJobModal()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition">
                         + Post a Job <span class="hidden sm:inline text-sky-300">(Free)</span>
                     </button>
@@ -343,6 +343,40 @@
         const catLabelOf = c => ({ pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance', occ: 'Operations Control (OCC)', administrative: 'Administrative', other: 'Other' })[c] || 'Other';
         const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
+        // ---------- Saved jobs (job seeker accounts) ----------
+        let SESSION = null; const SAVED = new Set();
+        async function initAccount() {
+            const sb = window.getSupabase && window.getSupabase();
+            if (!sb) return;
+            const { data: { session } } = await sb.auth.getSession();
+            SESSION = session;
+            if (!session) return;
+            document.getElementById('login-btn').textContent = 'My account';
+            const { data } = await sb.from('saved_jobs').select('job_key');
+            (data || []).forEach(r => SAVED.add(r.job_key));
+            renderJobs();
+        }
+        function saveBtn(job, big) {
+            const on = SAVED.has(window.ACJ.jobKey(job));
+            const cls = big ? 'w-full mt-2 text-sm py-2.5' : 'text-xs px-3 py-2';
+            return `<button onclick="event.stopPropagation(); toggleSave(${job._i})" class="${cls} rounded-xl font-semibold border transition ${on ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">${on ? '★ Saved' : '☆ Save'}</button>`;
+        }
+        async function toggleSave(i) {
+            const job = JOBS_DATA[i]; if (!job) return;
+            if (!SESSION) { location.href = '/airline.html?next=/&msg=save'; return; }
+            const sb = window.getSupabase(); const key = window.ACJ.jobKey(job);
+            if (SAVED.has(key)) {
+                const { error } = await sb.from('saved_jobs').delete().eq('job_key', key);
+                if (!error) { SAVED.delete(key); showToast('Removed from saved jobs.'); }
+            } else {
+                const { error } = await sb.from('saved_jobs').insert({ job_key: key, job: window.ACJ.snapshot(job) });
+                if (!error) { SAVED.add(key); showToast('Saved — find it under My account.'); }
+                else showToast('Could not save this job. Please try again.');
+            }
+            renderJobs();
+            if (!document.getElementById('job-modal').classList.contains('hidden')) openJobModal(i);
+        }
+
         function applyLink(job, big) {
             const cls = big
                 ? 'block w-full text-center bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm py-3 rounded-xl shadow transition'
@@ -414,7 +448,7 @@
                     </div>
                     <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                         <span class="text-[11px] text-slate-400">${job.contract ? esc(job.contract) + ' • ' : ''}Posted ${esc(job.posted)}${job.closes ? ' • Closes ' + esc(job.closes) : ''}</span>
-                        ${applyLink(job, false)}
+                        <div class="flex items-center gap-2 shrink-0">${saveBtn(job, false)}${applyLink(job, false)}</div>
                     </div>
                 </article>`;
 
@@ -465,6 +499,7 @@
                 </div>
                 <div class="mt-5">
                     ${applyLink(job, true)}
+                    ${saveBtn({ ...job, _i: i }, true)}
                     <p class="text-[11px] text-slate-400 text-center mt-2">You'll apply on the employer's own website.</p>
                 </div>`;
             document.getElementById('job-modal').classList.remove('hidden');
@@ -507,7 +542,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             buildAircraftFilter();
-            loadJobs();
+            loadJobs().then(initAccount);
             const q = new URLSearchParams(location.search);
             if (q.has('posted')) showToast('Thanks! Your job was submitted and will be reviewed shortly.');
             if (q.has('subscribed')) showToast("You're subscribed to the weekly job digest.");

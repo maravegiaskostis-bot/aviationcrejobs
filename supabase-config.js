@@ -34,11 +34,16 @@ window.ACJ = {
         if (isNaN(d)) return '';
         return d.getDate() + ' ' + window.ACJ.MONTHS[d.getMonth()] + ' ' + d.getFullYear();
     },
+    // A stable key for saving a job
+    jobKey: function (job) { return job.id || ('url:' + job.applyUrl + '|' + job.title); },
+    snapshot: function (job) {
+        return { title: job.title, company: job.company, base: job.base, applyUrl: job.applyUrl, closes: job.closes || '' };
+    },
     // Convert an airline_jobs row (with airlines joined) into the site's job format
     toSiteJob: function (r) {
         const a = r.airlines || {};
         return {
-            featured: !!r.featured, category: r.category, company: a.name || '', logoCode: a.logo_code || '',
+            id: 'aj:' + r.id, featured: !!r.featured, category: r.category, company: a.name || '', logoCode: a.logo_code || '',
             companySlug: a.slug || '', title: r.title, base: r.base, region: r.region,
             aircraft: r.aircraft || [], license: r.license || '', contract: r.contract || '', salary: r.salary || '',
             posted: window.ACJ.fmtDate(r.created_at), closes: window.ACJ.fmtDate(r.closes),
