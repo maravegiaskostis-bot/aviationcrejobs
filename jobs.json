@@ -2112,6 +2112,246 @@
         "Available to start an A320 type rating course in February 2027"
       ],
       "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17124"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "cabin",
+      "company": "Virgin Australia",
+      "logoCode": "VA",
+      "title": "Cabin Crew – Sydney, Melbourne, Brisbane, Adelaide & Perth",
+      "base": "Sydney, Melbourne, Brisbane, Adelaide or Perth, Australia",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "B737"
+      ],
+      "license": "CASA",
+      "contract": "Full-time",
+      "requirements": [
+        "Aged 18 or over",
+        "Australian citizen or permanent resident",
+        "At least 3 years of customer service experience",
+        "Passport with at least 18 months' validity",
+        "RSA certificate and current Australian First Aid & CPR (or able to obtain quickly)",
+        "Able to work a 24/7 rotating roster and reach 180 cm"
+      ],
+      "extraInfo": "Separate listings for each base; this link opens the Sydney one. Customer service, hospitality, retail, nursing or hotel backgrounds are welcome.",
+      "applyUrl": "https://careers.virginaustralia.com/jobs/cabin-crew-sydney-nsw-australia"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "mechanic",
+      "company": "Virgin Australia",
+      "logoCode": "VA",
+      "title": "Aircraft Maintenance Engineer",
+      "base": "Australia-wide (incl. Sydney)",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "B737"
+      ],
+      "license": "CASA",
+      "contract": "Full-time",
+      "requirements": [
+        "Experience in aircraft line and heavy maintenance",
+        "Certificate IV in Aeroskills or equivalent experience",
+        "Understanding of flight operations, flight safety and airworthiness",
+        "Strong teamwork and problem-solving skills"
+      ],
+      "extraInfo": "",
+      "applyUrl": "https://careers.virginaustralia.com/jobs/aircraft-maintenance-engineer-australia-wide-australia-sydney-nsw"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "pilot",
+      "company": "Peach Aviation",
+      "logoCode": "MM",
+      "title": "A320 Captain – Non-JCAB Licence Holders (TR & NTR)",
+      "base": "Osaka (KIX) or Tokyo, Japan",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "ICAO",
+      "contract": "Full-time, Permanent",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ],
+      "requirements": [
+        "Valid ICAO ATPL with A320 or other jet type rating",
+        "4,000 hrs total in commercial airlines",
+        "1,500 hrs PIC on commercial jets",
+        "Valid ICAO Class 1 medical",
+        "Aviation English Level 4 or above"
+      ],
+      "extraInfo": "Peach is an all-A320 low-cost airline in the ANA group. Register through the Apply button; document requirements are sent after registration. Includes conversion to a JCAB licence.",
+      "applyUrl": "https://www.flypeach.com/en/fm/recruting/how_to_apply_for_a_position"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "pilot",
+      "company": "Peach Aviation",
+      "logoCode": "MM",
+      "title": "A320 Captain – JCAB Licence Holders (TR & NTR)",
+      "base": "Osaka (KIX) or Tokyo, Japan",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "JCAB",
+      "contract": "Full-time, Permanent",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ],
+      "requirements": [
+        "Valid JCAB ATPL with A320 or other type rating",
+        "500 hrs PIC with a Japan-based commercial airline",
+        "Aviation English Level 4 or above",
+        "Valid JCAB Class 1 medical"
+      ],
+      "extraInfo": "",
+      "applyUrl": "https://www.flypeach.com/en/fm/recruting/how_to_apply_for_a_position"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "pilot",
+      "company": "Jetstar Japan",
+      "logoCode": "GK",
+      "title": "A320/A321 Captain – Non-JCAB Licence Holders",
+      "base": "Japan (Narita / Kansai)",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "ICAO",
+      "contract": "Full-time",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ],
+      "requirements": [
+        "Valid ICAO ATPL with A320 family type rating",
+        "Valid ICAO Class 1 medical, meeting the JCAB Class 1 standard",
+        "ICAO English Level 5",
+        "4,000 hrs total incl. 3,000 hrs on jets",
+        "1,000 hrs PIC on jets and 500 hrs on the A320 family"
+      ],
+      "extraInfo": "",
+      "applyUrl": "https://career-jp.jetstar.com/en/pilots-and-flight-operations/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "pilot",
+      "company": "Jetstar Japan",
+      "logoCode": "GK",
+      "title": "A320/A321 Captain – JCAB Licence Holders",
+      "base": "Japan (Narita / Kansai)",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "JCAB",
+      "contract": "Full-time",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ],
+      "requirements": [
+        "Valid JCAB ATPL",
+        "ICAO English Level 5",
+        "4,000 hrs total incl. 3,000 hrs on jets",
+        "700 hrs PIC on jet airline aircraft preferred",
+        "Experience on aircraft over 30,000 kg in Japanese operations"
+      ],
+      "extraInfo": "",
+      "applyUrl": "https://career-jp.jetstar.com/en/pilots-and-flight-operations/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "pilot",
+      "company": "Singapore Airlines",
+      "logoCode": "SQ",
+      "title": "Direct Entry First Officer",
+      "base": "Singapore (SIN)",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "Widebody"
+      ],
+      "license": "CAAS",
+      "contract": "Full-time",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ],
+      "requirements": [
+        "ATPL, CPL/MEIR with frozen ATPL, or MPL recognised or validatable by CAAS",
+        "Class 1 medical recognised or validatable by CAAS",
+        "1,500 multi-crew hrs on jets over 20 t MTOW (700+ may be shortlisted on merit)",
+        "ICAO English Level 5 or above",
+        "Minimum height 1.58 m"
+      ],
+      "extraInfo": "Singapore Airlines recruits directly and does not use third-party agencies for pilot hiring. Apply only through the official SIA careers page.",
+      "applyUrl": "https://www.singaporeair.com/en_UK/sg/careers/cadet-pilots-career/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "category": "pilot",
+      "company": "Cathay Pacific",
+      "logoCode": "CX",
+      "title": "Cadet Pilot Programme",
+      "base": "Hong Kong (HKG)",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "Widebody"
+      ],
+      "license": "CAD HK",
+      "contract": "Sponsored training, ~80 weeks",
+      "rank": [],
+      "typeRating": [],
+      "requirements": [
+        "Right to live and work in Hong Kong or the Chinese Mainland (IANG / TTPS eligible welcome)",
+        "Meet Cathay's minimum English test scores (listed on the application page)",
+        "Physically fit for an HKCAD Class 1 medical"
+      ],
+      "extraInfo": "Sponsored ~80-week training programme, open year-round. Graduates join Cathay in Hong Kong as Second Officers.",
+      "applyUrl": "https://careers.cathaypacific.com/en/careers/our-teams/pilot"
     }
   ]
 }

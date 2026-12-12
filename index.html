@@ -41,6 +41,8 @@
             }
         }
     </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-navy-900">
 
@@ -188,7 +190,11 @@
                 <div class="flex items-center justify-between px-1">
                     <h2 id="vacancies-heading" class="text-base font-bold text-navy-900">Active Vacancies <span id="job-count-badge" class="ml-1.5 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
                     </h2>
-                    <span class="text-xs text-slate-500">★ Featured roles appear first</span>
+                    <button id="map-toggle" type="button" onclick="toggleMap()" class="text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-100 hover:bg-sky-100 px-3 py-1.5 rounded-lg transition">🗺 Hide map</button>
+                </div>
+                <div id="map-wrap" class="bg-white rounded-2xl border border-slate-200 p-2 shadow-sm">
+                    <div id="jobs-map" class="w-full rounded-xl overflow-hidden" style="height:340px;z-index:0"></div>
+                    <p class="text-[11px] text-slate-500 px-1 pt-1.5">Zoom and drag the map, then click a bubble to see the jobs there. It follows your filters. <span id="map-note"></span></p>
                 </div>
                 <div id="job-listings-container" class="space-y-3.5"></div>
             </section>
@@ -438,6 +444,92 @@
             return r;
         }
 
+        // ---------- World map of jobs (Leaflet + OpenStreetMap) ----------
+        const AIRPORTS = {
+            ATH:[37.94,23.94],AUH:[24.43,54.65],ALA:[43.35,77.04],AMS:[52.31,4.76],BEG:[44.82,20.29],CPH:[55.62,12.65],
+            DXB:[25.25,55.36],FLR:[43.81,11.2],VCE:[45.5,12.35],HKG:[22.31,113.92],KIX:[34.43,135.24],NRT:[35.77,140.39],
+            HND:[35.55,139.78],KUN:[54.96,24.08],LCA:[34.88,33.62],LCY:[51.5,0.05],LGW:[51.15,-0.19],LHR:[51.47,-0.45],
+            LTN:[51.87,-0.37],STN:[51.89,0.26],MAN:[53.35,-2.27],PMI:[39.55,2.74],RUH:[24.96,46.7],SIN:[1.36,103.99],
+            ARN:[59.65,17.92],TIA:[41.41,19.72],VIE:[48.11,16.57],ZAD:[44.11,15.35],ZAG:[45.74,16.07],BCN:[41.3,2.08],
+            FRA:[50.04,8.56],MUC:[48.35,11.79],DUS:[51.29,6.77],CGN:[50.87,7.14],OSL:[60.19,11.1],BGO:[60.29,5.22],
+            SYD:[-33.94,151.18],MEL:[-37.67,144.84],BNE:[-27.38,153.12],ADL:[-34.95,138.53],PER:[-31.94,115.97],
+            AKL:[-37.01,174.79],BKK:[13.69,100.75],KUL:[2.75,101.71],DEL:[28.56,77.1],BOM:[19.09,72.87],ICN:[37.46,126.44],
+            DOH:[25.27,51.61],JED:[21.68,39.16],IST:[41.26,28.74],LIS:[38.77,-9.13],MAD:[40.49,-3.57],FCO:[41.8,12.25],
+            MXP:[45.63,8.72],CDG:[49.01,2.55],DUB:[53.43,-6.27],WAW:[52.17,20.97],BUD:[47.44,19.26],OTP:[44.57,26.08],
+            JFK:[40.64,-73.78],LAX:[33.94,-118.41],YYZ:[43.68,-79.63]
+        };
+        const PLACES = [
+            [/glyfada|athens/i,'ATH'],[/greece/i,'ATH'],[/barcelona|viladecans/i,'BCN'],[/rostock/i,[53.92,12.28]],
+            [/copenhagen/i,'CPH'],[/oslo/i,'OSL'],[/bergen/i,'BGO'],[/stockholm/i,'ARN'],[/sydney/i,'SYD'],[/melbourne/i,'MEL'],
+            [/brisbane/i,'BNE'],[/adelaide/i,'ADL'],[/perth/i,'PER'],[/narita/i,'NRT'],[/kansai|osaka/i,'KIX'],[/tokyo/i,'HND'],
+            [/hong kong/i,'HKG'],[/singapore/i,'SIN'],[/bangkok|thailand/i,'BKK'],[/kuala lumpur|malaysia/i,'KUL'],
+            [/riyadh/i,'RUH'],[/dubai/i,'DXB'],[/abu dhabi/i,'AUH'],[/doha|qatar/i,'DOH'],[/frankfurt/i,'FRA'],
+            [/germany|german/i,[51.1,10.4]],[/poland/i,'WAW'],[/hungary/i,'BUD'],[/albania/i,'TIA'],[/lithuania/i,'KUN'],
+            [/latvia/i,[56.92,23.97]],[/slovakia/i,[48.17,17.21]],[/denmark/i,'CPH'],[/norway/i,'OSL'],[/italy/i,'FCO'],
+            [/australia/i,'SYD'],[/japan/i,'NRT'],[/new zealand|auckland/i,'AKL'],[/india/i,'DEL'],[/united kingdom|london/i,'LHR']
+        ];
+        function jobPoints(job) {
+            const text = job.base || '';
+            const pts = [], seen = new Set();
+            const add = (p, key) => { if (!seen.has(key)) { seen.add(key); pts.push(p); } };
+            for (const m of text.matchAll(/\b([A-Z]{3})\b/g)) if (AIRPORTS[m[1]]) add(AIRPORTS[m[1]], m[1]);
+            if (!pts.length) for (const [re, v] of PLACES) if (re.test(text)) {
+                const key = typeof v === 'string' ? v : v.join(',');
+                add(typeof v === 'string' ? AIRPORTS[v] : v, key);
+            }
+            return pts;
+        }
+        let JOB_MAP = null, JOB_LAYER = null, MAP_JOBS = [];
+        function initMap() {
+            if (JOB_MAP || typeof L === 'undefined' || !document.getElementById('jobs-map')) return;
+            JOB_MAP = L.map('jobs-map', { worldCopyJump: true, minZoom: 1, scrollWheelZoom: false }).setView([30, 20], 2);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 10, attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(JOB_MAP);
+            JOB_LAYER = L.layerGroup().addTo(JOB_MAP);
+            JOB_MAP.on('focus', () => JOB_MAP.scrollWheelZoom.enable());
+            JOB_MAP.on('blur', () => JOB_MAP.scrollWheelZoom.disable());
+        }
+        function updateMap(jobs) {
+            MAP_JOBS = jobs;
+            initMap();
+            if (!JOB_MAP) return;
+            JOB_LAYER.clearLayers();
+            const groups = new Map();
+            let unplaced = 0;
+            jobs.forEach(job => {
+                const pts = jobPoints(job);
+                if (!pts.length) { unplaced++; return; }
+                pts.forEach(p => {
+                    const k = p[0].toFixed(2) + ',' + p[1].toFixed(2);
+                    if (!groups.has(k)) groups.set(k, { p, jobs: [] });
+                    groups.get(k).jobs.push(job);
+                });
+            });
+            groups.forEach(({ p, jobs: js }) => {
+                const n = js.length, size = n > 9 ? 34 : 28;
+                const icon = L.divIcon({
+                    className: '',
+                    html: `<div style="width:${size}px;height:${size}px;line-height:${size}px" class="rounded-full bg-sky-600 text-white text-xs font-bold text-center shadow-lg ring-2 ring-white">${n}</div>`,
+                    iconSize: [size, size], iconAnchor: [size / 2, size / 2]
+                });
+                const place = esc((js[0].base || '').split(/,| or /)[0]);
+                const list = js.slice(0, 8).map(j => `<li><a href="#" onclick="openJobModal(${j._i});return false;" class="text-sky-700 hover:underline">${esc(j.title)}</a> <span class="text-slate-500">· ${esc(j.company)}</span></li>`).join('');
+                const more = n > 8 ? `<li class="text-slate-500">+ ${n - 8} more in the list</li>` : '';
+                L.marker(p, { icon }).bindPopup(`<div class="text-xs"><strong class="block mb-1">${place} – ${n} job${n > 1 ? 's' : ''}</strong><ul class="space-y-1 max-h-48 overflow-auto">${list}${more}</ul></div>`, { maxWidth: 280 }).addTo(JOB_LAYER);
+            });
+            const note = document.getElementById('map-note');
+            if (note) note.textContent = unplaced ? `${unplaced} job${unplaced > 1 ? 's' : ''} covering several bases or a whole region ${unplaced > 1 ? 'are' : 'is'} in the list only.` : '';
+        }
+        function toggleMap() {
+            const wrap = document.getElementById('map-wrap'), btn = document.getElementById('map-toggle');
+            const hide = !wrap.classList.contains('hidden');
+            wrap.classList.toggle('hidden', hide);
+            wrap.style.display = hide ? 'none' : '';
+            btn.textContent = hide ? '🗺 Show map' : '🗺 Hide map';
+            if (!hide && JOB_MAP) setTimeout(() => JOB_MAP.invalidateSize(), 50);
+        }
+
         function renderJobs() {
             const search = document.getElementById('filter-search').value.toLowerCase().trim();
             const cat = document.getElementById('filter-category').value;
@@ -464,6 +556,7 @@
             filtered.sort((a, b) => (b.featured === a.featured) ? 0 : b.featured ? 1 : -1);
 
             document.getElementById('job-count-badge').textContent = filtered.length;
+            try { updateMap(filtered); } catch (e) { console.warn('map', e); }
             const container = document.getElementById('job-listings-container');
 
             if (filtered.length === 0) {
