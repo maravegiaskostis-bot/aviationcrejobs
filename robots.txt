@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /airline.html
+
+Sitemap: https://aviationcrewjobs.com/sitemap.xml
