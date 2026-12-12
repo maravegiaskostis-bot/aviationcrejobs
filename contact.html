@@ -25,9 +25,12 @@
         <h1 class="text-3xl font-extrabold text-navy-900 mb-2">Contact us</h1>
         <p class="text-slate-600 mb-8">Questions, feedback, a broken link or a job you'd like us to list? Send us a message and we'll get back to you by email.</p>
         <div id="thanks" class="hidden mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-4 text-sm font-medium">Thank you, your message has been sent. We'll reply to the email address you gave.</div>
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact.html?sent=1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <input type="hidden" name="form-name" value="contact">
-            <p class="hidden"><label>Leave empty: <input name="bot-field"></label></p>
+        <form name="contact" method="POST" action="https://api.web3forms.com/submit" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+            <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
+                    <input type="hidden" name="subject" value="New contact message">
+                    <input type="hidden" name="from_name" value="Aviation Crew Jobs">
+                    <input type="hidden" name="redirect" value="https://aviationcrewjobs.com/contact.html?sent=1">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
             <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1">Name</label>
                 <input name="name" class="w-full py-2.5 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">

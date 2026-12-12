@@ -11,8 +11,7 @@
          GOOGLE ADSENSE: once Google approves your site, paste the
          script tag they give you on the line below.
          ============================================================ -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5775516756693549"
-     crossorigin="anonymous"></script>
+
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,9 +90,12 @@
                         <option value="other">Other</option>
                     </select>
                 </div>
-                <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?subscribed=1" class="lg:col-span-4 flex items-center gap-2 bg-sky-50/80 border border-sky-100 rounded-xl p-1.5">
-                    <input type="hidden" name="form-name" value="newsletter">
-                    <p class="hidden"><label>Leave empty: <input name="bot-field"></label></p>
+                <form name="newsletter" method="POST" action="https://api.web3forms.com/submit" class="lg:col-span-4 flex items-center gap-2 bg-sky-50/80 border border-sky-100 rounded-xl p-1.5">
+                    <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
+                    <input type="hidden" name="subject" value="New newsletter subscriber">
+                    <input type="hidden" name="from_name" value="Aviation Crew Jobs">
+                    <input type="hidden" name="redirect" value="https://aviationcrewjobs.com/?subscribed=1">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
                     <input type="email" name="email" required placeholder="Get the weekly job digest..." class="w-full bg-transparent px-2.5 py-1 text-xs sm:text-sm focus:outline-none text-slate-800">
                     <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3 py-2 rounded-lg whitespace-nowrap transition">Join Free</button>
                 </form>
@@ -192,9 +194,12 @@
             <h3 class="text-xl font-extrabold text-navy-900 mb-1">Submit your vacancy</h3>
             <p class="text-xs text-slate-500 mb-4">We review every submission and publish it within 1–2 working days.</p>
 
-            <form name="post-job" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?posted=1" class="space-y-3 text-sm">
-                <input type="hidden" name="form-name" value="post-job">
-                <p class="hidden"><label>Leave empty: <input name="bot-field"></label></p>
+            <form name="post-job" method="POST" action="https://api.web3forms.com/submit" class="space-y-3 text-sm">
+                <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
+                    <input type="hidden" name="subject" value="New job submission">
+                    <input type="hidden" name="from_name" value="Aviation Crew Jobs">
+                    <input type="hidden" name="redirect" value="https://aviationcrewjobs.com/?posted=1">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Company / Airline *</label>
@@ -469,15 +474,6 @@
             if (location.hash === '#post') openPostJobModal();
         });
 
-        // Admin login links (invite / password reset emails) open the site with a token: send them to the admin panel
-        if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
-            const sc = document.createElement('script');
-            sc.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
-            sc.onload = () => {
-                netlifyIdentity.on('login', () => { location.href = '/admin/'; });
-            };
-            document.head.appendChild(sc);
-        }
     </script>
 </body>
 </html>
