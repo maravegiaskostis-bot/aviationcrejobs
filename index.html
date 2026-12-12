@@ -94,7 +94,6 @@
                     <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
                     <input type="hidden" name="subject" value="New newsletter subscriber">
                     <input type="hidden" name="from_name" value="Aviation Crew Jobs">
-                    <input type="hidden" name="redirect" value="https://aviationcrewjobs.com/?subscribed=1">
                     <input type="checkbox" name="botcheck" class="hidden" style="display:none">
                     <input type="email" name="email" required placeholder="Get the weekly job digest..." class="w-full bg-transparent px-2.5 py-1 text-xs sm:text-sm focus:outline-none text-slate-800">
                     <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3 py-2 rounded-lg whitespace-nowrap transition">Join Free</button>
@@ -198,7 +197,6 @@
                 <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
                     <input type="hidden" name="subject" value="New job submission">
                     <input type="hidden" name="from_name" value="Aviation Crew Jobs">
-                    <input type="hidden" name="redirect" value="https://aviationcrewjobs.com/?posted=1">
                     <input type="checkbox" name="botcheck" class="hidden" style="display:none">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -463,6 +461,29 @@
             container.appendChild(toast);
             setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
         }
+
+
+        // Send forms to Web3Forms in the background and show a message (no page reload)
+        document.querySelectorAll('form[action="https://api.web3forms.com/submit"]').forEach(form => {
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const btn = form.querySelector('[type="submit"]');
+                const label = btn.textContent;
+                btn.disabled = true; btn.textContent = 'Sending...';
+                try {
+                    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message || 'Error');
+                    form.reset();
+                    if (form.name === 'post-job') { closePostJobModal(); showToast('Thanks! Your job was submitted and will be reviewed shortly.'); }
+                    else { showToast("You're subscribed to the weekly job digest."); }
+                } catch (err) {
+                    showToast('Sorry, something went wrong sending this. Please try again in a moment.');
+                } finally {
+                    btn.disabled = false; btn.textContent = label;
+                }
+            });
+        });
 
         window.addEventListener('DOMContentLoaded', () => {
             buildAircraftFilter();
