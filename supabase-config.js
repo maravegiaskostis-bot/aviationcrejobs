@@ -34,6 +34,12 @@ window.ACJ = {
         if (isNaN(d)) return '';
         return d.getDate() + ' ' + window.ACJ.MONTHS[d.getMonth()] + ' ' + d.getFullYear();
     },
+    // Logo box: the airline's image if uploaded, otherwise its letters
+    logoHtml: function (job, cls) {
+        const e = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        if (job.logoUrl) return `<img src="${e(job.logoUrl)}" alt="${e(job.company)} logo" class="${cls} object-contain bg-white p-1" loading="lazy">`;
+        return '';
+    },
     // A stable key for saving a job
     jobKey: function (job) { return job.id || ('url:' + job.applyUrl + '|' + job.title); },
     snapshot: function (job) {
@@ -43,7 +49,7 @@ window.ACJ = {
     toSiteJob: function (r) {
         const a = r.airlines || {};
         return {
-            id: 'aj:' + r.id, featured: !!r.featured, category: r.category, company: a.name || '', logoCode: a.logo_code || '',
+            id: 'aj:' + r.id, featured: !!r.featured, category: r.category, company: a.name || '', logoCode: a.logo_code || '', logoUrl: a.logo_url || '',
             companySlug: a.slug || '', title: r.title, base: r.base, region: r.region,
             aircraft: r.aircraft || [], license: r.license || '', contract: r.contract || '', salary: r.salary || '',
             posted: window.ACJ.fmtDate(r.created_at), closes: window.ACJ.fmtDate(r.closes),

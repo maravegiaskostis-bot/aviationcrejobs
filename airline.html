@@ -149,8 +149,19 @@
                 <form id="profile-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
                     <h2 class="text-lg font-bold text-navy-900">Airline profile</h2>
                     <p class="text-xs text-slate-500 -mt-2">These details fill in new job posts automatically and appear on your public page.</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div id="logo-preview" class="w-20 h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-extrabold text-navy-900 shrink-0 overflow-hidden"></div>
+                        <div class="flex-1">
+                            <label class="lbl">Logo</label>
+                            <p class="text-xs text-slate-500 mb-2">PNG, JPG or WebP, up to 1 MB. A square image with a plain background looks best.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2 rounded-xl">Upload logo<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"></label>
+                                <button type="button" id="logo-remove" onclick="removeLogo()" class="hidden text-sm font-semibold px-4 py-2 rounded-xl text-rose-700 hover:bg-rose-50">Remove</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="grid sm:grid-cols-2 gap-4">
-                        <div><label class="lbl">Logo letters (2–3)</label><input name="logo_code" maxlength="4" class="inp"></div>
+                        <div><label class="lbl">Logo letters (used if no logo image)</label><input name="logo_code" maxlength="4" class="inp"></div>
                         <div><label class="lbl">Website</label><input name="website" type="url" class="inp" placeholder="https://"></div>
                         <div><label class="lbl">Careers page (default apply link)</label><input name="careers_url" type="url" class="inp" placeholder="https://"></div>
                         <div><label class="lbl">Main region</label><select name="region" class="inp" id="p-region"></select></div>
@@ -259,7 +270,7 @@
             airline = data;
             $('who-name').textContent = user.email;
             $('dash-name').textContent = airline.name;
-            $('dash-logo').textContent = airline.logo_code || airline.name.slice(0, 2).toUpperCase();
+            paintLogo();
             $('dash-public').href = '/company.html?a=' + encodeURIComponent(airline.slug);
             fillProfile();
             resetJobForm();
@@ -393,6 +404,44 @@
             msg('Job deleted.'); await loadJobs();
         }
 
+        // ---------- Logo ----------
+        function paintLogo() {
+            const letters = airline.logo_code || airline.name.slice(0, 2).toUpperCase();
+            [$('dash-logo'), $('logo-preview')].forEach(el => {
+                el.innerHTML = '';
+                if (airline.logo_url) {
+                    const im = document.createElement('img'); im.src = airline.logo_url; im.alt = 'Logo';
+                    im.className = 'w-full h-full object-contain bg-white p-1'; el.appendChild(im);
+                } else el.textContent = letters;
+            });
+            $('logo-remove').classList.toggle('hidden', !airline.logo_url);
+        }
+        const logoPath = url => { const m = String(url || '').match(/\/logos\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
+        $('logo-file').addEventListener('change', async e => {
+            const file = e.target.files[0]; e.target.value = '';
+            if (!file) return;
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) return msg('Please choose a PNG, JPG or WebP image.', false);
+            if (file.size > 1024 * 1024) return msg('That image is over 1 MB. Please use a smaller one.', false);
+            const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[file.type];
+            const path = `${airline.id}/logo-${Date.now()}.${ext}`;
+            const up = await sb.storage.from('logos').upload(path, file, { contentType: file.type, cacheControl: '31536000' });
+            if (up.error) return msg('Upload failed: ' + up.error.message, false);
+            const url = sb.storage.from('logos').getPublicUrl(path).data.publicUrl;
+            const old = logoPath(airline.logo_url);
+            const { data, error } = await sb.from('airlines').update({ logo_url: url }).eq('id', airline.id).select().single();
+            if (error) return msg('Could not save logo: ' + error.message, false);
+            if (old) await sb.storage.from('logos').remove([old]);
+            airline = data; paintLogo(); msg('Logo uploaded. It now shows on your jobs and airline page.');
+        });
+        async function removeLogo() {
+            if (!confirm('Remove your logo?')) return;
+            const old = logoPath(airline.logo_url);
+            const { data, error } = await sb.from('airlines').update({ logo_url: '' }).eq('id', airline.id).select().single();
+            if (error) return msg('Could not remove logo: ' + error.message, false);
+            if (old) await sb.storage.from('logos').remove([old]);
+            airline = data; paintLogo(); msg('Logo removed.');
+        }
+
         // ---------- Profile ----------
         function fillProfile() {
             const f = $('profile-form');
@@ -413,7 +462,7 @@
             const { data, error } = await sb.from('airlines').update(row).eq('id', airline.id).select().single();
             if (error) return msg('Could not save profile: ' + error.message, false);
             airline = data;
-            $('dash-logo').textContent = airline.logo_code || airline.name.slice(0, 2).toUpperCase();
+            paintLogo();
             resetJobForm();
             msg('Profile saved.');
         });

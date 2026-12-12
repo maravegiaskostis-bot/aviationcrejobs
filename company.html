@@ -57,7 +57,9 @@
                 done();
                 if (!air) return document.getElementById('notfound').classList.remove('hidden');
                 document.title = air.name + ' jobs — Aviation Crew Jobs';
-                document.getElementById('p-logo').textContent = air.logo_code || air.name.slice(0, 2).toUpperCase();
+                const pl = document.getElementById('p-logo');
+                if (air.logo_url) { pl.innerHTML = ''; const im = document.createElement('img'); im.src = air.logo_url; im.alt = air.name + ' logo'; im.className = 'w-full h-full object-contain bg-white rounded-2xl p-1.5'; pl.appendChild(im); }
+                else pl.textContent = air.logo_code || air.name.slice(0, 2).toUpperCase();
                 document.getElementById('p-name').textContent = air.name;
                 document.getElementById('p-meta').textContent = [air.region, air.license].filter(Boolean).join(' • ');
                 document.getElementById('p-about').textContent = air.about || '';
@@ -67,7 +69,7 @@
                 const fact = (t, v) => v ? `<div class="bg-white rounded-2xl border border-slate-200 p-4"><p class="text-[11px] font-semibold uppercase text-slate-400 mb-1">${t}</p><p class="font-semibold text-navy-900 text-sm">${esc(v)}</p></div>` : '';
                 document.getElementById('p-facts').innerHTML = fact('Bases', (air.bases || []).join(' • ')) + fact('Fleet', ac(air.fleet));
 
-                const { data: rows } = await sb.from('airline_jobs').select('*, airlines(name, logo_code, slug)').eq('airline_id', air.id).eq('status', 'open').order('created_at', { ascending: false });
+                const { data: rows } = await sb.from('airline_jobs').select('*, airlines(name, logo_code, slug, logo_url)').eq('airline_id', air.id).eq('status', 'open').order('created_at', { ascending: false });
                 let jobs = (rows || []).map(A.toSiteJob);
                 try {
                     const j = await (await fetch('/jobs.json?v=' + Date.now())).json();

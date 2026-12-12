@@ -328,7 +328,7 @@
                 try {
                     const sb = window.getSupabase && window.getSupabase();
                     if (sb) {
-                        const { data: rows } = await sb.from('airline_jobs').select('*, airlines(name, logo_code, slug)').eq('status', 'open').order('created_at', { ascending: false });
+                        const { data: rows } = await sb.from('airline_jobs').select('*, airlines(name, logo_code, slug, logo_url)').eq('status', 'open').order('created_at', { ascending: false });
                         airlineJobs = (rows || []).map(window.ACJ.toSiteJob);
                     }
                 } catch (e) { /* airline jobs unavailable: show the rest */ }
@@ -442,7 +442,7 @@
                 html += `
                 <article onclick="openJobModal(${job._i})" class="${cardBorder} rounded-2xl p-4 sm:p-5 transition cursor-pointer">
                     <div class="flex items-start gap-3.5">
-                        <div class="w-11 h-11 rounded-xl ${job.featured ? 'bg-navy-900 text-amber-400' : 'bg-slate-100 text-navy-900'} font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200">${esc(job.logoCode)}</div>
+                        ${job.logoUrl ? window.ACJ.logoHtml(job, 'w-11 h-11 rounded-xl shrink-0 border border-slate-200') : `<div class="w-11 h-11 rounded-xl ${job.featured ? 'bg-navy-900 text-amber-400' : 'bg-slate-100 text-navy-900'} font-extrabold text-xs flex items-center justify-center shrink-0 border border-slate-200">${esc(job.logoCode)}</div>`}
                         <div>
                             <div class="flex flex-wrap items-center gap-1.5 mb-1">
                                 ${featBadge}${sampleBadge}
