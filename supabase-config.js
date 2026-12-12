@@ -1,0 +1,48 @@
+// Supabase connection for airline accounts.
+// Paste your project's URL and publishable (anon) key below. Both are safe to be public:
+// the security rules in the database decide what each visitor can do.
+window.SUPABASE_URL = 'https://ddmzxithlbjnoegiafvv.supabase.co';
+window.SUPABASE_ANON_KEY = 'sb_publishable_ZqI5nM9FQSrP0vkOge85Pg_hJ0ip3C7';
+
+window.supabaseReady = function () {
+    return window.supabase && !String(window.SUPABASE_URL).startsWith('PASTE_') && !String(window.SUPABASE_ANON_KEY).startsWith('PASTE_');
+};
+window.getSupabase = function () {
+    if (!window.supabaseReady()) return null;
+    if (!window._sb) window._sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+    return window._sb;
+};
+
+// Shared lists (keep in step with the admin panel)
+window.ACJ = {
+    AIRCRAFT: [
+        ['Airbus', [['A220','A220'], ['A320','A320 Family'], ['A330','A330'], ['A350','A350'], ['A380','A380']]],
+        ['Boeing', [['B737','737 NG / MAX'], ['B747','747'], ['B767','757 / 767'], ['B777','777'], ['B787','787']]],
+        ['Embraer', [['Embraer','E-Jets (E170–E195)'], ['E2','E-Jets E2']]],
+        ['Turboprops', [['ATR','ATR 42 / 72'], ['Dash8','Dash 8 / Q400']]],
+        ['Bombardier', [['CRJ','CRJ Series']]],
+        ['Business Jets', [['Gulfstream','Gulfstream'], ['Global','Global / Challenger'], ['Falcon','Dassault Falcon'], ['BizJet','Other Business Jet']]],
+        ['Other', [['Widebody','Other Widebody'], ['Helicopter','Helicopter']]]
+    ],
+    CATEGORIES: [['pilot','Pilot / Flight Crew'], ['cabin','Cabin Crew'], ['mechanic','Maintenance & Engineering'], ['occ','Operations Control (OCC)'], ['administrative','Administrative & Office'], ['other','Other']],
+    REGIONS: ['Europe', 'Middle East', 'North America', 'Central Asia', 'Asia-Pacific', 'Africa'],
+    LICENSES: ['EASA', 'FAA', 'UK CAA', 'GCAA'],
+    MONTHS: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    fmtDate: function (iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (isNaN(d)) return '';
+        return d.getDate() + ' ' + window.ACJ.MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    },
+    // Convert an airline_jobs row (with airlines joined) into the site's job format
+    toSiteJob: function (r) {
+        const a = r.airlines || {};
+        return {
+            featured: !!r.featured, category: r.category, company: a.name || '', logoCode: a.logo_code || '',
+            companySlug: a.slug || '', title: r.title, base: r.base, region: r.region,
+            aircraft: r.aircraft || [], license: r.license || '', contract: r.contract || '', salary: r.salary || '',
+            posted: window.ACJ.fmtDate(r.created_at), closes: window.ACJ.fmtDate(r.closes),
+            requirements: r.requirements || [], extraInfo: r.extra_info || '', applyUrl: r.apply_url, source: 'airline'
+        };
+    }
+};

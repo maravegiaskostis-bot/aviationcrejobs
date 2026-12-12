@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        // Airline invite / password-reset links arrive here: send them to the airline portal
+        if (/type=(invite|recovery|signup|magiclink)/.test(location.hash) || /[?&]code=/.test(location.search)) {
+            location.replace('/airline.html' + location.search + location.hash);
+        }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Aviation Crew Jobs — Job Board & Career Ecosystem</title>
@@ -13,6 +19,8 @@
          ============================================================ -->
 
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -247,6 +255,7 @@
                 <a href="/about.html" class="hover:text-white">About</a>
                 <a href="/contact.html" class="hover:text-white">Contact</a>
                 <a href="/privacy.html" class="hover:text-white">Privacy Policy</a>
+                <a href="/airline.html" class="hover:text-white">Airline login</a>
             </div>
         </div>
     </footer>
@@ -312,7 +321,15 @@
             try {
                 const res = await fetch('jobs.json?v=' + Date.now());
                 const data = await res.json();
-                JOBS_DATA = (data.jobs || []).filter(isOpen);
+                let airlineJobs = [];
+                try {
+                    const sb = window.getSupabase && window.getSupabase();
+                    if (sb) {
+                        const { data: rows } = await sb.from('airline_jobs').select('*, airlines(name, logo_code, slug)').eq('status', 'open').order('created_at', { ascending: false });
+                        airlineJobs = (rows || []).map(window.ACJ.toSiteJob);
+                    }
+                } catch (e) { /* airline jobs unavailable: show the rest */ }
+                JOBS_DATA = [...airlineJobs, ...(data.jobs || [])].filter(isOpen);
             } catch (e) {
                 container.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-sm text-slate-500">Jobs could not be loaded. Please refresh the page.</div>';
                 return;
@@ -424,7 +441,7 @@
             document.getElementById('job-modal-body').innerHTML = `
                 <div class="flex items-center gap-2 mb-2">
                     ${job.featured ? '<span class="bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded">★ Featured</span>' : ''}
-                    <span class="text-xs font-bold text-sky-700">${esc(job.company)}</span>
+                    ${job.companySlug ? `<a href="/company.html?a=${encodeURIComponent(job.companySlug)}" class="text-xs font-bold text-sky-700 hover:underline">${esc(job.company)} — view airline profile</a>` : `<span class="text-xs font-bold text-sky-700">${esc(job.company)}</span>`}
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mb-2 pr-8">${esc(job.title)}</h2>
                 <div class="flex flex-wrap gap-2 text-xs text-slate-600 mb-4 pb-4 border-b border-slate-100">

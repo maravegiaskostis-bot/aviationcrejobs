@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Airline Portal — Aviation Crew Jobs</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{navy:{800:'#163863',900:'#0f294a',950:'#091a30'}}}}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
+    <style>
+        .inp{width:100%;padding:.6rem .75rem;background:#fff;border:1px solid #cbd5e1;border-radius:.75rem;font-size:.875rem}
+        .inp:focus{outline:none;box-shadow:0 0 0 2px #0ea5e9}
+        .lbl{display:block;font-size:.8rem;font-weight:600;color:#334155;margin-bottom:.3rem}
+        .tab-on{background:#0f294a;color:#fff}
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center shadow-sm">
+                    <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </div>
+                <div>
+                    <span class="block text-lg font-extrabold tracking-tight text-navy-900 leading-tight">Aviation Crew Jobs</span>
+                    <span class="block text-[11px] font-semibold uppercase tracking-widest text-sky-600">Airline Portal</span>
+                </div>
+            </a>
+            <div id="whoami" class="hidden items-center gap-3 text-sm">
+                <span id="who-name" class="font-semibold text-navy-900 hidden sm:inline"></span>
+                <button onclick="signOut()" class="text-slate-600 hover:text-navy-900 font-semibold">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <div id="msg" class="hidden mb-6 rounded-xl p-4 text-sm font-medium"></div>
+
+        <!-- Not configured -->
+        <section id="view-setup" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <h1 class="text-xl font-bold text-navy-900 mb-2">Airline portal is not connected yet</h1>
+            <p class="text-sm text-slate-600">Add your Supabase details to supabase-config.js to switch it on.</p>
+        </section>
+
+        <!-- Login -->
+        <section id="view-login" class="hidden max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-7">
+            <h1 class="text-2xl font-extrabold text-navy-900 mb-1">Airline log in</h1>
+            <p class="text-sm text-slate-500 mb-6">Post and manage your vacancies on Aviation Crew Jobs.</p>
+            <form id="login-form" class="space-y-4">
+                <div><label class="lbl">Email</label><input id="login-email" type="email" required class="inp" autocomplete="username"></div>
+                <div><label class="lbl">Password</label><input id="login-pass" type="password" required class="inp" autocomplete="current-password"></div>
+                <button class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Log in</button>
+            </form>
+            <button onclick="forgot()" class="mt-4 text-sm text-sky-700 hover:underline">Forgot your password?</button>
+            <p class="mt-6 text-xs text-slate-500 border-t border-slate-100 pt-4">No account yet? Airline accounts are set up by invitation. <a href="/contact.html" class="text-sky-700 hover:underline">Contact us</a> to request one.</p>
+        </section>
+
+        <!-- Set new password (after reset link) -->
+        <section id="view-newpass" class="hidden max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-7">
+            <h1 class="text-xl font-extrabold text-navy-900 mb-4">Choose a new password</h1>
+            <form id="newpass-form" class="space-y-4">
+                <div><label class="lbl">New password (at least 8 characters)</label><input id="newpass" type="password" minlength="8" required class="inp" autocomplete="new-password"></div>
+                <button class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Save password</button>
+            </form>
+        </section>
+
+        <!-- Logged in but not linked -->
+        <section id="view-nolink" class="hidden max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <h1 class="text-xl font-bold text-navy-900 mb-2">Your login isn't linked to an airline yet</h1>
+            <p class="text-sm text-slate-600 mb-4">We're finishing setting up your account. <a href="/contact.html" class="text-sky-700 hover:underline">Contact us</a> if this takes longer than a day.</p>
+            <button onclick="signOut()" class="text-sm font-semibold text-navy-900 underline">Log out</button>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="view-dash" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div id="dash-logo" class="w-12 h-12 rounded-xl bg-navy-900 text-amber-400 font-extrabold text-sm flex items-center justify-center"></div>
+                    <div>
+                        <h1 id="dash-name" class="text-2xl font-extrabold text-navy-900"></h1>
+                        <a id="dash-public" href="#" target="_blank" class="text-xs font-semibold text-sky-700 hover:underline">View your public page ↗</a>
+                    </div>
+                </div>
+                <div class="inline-flex bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm self-start">
+                    <button data-tab="jobs" class="tab px-4 py-2 rounded-lg text-sm font-bold">My jobs</button>
+                    <button data-tab="post" class="tab px-4 py-2 rounded-lg text-sm font-bold">Post a job</button>
+                    <button data-tab="profile" class="tab px-4 py-2 rounded-lg text-sm font-bold">Profile</button>
+                </div>
+            </div>
+
+            <!-- My jobs -->
+            <div id="tab-jobs" class="tabpane">
+                <div id="jobs-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Post / edit job -->
+            <div id="tab-post" class="tabpane hidden">
+                <form id="job-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 id="job-form-title" class="text-lg font-bold text-navy-900">Post a new job</h2>
+                        <button type="button" id="job-cancel" onclick="resetJobForm(); showTab('jobs')" class="hidden text-sm text-slate-500 hover:underline">Cancel editing</button>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div><label class="lbl">Job title *</label><input name="title" required class="inp" placeholder="e.g. A320 First Officer"></div>
+                        <div><label class="lbl">Role type *</label><select name="category" class="inp" id="f-category"></select></div>
+                        <div><label class="lbl">Base *</label><input name="base" required class="inp" list="bases-list" placeholder="e.g. Athens (ATH), Greece"><datalist id="bases-list"></datalist></div>
+                        <div><label class="lbl">Region *</label><select name="region" class="inp" id="f-region"></select></div>
+                        <div><label class="lbl">Licence / Authority</label><select name="license" class="inp" id="f-license"></select></div>
+                        <div><label class="lbl">Contract</label><input name="contract" class="inp" placeholder="e.g. Permanent, Full-time"></div>
+                        <div><label class="lbl">Salary (optional)</label><input name="salary" class="inp" placeholder="e.g. €5,000 / month"></div>
+                        <div><label class="lbl">Closing date (optional)</label><input name="closes" type="date" class="inp"><p class="text-[11px] text-slate-500 mt-1">The job hides itself after this date.</p></div>
+                    </div>
+                    <div>
+                        <label class="lbl">Aircraft <span class="font-normal text-slate-500">(your fleet is ticked by default)</span></label>
+                        <div id="f-aircraft" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm bg-slate-50 rounded-xl p-3 border border-slate-200"></div>
+                    </div>
+                    <div><label class="lbl">Requirements <span class="font-normal text-slate-500">(one per line)</span></label><textarea name="requirements" rows="5" class="inp" placeholder="EASA ATPL&#10;Minimum 1,500 hours&#10;Class 1 Medical"></textarea></div>
+                    <div><label class="lbl">More information</label><textarea name="extra_info" rows="3" class="inp"></textarea></div>
+                    <div><label class="lbl">Link to apply *</label><input name="apply_url" type="url" required class="inp" placeholder="https://"></div>
+                    <button id="job-submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Publish job</button>
+                </form>
+            </div>
+
+            <!-- Profile -->
+            <div id="tab-profile" class="tabpane hidden">
+                <form id="profile-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                    <h2 class="text-lg font-bold text-navy-900">Airline profile</h2>
+                    <p class="text-xs text-slate-500 -mt-2">These details fill in new job posts automatically and appear on your public page.</p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div><label class="lbl">Logo letters (2–3)</label><input name="logo_code" maxlength="4" class="inp"></div>
+                        <div><label class="lbl">Website</label><input name="website" type="url" class="inp" placeholder="https://"></div>
+                        <div><label class="lbl">Careers page (default apply link)</label><input name="careers_url" type="url" class="inp" placeholder="https://"></div>
+                        <div><label class="lbl">Main region</label><select name="region" class="inp" id="p-region"></select></div>
+                        <div><label class="lbl">Licence / Authority</label><select name="license" class="inp" id="p-license"></select></div>
+                    </div>
+                    <div><label class="lbl">About the airline</label><textarea name="about" rows="4" class="inp"></textarea></div>
+                    <div><label class="lbl">Bases <span class="font-normal text-slate-500">(one per line)</span></label><textarea name="bases" rows="3" class="inp" placeholder="Athens (ATH), Greece"></textarea></div>
+                    <div><label class="lbl">Fleet</label><div id="p-fleet" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm bg-slate-50 rounded-xl p-3 border border-slate-200"></div></div>
+                    <button class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Save profile</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const A = window.ACJ;
+        const sb = window.getSupabase();
+        let airline = null, jobs = [], editingId = null;
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+        function show(view) {
+            ['setup','login','newpass','nolink','dash'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
+            $('whoami').classList.toggle('hidden', view !== 'dash' && view !== 'nolink');
+            $('whoami').classList.toggle('flex', view === 'dash' || view === 'nolink');
+        }
+        function msg(text, ok = true) {
+            const m = $('msg');
+            m.textContent = text;
+            m.className = 'mb-6 rounded-xl p-4 text-sm font-medium ' + (ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-800');
+            clearTimeout(m._t); m._t = setTimeout(() => m.classList.add('hidden'), 5000);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function fillSelect(el, items, selected) {
+            el.innerHTML = items.map(it => {
+                const [v, l] = Array.isArray(it) ? it : [it, it];
+                return `<option value="${esc(v)}"${v === selected ? ' selected' : ''}>${esc(l)}</option>`;
+            }).join('');
+        }
+        function aircraftBoxes(el, name, checked) {
+            el.innerHTML = A.AIRCRAFT.map(([g, types]) => types.map(([code, label]) =>
+                `<label class="flex items-center gap-2"><input type="checkbox" name="${name}" value="${code}"${checked.includes(code) ? ' checked' : ''}> <span>${g === 'Airbus' || g === 'Boeing' || g === 'Embraer' ? g + ' ' : ''}${esc(label)}</span></label>`
+            ).join('')).join('');
+        }
+        const lines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean);
+        const checkedValues = (form, name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+        function showTab(t) {
+            document.querySelectorAll('.tab').forEach(b => b.classList.toggle('tab-on', b.dataset.tab === t));
+            document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + t));
+        }
+        document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+            if (b.dataset.tab === 'post' && !editingId) resetJobForm();
+            showTab(b.dataset.tab);
+        }));
+
+        // ---------- Auth ----------
+        $('login-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const { error } = await sb.auth.signInWithPassword({ email: $('login-email').value.trim(), password: $('login-pass').value });
+            if (error) return msg('Log in failed: ' + error.message, false);
+            await loadAccount();
+        });
+        async function forgot() {
+            const email = $('login-email').value.trim();
+            if (!email) return msg('Type your email address above first, then click "Forgot your password?" again.', false);
+            const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/airline.html' });
+            msg(error ? 'Could not send reset email: ' + error.message : 'If that email has an account, a reset link is on its way.', !error);
+        }
+        $('newpass-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const { error } = await sb.auth.updateUser({ password: $('newpass').value });
+            if (error) return msg('Could not save password: ' + error.message, false);
+            history.replaceState(null, '', location.pathname);
+            msg('Password saved.');
+            await loadAccount();
+        });
+        async function signOut() { await sb.auth.signOut(); airline = null; show('login'); }
+
+        // ---------- Account ----------
+        async function loadAccount() {
+            const { data: { user } } = await sb.auth.getUser();
+            if (!user) return show('login');
+            const { data, error } = await sb.from('airlines').select('*').eq('user_id', user.id).maybeSingle();
+            if (error) return msg('Could not load your airline: ' + error.message, false);
+            if (!data) { $('who-name').textContent = user.email; return show('nolink'); }
+            airline = data;
+            $('who-name').textContent = user.email;
+            $('dash-name').textContent = airline.name;
+            $('dash-logo').textContent = airline.logo_code || airline.name.slice(0, 2).toUpperCase();
+            $('dash-public').href = '/company.html?a=' + encodeURIComponent(airline.slug);
+            fillProfile();
+            resetJobForm();
+            await loadJobs();
+            show('dash'); showTab('jobs');
+        }
+
+        // ---------- Jobs ----------
+        async function loadJobs() {
+            const { data, error } = await sb.from('airline_jobs').select('*').eq('airline_id', airline.id).order('created_at', { ascending: false });
+            if (error) return msg('Could not load jobs: ' + error.message, false);
+            jobs = data || [];
+            renderJobs();
+        }
+        function renderJobs() {
+            const el = $('jobs-list');
+            if (!jobs.length) {
+                el.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center"><p class="font-bold text-navy-900 mb-1">No jobs yet</p><p class="text-sm text-slate-500 mb-4">Post your first vacancy and it goes live on the site straight away.</p><button onclick="resetJobForm(); showTab('post')" class="bg-navy-900 text-white text-sm font-bold px-4 py-2 rounded-xl">Post a job</button></div>`;
+                return;
+            }
+            const today = new Date(); today.setHours(0,0,0,0);
+            el.innerHTML = jobs.map(j => {
+                const expired = j.closes && new Date(j.closes) < today;
+                const badge = j.status === 'closed' ? '<span class="bg-slate-200 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded">Closed</span>'
+                    : expired ? '<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded">Past closing date</span>'
+                    : '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded">Live</span>';
+                return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">${badge}${j.featured ? '<span class="bg-amber-400 text-navy-950 text-[11px] font-extrabold px-2 py-0.5 rounded">★ Featured</span>' : ''}</div>
+                        <p class="font-bold text-navy-900">${esc(j.title)}</p>
+                        <p class="text-xs text-slate-500">${esc(j.base)} • Posted ${A.fmtDate(j.created_at)}${j.closes ? ' • Closes ' + A.fmtDate(j.closes) : ''}</p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="editJob('${j.id}')" class="text-sm font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200">Edit</button>
+                        <button onclick="toggleJob('${j.id}')" class="text-sm font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200">${j.status === 'open' ? 'Close' : 'Reopen'}</button>
+                        <button onclick="deleteJob('${j.id}')" class="text-sm font-semibold px-3 py-2 rounded-lg text-rose-700 hover:bg-rose-50">Delete</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function resetJobForm() {
+            editingId = null;
+            const f = $('job-form'); f.reset();
+            fillSelect($('f-category'), A.CATEGORIES, 'pilot');
+            fillSelect($('f-region'), A.REGIONS, airline?.region || 'Europe');
+            fillSelect($('f-license'), [['', '—'], ...A.LICENSES.map(l => [l, l])], airline?.license || '');
+            aircraftBoxes($('f-aircraft'), 'aircraft', airline?.fleet || []);
+            $('bases-list').innerHTML = (airline?.bases || []).map(b => `<option value="${esc(b)}">`).join('');
+            if (airline?.bases?.length) f.base.value = airline.bases[0];
+            if (airline?.careers_url) f.apply_url.value = airline.careers_url;
+            $('job-form-title').textContent = 'Post a new job';
+            $('job-submit').textContent = 'Publish job';
+            $('job-cancel').classList.add('hidden');
+        }
+        function editJob(id) {
+            const j = jobs.find(x => x.id === id); if (!j) return;
+            resetJobForm(); editingId = id;
+            const f = $('job-form');
+            ['title','base','contract','salary','extra_info','apply_url'].forEach(k => f[k].value = j[k] || '');
+            f.category.value = j.category; f.region.value = j.region; f.license.value = j.license || '';
+            f.closes.value = j.closes || '';
+            f.requirements.value = (j.requirements || []).join('\n');
+            aircraftBoxes($('f-aircraft'), 'aircraft', j.aircraft || []);
+            $('job-form-title').textContent = 'Edit job';
+            $('job-submit').textContent = 'Save changes';
+            $('job-cancel').classList.remove('hidden');
+            showTab('post');
+        }
+        $('job-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target;
+            const row = {
+                title: f.title.value.trim(), category: f.category.value, base: f.base.value.trim(), region: f.region.value,
+                license: f.license.value, contract: f.contract.value.trim(), salary: f.salary.value.trim(),
+                closes: f.closes.value || null, aircraft: checkedValues(f, 'aircraft'),
+                requirements: lines(f.requirements.value), extra_info: f.extra_info.value.trim(), apply_url: f.apply_url.value.trim()
+            };
+            const btn = $('job-submit'); btn.disabled = true;
+            const q = editingId
+                ? sb.from('airline_jobs').update(row).eq('id', editingId)
+                : sb.from('airline_jobs').insert({ ...row, airline_id: airline.id });
+            const { error } = await q;
+            btn.disabled = false;
+            if (error) return msg('Could not save the job: ' + error.message, false);
+            msg(editingId ? 'Job updated.' : 'Job published — it is live on the site now.');
+            resetJobForm(); await loadJobs(); showTab('jobs');
+        });
+        async function toggleJob(id) {
+            const j = jobs.find(x => x.id === id);
+            const { error } = await sb.from('airline_jobs').update({ status: j.status === 'open' ? 'closed' : 'open' }).eq('id', id);
+            if (error) return msg('Could not update: ' + error.message, false);
+            await loadJobs();
+        }
+        async function deleteJob(id) {
+            if (!confirm('Delete this job permanently?')) return;
+            const { error } = await sb.from('airline_jobs').delete().eq('id', id);
+            if (error) return msg('Could not delete: ' + error.message, false);
+            msg('Job deleted.'); await loadJobs();
+        }
+
+        // ---------- Profile ----------
+        function fillProfile() {
+            const f = $('profile-form');
+            ['logo_code','website','careers_url','about'].forEach(k => f[k].value = airline[k] || '');
+            fillSelect($('p-region'), A.REGIONS, airline.region);
+            fillSelect($('p-license'), [['', '—'], ...A.LICENSES.map(l => [l, l])], airline.license || '');
+            f.bases.value = (airline.bases || []).join('\n');
+            aircraftBoxes($('p-fleet'), 'fleet', airline.fleet || []);
+        }
+        $('profile-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target;
+            const row = {
+                logo_code: f.logo_code.value.trim(), website: f.website.value.trim(), careers_url: f.careers_url.value.trim(),
+                about: f.about.value.trim(), region: f.region.value, license: f.license.value,
+                bases: lines(f.bases.value), fleet: checkedValues(f, 'fleet')
+            };
+            const { data, error } = await sb.from('airlines').update(row).eq('id', airline.id).select().single();
+            if (error) return msg('Could not save profile: ' + error.message, false);
+            airline = data;
+            $('dash-logo').textContent = airline.logo_code || airline.name.slice(0, 2).toUpperCase();
+            resetJobForm();
+            msg('Profile saved.');
+        });
+
+        // ---------- Start ----------
+        (async function init() {
+            if (!sb) return show('setup');
+            sb.auth.onAuthStateChange(evt => { if (evt === 'PASSWORD_RECOVERY') show('newpass'); });
+            if (/type=(recovery|invite)/.test(location.hash)) { show('newpass'); return; }
+            await loadAccount();
+        })();
+    </script>
+</body>
+</html>

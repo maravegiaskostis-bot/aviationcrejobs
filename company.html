@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Airline — Aviation Crew Jobs</title>
+    <meta name="description" content="Airline profile and open jobs on Aviation Crew Jobs.">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{navy:{800:'#163863',900:'#0f294a',950:'#091a30'}}}}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center shadow-sm">
+                    <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </div>
+                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-navy-900">Aviation Crew Jobs</span>
+            </a>
+            <a href="/" class="text-sm font-semibold text-sky-700 hover:underline">← Browse jobs</a>
+        </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+        <div id="loading" class="text-sm text-slate-500">Loading…</div>
+        <div id="notfound" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center"><p class="font-bold text-navy-900">Airline not found</p><a href="/" class="text-sm text-sky-700 hover:underline">Browse all jobs</a></div>
+        <div id="profile" class="hidden">
+            <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-sky-900 rounded-2xl p-6 sm:p-8 text-white mb-6">
+                <div class="flex items-center gap-4">
+                    <div id="p-logo" class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center font-extrabold text-amber-400 text-lg shrink-0"></div>
+                    <div>
+                        <h1 id="p-name" class="text-2xl sm:text-3xl font-extrabold"></h1>
+                        <p id="p-meta" class="text-sm text-sky-200 mt-1"></p>
+                    </div>
+                </div>
+                <p id="p-about" class="text-sm text-slate-200 mt-5 leading-relaxed whitespace-pre-line"></p>
+                <div id="p-links" class="flex flex-wrap gap-2 mt-5"></div>
+            </div>
+            <div id="p-facts" class="grid sm:grid-cols-2 gap-4 mb-8"></div>
+            <h2 class="text-lg font-bold text-navy-900 mb-3">Open vacancies <span id="p-count" class="ml-1 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span></h2>
+            <div id="p-jobs" class="space-y-3"></div>
+        </div>
+        <script>
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            const A = window.ACJ;
+            const LABEL = {}; A.AIRCRAFT.forEach(([g, t]) => t.forEach(([c, l]) => LABEL[c] = (['Airbus','Boeing','Embraer'].includes(g) ? g + ' ' : '') + l));
+            const ac = list => (list || []).map(c => LABEL[c] || c).join(' / ');
+            const today = new Date(); today.setHours(0,0,0,0);
+            (async () => {
+                const slug = new URLSearchParams(location.search).get('a');
+                const sb = window.getSupabase();
+                const done = () => document.getElementById('loading').classList.add('hidden');
+                if (!slug || !sb) { done(); return document.getElementById('notfound').classList.remove('hidden'); }
+                const { data: air } = await sb.from('airlines').select('*').eq('slug', slug).maybeSingle();
+                done();
+                if (!air) return document.getElementById('notfound').classList.remove('hidden');
+                document.title = air.name + ' jobs — Aviation Crew Jobs';
+                document.getElementById('p-logo').textContent = air.logo_code || air.name.slice(0, 2).toUpperCase();
+                document.getElementById('p-name').textContent = air.name;
+                document.getElementById('p-meta').textContent = [air.region, air.license].filter(Boolean).join(' • ');
+                document.getElementById('p-about').textContent = air.about || '';
+                document.getElementById('p-links').innerHTML =
+                    (air.website ? `<a href="${esc(air.website)}" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-sm font-semibold px-3 py-1.5 rounded-lg">Website ↗</a>` : '') +
+                    (air.careers_url ? `<a href="${esc(air.careers_url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-300 text-navy-950 text-sm font-bold px-3 py-1.5 rounded-lg">Careers page ↗</a>` : '');
+                const fact = (t, v) => v ? `<div class="bg-white rounded-2xl border border-slate-200 p-4"><p class="text-[11px] font-semibold uppercase text-slate-400 mb-1">${t}</p><p class="font-semibold text-navy-900 text-sm">${esc(v)}</p></div>` : '';
+                document.getElementById('p-facts').innerHTML = fact('Bases', (air.bases || []).join(' • ')) + fact('Fleet', ac(air.fleet));
+
+                const { data: rows } = await sb.from('airline_jobs').select('*, airlines(name, logo_code, slug)').eq('airline_id', air.id).eq('status', 'open').order('created_at', { ascending: false });
+                let jobs = (rows || []).map(A.toSiteJob);
+                try {
+                    const j = await (await fetch('/jobs.json?v=' + Date.now())).json();
+                    jobs = jobs.concat((j.jobs || []).filter(x => (x.company || '').toLowerCase() === air.name.toLowerCase()));
+                } catch (e) {}
+                jobs = jobs.filter(x => { const m = String(x.closes || '').match(/^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/); if (!m) return true; const d = new Date(m[3], A.MONTHS.indexOf(m[2]), +m[1]); return d >= today; });
+                document.getElementById('p-count').textContent = jobs.length;
+                document.getElementById('p-jobs').innerHTML = jobs.length ? jobs.map(x => `
+                    <article class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <p class="text-[11px] font-medium text-slate-500 mb-1">${esc(x.base)}${x.closes ? ' • Closes ' + esc(x.closes) : ''}</p>
+                        <h3 class="font-bold text-navy-900 text-base">${esc(x.title)}</h3>
+                        ${x.aircraft && x.aircraft.length ? `<p class="text-xs text-slate-600 mt-1">✈ ${esc(ac(x.aircraft))}</p>` : ''}
+                        ${x.requirements && x.requirements.length ? `<ul class="list-disc pl-5 text-sm text-slate-700 mt-3 space-y-1">${x.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+                        <a href="${esc(x.applyUrl)}" target="_blank" rel="noopener" class="inline-block mt-4 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2 rounded-xl">Apply on ${esc(air.name)}'s site ↗</a>
+                    </article>`).join('') : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">No open vacancies right now.</div>';
+                document.getElementById('profile').classList.remove('hidden');
+            })();
+        </script>
+    </main>
+    <footer class="bg-navy-950 text-slate-400 mt-16 py-8 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <span class="text-white font-bold text-sm"><span class="text-sky-400">✈</span> Aviation Crew Jobs</span>
+            <nav class="flex gap-4">
+                <a href="/" class="hover:text-white">Jobs</a>
+                <a href="/about.html" class="hover:text-white">About</a>
+                <a href="/contact.html" class="hover:text-white">Contact</a>
+                <a href="/privacy.html" class="hover:text-white">Privacy Policy</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
