@@ -70,7 +70,7 @@ collections:
                 name: "license"
                 widget: "select"
                 required: false
-                options: ["EASA", "FAA", "UK CAA", "GCAA"]
+                options: ["EASA", "FAA", "UK CAA", "GCAA", "CASA", "CAA NZ", "JCAB", "CAAT", "CAAM", "CAAS", "CAD HK", "DGCA", "ICAO"]
               - label: "Pilot rank (pilot jobs only)"
                 name: "rank"
                 widget: "select"
