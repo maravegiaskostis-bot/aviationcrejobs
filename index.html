@@ -56,6 +56,7 @@
                     <span class="text-lg sm:text-xl font-extrabold tracking-tight text-navy-900">Aviation Crew Jobs</span>
                 </a>
                 <div class="flex items-center gap-2">
+                    <button id="saved-btn" onclick="toggleSavedView()" class="hidden text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition">★ Saved jobs <span id="saved-n" class="ml-1 text-[11px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">0</span></button>
                     <a id="login-btn" href="/airline.html" class="text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition">Login</a>
                     <button onclick="openPostJobModal()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition">
                         + Post a Job <span class="hidden sm:inline text-sky-300">(Free)</span>
@@ -161,8 +162,7 @@
             <!-- Job feed -->
             <section class="lg:col-span-6 space-y-4">
                 <div class="flex items-center justify-between px-1">
-                    <h2 class="text-base font-bold text-navy-900">
-                        Active Vacancies <span id="job-count-badge" class="ml-1.5 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+                    <h2 id="vacancies-heading" class="text-base font-bold text-navy-900">Active Vacancies <span id="job-count-badge" class="ml-1.5 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
                     </h2>
                     <span class="text-xs text-slate-500">★ Featured roles appear first</span>
                 </div>
@@ -344,7 +344,19 @@
         const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
         // ---------- Saved jobs (job seeker accounts) ----------
-        let SESSION = null; const SAVED = new Set();
+        let SESSION = null; const SAVED = new Set(); let SAVED_ONLY = false;
+        function updateSavedBtn() {
+            const b = document.getElementById('saved-btn');
+            b.classList.toggle('hidden', !SESSION);
+            b.classList.toggle('bg-amber-50', SAVED_ONLY); b.classList.toggle('border-amber-300', SAVED_ONLY);
+            document.getElementById('saved-n').textContent = SAVED.size;
+            const h = document.getElementById('vacancies-heading');
+            if (h) h.firstChild.textContent = SAVED_ONLY ? 'Your Saved Jobs ' : 'Active Vacancies ';
+        }
+        function toggleSavedView() {
+            SAVED_ONLY = !SAVED_ONLY; updateSavedBtn(); renderJobs();
+            document.getElementById('job-listings-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         async function initAccount() {
             const sb = window.getSupabase && window.getSupabase();
             if (!sb) return;
@@ -354,7 +366,7 @@
             document.getElementById('login-btn').textContent = 'My account';
             const { data } = await sb.from('saved_jobs').select('job_key');
             (data || []).forEach(r => SAVED.add(r.job_key));
-            renderJobs();
+            updateSavedBtn(); renderJobs();
         }
         function saveBtn(job, big) {
             const on = SAVED.has(window.ACJ.jobKey(job));
@@ -373,7 +385,7 @@
                 if (!error) { SAVED.add(key); showToast('Saved — find it under My account.'); }
                 else showToast('Could not save this job. Please try again.');
             }
-            renderJobs();
+            updateSavedBtn(); renderJobs();
             if (!document.getElementById('job-modal').classList.contains('hidden')) openJobModal(i);
         }
 
@@ -392,6 +404,7 @@
             const region = document.getElementById('filter-region').value;
 
             const filtered = JOBS_DATA.map((j, i) => ({ ...j, _i: i })).filter(job => {
+                if (SAVED_ONLY && !SAVED.has(window.ACJ.jobKey(job))) return false;
                 if (cat !== 'all' && job.category !== cat) return false;
                 if (aircraft !== 'all' && !aircraftMatches(job, aircraft)) return false;
                 if (license !== 'all' && job.license !== license) return false;
@@ -410,7 +423,7 @@
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
-                        <p class="font-bold text-navy-900 mb-1">No matching vacancies found</p>
+                        <p class="font-bold text-navy-900 mb-1">${SAVED_ONLY ? 'No saved jobs yet — tap ☆ Save on any job' : 'No matching vacancies found'}</p>
                         <p class="text-xs text-slate-500 mb-4">Try clearing one of your filters.</p>
                         <button onclick="resetFilters()" class="bg-sky-600 text-white text-xs font-semibold px-4 py-2 rounded-xl">Reset All Filters</button>
                     </div>`;
