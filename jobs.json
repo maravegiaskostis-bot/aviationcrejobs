@@ -106,9 +106,13 @@
       "posted": "11 Dec 2026",
       "closes": "",
       "requirements": [
-        "No previous EASA Cabin Crew Attestation required"
+        "High school diploma",
+        "Fluent Greek and English, spoken and written",
+        "Able to swim well, normal vision (contact lenses accepted)",
+        "Flexible for shifts, weekends and public holidays, and to be based at any company base",
+        "Military obligations fulfilled (if applicable)"
       ],
-      "extraInfo": "Entry-level cabin crew role. Full details and requirements are on the SKY express application page.",
+      "extraInfo": "No EASA cabin crew attestation needed: SKY express trains you. Competitive salary and allowances, plus travel benefits on SKY express flights incl. first-degree family.",
       "applyUrl": "https://eforms.skyexpress.aero/eforms/ccto_03/224/"
     },
     {
@@ -442,13 +446,21 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
+      "requirements": [
+        "5,000 hrs total on multi-crew, multi-engine aircraft",
+        "1,500 hrs recent command on Airbus aircraft",
+        "150 hrs in command in the last 12 months",
+        "Valid ICAO ATPL, unrestricted Class 1 medical",
+        "ICAO English Level 5 or higher"
+      ],
+      "extraInfo": "Based in Riyadh with a full-time or lifestyle roster option (subject to criteria). Riyadh Air never asks applicants for payments or bank details.",
       "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5435/direct-entry-captain-a321/job",
       "rank": [
         "captain"
       ],
-      "typeRating": []
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -466,13 +478,20 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
+      "requirements": [
+        "1,500 hrs total on multi-crew, multi-engine jets (operating seat only)",
+        "150 hrs in the last 12 months",
+        "Valid ICAO ATPL, unrestricted Class 1 medical",
+        "ICAO English Level 4 or higher"
+      ],
+      "extraInfo": "Based in Riyadh with a full-time or lifestyle roster option (subject to criteria). Riyadh Air never asks applicants for payments or bank details.",
       "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5434/first-officer-a321/job",
       "rank": [
         "first-officer"
       ],
-      "typeRating": []
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -490,13 +509,21 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
+      "requirements": [
+        "6,000 hrs total on multi-crew, multi-engine aircraft (turbojet operating seat only)",
+        "2,000 hrs recent command on widebody aircraft",
+        "150 hrs in command in the last 12 months",
+        "Valid ICAO ATPL, unrestricted Class 1 medical",
+        "ICAO English Level 5 or higher"
+      ],
+      "extraInfo": "Based in Riyadh with a full-time or lifestyle roster option (subject to criteria). Riyadh Air never asks applicants for payments or bank details.",
       "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1123/direct-entry-captain-b787/job",
       "rank": [
         "captain"
       ],
-      "typeRating": []
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -534,13 +561,20 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
+      "requirements": [
+        "2,000 hrs total on multi-crew, multi-engine jets (operating seat only; no sim, FE or SO time)",
+        "150 hrs in the last 12 months",
+        "Valid ICAO ATPL, unrestricted Class 1 medical",
+        "ICAO English Level 4 or higher"
+      ],
+      "extraInfo": "Based in Riyadh with a full-time or lifestyle roster option (subject to criteria). Riyadh Air never asks applicants for payments or bank details.",
       "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1124/first-officer-b787/job",
       "rank": [
         "first-officer"
       ],
-      "typeRating": []
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -991,7 +1025,13 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "requirements": [],
+      "requirements": [
+        "Bachelor's degree in Business, IT, Engineering, Aviation Management or similar",
+        "At least 7 years in the airline industry",
+        "Hands-on experience with Passenger Service Systems (PSS)",
+        "Experience with airline technology transformation or system implementation",
+        "Fluent Greek and English"
+      ],
       "extraInfo": "Full details and requirements are on the SKY express application page.",
       "category": "other",
       "company": "SKY express",
@@ -1071,9 +1111,12 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "requirements": [
-        "EASA Part-66 B1 or B2 licence"
+        "Aircraft engineering degree or relevant technical training/certification",
+        "Type rating is an advantage",
+        "Fluent Greek and English, incl. aviation terminology",
+        "Very good MS Office skills"
       ],
-      "extraInfo": "SKY express operates Airbus A320 family and ATR aircraft. Full details, base and requirements are on the SKY express application page.",
+      "extraInfo": "Hangar-based role working shifts and weekends.",
       "applyUrl": "https://eforms.skyexpress.aero/eforms/hr_b1_b2/180/",
       "closes": ""
     },
@@ -1246,12 +1289,19 @@
         "A320"
       ],
       "license": "",
-      "contract": "Full-time",
+      "contract": "Full-time, Fixed-term",
       "salary": "",
       "posted": "12 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full details and requirements are on the Ryanair careers page.",
+      "requirements": [
+        "No previous cabin crew experience needed",
+        "Unrestricted right to live and work in the EU",
+        "Height 157–188 cm",
+        "Able to swim 25 m unaided",
+        "Comfortable speaking and writing English",
+        "Flexible for early starts (from 05:00) and late finishes"
+      ],
+      "extraInfo": "Recruitment event run by Crewlink. Free cabin crew training with a €28/day per diem, 5 on / 3 off roster, uncapped sales bonus and staff travel. Candidates must complete an English assessment and a situational judgement test.",
       "applyUrl": "https://careers.ryanair.com/jobs/lauda-cabin-crew-palma-de-mallorca/"
     },
     {
@@ -1299,9 +1349,17 @@
       "contract": "Full-time",
       "salary": "",
       "posted": "12 Dec 2026",
-      "closes": "15 Jan 2027",
-      "requirements": [],
-      "extraInfo": "Recruitment day on 15 January 2027 (another on 28 January 2027).",
+      "closes": "14 Jan 2027",
+      "requirements": [
+        "Aged 18 or over, high school degree",
+        "Right to live and work in Cyprus without sponsorship",
+        "Fluent English, written and spoken",
+        "Arm reach of 210 cm on tiptoes, able to swim",
+        "Live within 60 minutes of the base (or ready to move)",
+        "No tattoos or piercings visible in uniform",
+        "Passport valid for at least 6 months"
+      ],
+      "extraInfo": "Recruitment day: Best Western Plus Larco Hotel, Larnaca – 15 Jan 2027, 09:00. Applications close 24 hours before the event. Bring an English CV with ID photo. Free cabin crew training, no layovers, free and discounted tickets.",
       "applyUrl": "https://careers.wizzair.com/job/Nicosia-Cabin-Crew-Recruitment-Day-Larnaca-for-Larnaca-Base-15-January-2027-1070/1464281333/"
     },
     {
@@ -1319,9 +1377,17 @@
       "contract": "Full-time",
       "salary": "",
       "posted": "12 Dec 2026",
-      "closes": "20 Jan 2027",
-      "requirements": [],
-      "extraInfo": "Recruitment day on 20 January 2027.",
+      "closes": "19 Jan 2027",
+      "requirements": [
+        "Aged 18 or over, high school degree",
+        "Right to live and work in Serbia without sponsorship",
+        "Fluent English, written and spoken",
+        "Arm reach of 210 cm on tiptoes, able to swim",
+        "Live within 60 minutes of the base (or ready to move)",
+        "No tattoos or piercings visible in uniform",
+        "Passport valid for at least 6 months"
+      ],
+      "extraInfo": "Recruitment day: Belgrade – 20 Jan 2027. Applications close 24 hours before the event. Bring an English CV with ID photo. Free cabin crew training, no layovers, free and discounted tickets.",
       "applyUrl": "https://careers.wizzair.com/job/Beograd-Surcin-Cabin-Crew-Recruitment-Day-Belgrade-for-Belgrade-Base-20-January-2027-99999/1464280233/"
     },
     {
@@ -1339,9 +1405,17 @@
       "contract": "Full-time",
       "salary": "",
       "posted": "12 Dec 2026",
-      "closes": "28 Jan 2027",
-      "requirements": [],
-      "extraInfo": "Recruitment day on 28 January 2027.",
+      "closes": "27 Jan 2027",
+      "requirements": [
+        "Aged 18 or over, high school degree",
+        "Right to live and work in the UK without sponsorship",
+        "Fluent English, written and spoken",
+        "Arm reach of 210 cm on tiptoes, able to swim",
+        "Live within 60 minutes of the base (or ready to move)",
+        "No tattoos or piercings visible in uniform",
+        "Passport valid for at least 6 months"
+      ],
+      "extraInfo": "Recruitment day: London Luton – 28 Jan 2027. Applications close 24 hours before the event. Bring an English CV with ID photo. Free cabin crew training, no layovers, free and discounted tickets.",
       "applyUrl": "https://careers.wizzair.com/job/Luton-Cabin-Crew-Recruitment-Day-London-Luton-28-January-2027-LU2-9LY/1458242533/"
     },
     {
@@ -1359,9 +1433,17 @@
       "contract": "Full-time",
       "salary": "",
       "posted": "12 Dec 2026",
-      "closes": "7 Jan 2027",
-      "requirements": [],
-      "extraInfo": "Recruitment day on 7 January 2027.",
+      "closes": "6 Jan 2027",
+      "requirements": [
+        "Aged 18 or over, high school degree",
+        "Right to live and work in Albania without sponsorship",
+        "Fluent English, written and spoken",
+        "Arm reach of 210 cm on tiptoes, able to swim",
+        "Live within 60 minutes of the base (or ready to move)",
+        "No tattoos or piercings visible in uniform",
+        "Passport valid for at least 6 months"
+      ],
+      "extraInfo": "Recruitment day: Tirana – 7 Jan 2027. Applications close 24 hours before the event. Bring an English CV with ID photo. Free cabin crew training, no layovers, free and discounted tickets.",
       "applyUrl": "https://careers.wizzair.com/job/Rinas-Cabin-Crew-Recruitment-Day-Tirana-7-January-2027-1504/1457668933/"
     },
     {
@@ -1369,19 +1451,26 @@
       "category": "pilot",
       "company": "easyJet",
       "logoCode": "EZY",
-      "title": "A320 Rated Captains – London Gatwick (2027)",
+      "title": "A320 Rated Captains (2027) – London Gatwick",
       "base": "London Gatwick (LGW), United Kingdom",
       "region": "Europe",
       "aircraft": [
         "A320"
       ],
       "license": "UK CAA",
-      "contract": "Full-time",
+      "contract": "Full-time, Permanent",
       "salary": "",
       "posted": "12 Dec 2026",
-      "closes": "",
-      "requirements": [],
-      "extraInfo": "Full requirements are on the easyJet careers site.",
+      "closes": "13 Dec 2026",
+      "requirements": [
+        "Valid A320 type rating at time of joining",
+        "4,000 total flying hours, incl. 500 hrs on the A320 family",
+        "500 PIC hours on jets over 30 t MTOW by induction date",
+        "UK CAA licence with a valid A320 LPC at induction",
+        "UK CAA Class 1 medical, ICAO English Level 4",
+        "Right to live and work in the UK"
+      ],
+      "extraInfo": "Permanent contract, Gatwick base only. Selection: online assessments, then an assessment centre with a simulator check. Upload passport, CV with hours breakdown, licence, medical and the last 3 logbook pages.",
       "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17123",
       "rank": [
         "captain"
@@ -1395,38 +1484,48 @@
       "category": "mechanic",
       "company": "easyJet",
       "logoCode": "EZY",
-      "title": "B1 Licensed Engineer",
-      "base": "United Kingdom",
+      "title": "B1 Licensed Engineer – London Gatwick",
+      "base": "London Gatwick (LGW), United Kingdom",
       "region": "Europe",
       "aircraft": [
         "A320"
       ],
       "license": "UK CAA",
-      "contract": "Full-time",
+      "contract": "Full-time, shift-based",
       "salary": "",
       "posted": "12 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full details are on the easyJet careers site.",
-      "applyUrl": "https://careers.easyjet.com/"
+      "requirements": [
+        "UK CAA Part-66 B1 licence with A320 type rating",
+        "At least 3 years' operational line maintenance experience",
+        "Up-to-date knowledge of airworthiness legislation",
+        "Working knowledge of Health & Safety legislation and IT-based reporting systems"
+      ],
+      "extraInfo": "12-hour DDNN or 10.75-hour NNNN shifts on the A320/A320neo fleet. Up to 15% annual bonus, 7% pension, shift allowance, 25 days holiday and staff travel. A similar role is open at Luton, and B2 roles at both bases.",
+      "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17437"
     },
     {
       "featured": false,
       "category": "occ",
       "company": "easyJet",
       "logoCode": "EZY",
-      "title": "Network Control Opportunities",
-      "base": "United Kingdom",
+      "title": "ICC / Network Control – Talent Pool",
+      "base": "London Luton (LTN), United Kingdom",
       "region": "Europe",
       "aircraft": [],
       "license": "",
-      "contract": "Full-time",
+      "contract": "Full-time, 24/7 shifts",
       "salary": "",
       "posted": "12 Dec 2026",
-      "closes": "",
-      "requirements": [],
-      "extraInfo": "Roles in easyJet's network control centre. Full details are on the easyJet careers site.",
-      "applyUrl": "https://careers.easyjet.com/"
+      "closes": "1 Jan 2027",
+      "requirements": [
+        "Experience in aviation, transport, logistics, planning, scheduling, customer service, emergency response or another fast-moving operation",
+        "Organised, accurate and confident making decisions under pressure",
+        "Clear communication and good computer skills",
+        "Able to work rotating 24/7 shifts incl. nights, weekends and public holidays"
+      ],
+      "extraInfo": "An expression of interest for future roles in Operations, Crewing, Customer Disruption and Flight Planning at easyJet's Integrated Control Centre. Up to 20% bonus, 7% pension, private medical insurance.",
+      "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17564"
     },
     {
       "featured": false,
@@ -1587,12 +1686,18 @@
         "B737"
       ],
       "license": "UK CAA",
-      "contract": "Full-time",
+      "contract": "Full-time, Permanent (37.5 hrs/week)",
       "salary": "",
       "posted": "12 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full details are on the TUI careers site.",
+      "requirements": [
+        "Completed aeronautical engineering apprenticeship",
+        "Experience in a base maintenance environment",
+        "Willing to work shifts",
+        "Able to obtain an airport security pass",
+        "5 years of references and criminal record checks"
+      ],
+      "extraInfo": "Base Maintenance team at Luton, working on airframe systems, engines and components across the TUI fleet. Discretionary bonus, travel benefits and a career path towards Aircraft Engineer.",
       "applyUrl": "https://careers.tuigroup.com/en/job/luton/aircraft-mechanic/2937/47591265856"
     },
     {
@@ -1605,12 +1710,18 @@
       "region": "Europe",
       "aircraft": [],
       "license": "",
-      "contract": "Full-time",
+      "contract": "Full-time, Permanent, 24/7 shifts",
       "salary": "",
       "posted": "12 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Maintenance Control Centre role. Full details are on the TUI careers site.",
+      "requirements": [
+        "Recognised aircraft engineering apprenticeship or equivalent experience",
+        "CAA/EASA A or B licence preferred but not essential",
+        "Significant troubleshooting and AOG recovery experience",
+        "Boeing BCS and AMOS knowledge (incl. maintenance planning)",
+        "Willing to support the operation at short notice, including overseas"
+      ],
+      "extraInfo": "Maintenance Operations Control role supporting engineers and flight ops 24/7, monitoring fleet reliability on the Aviatar platform and ACARS. Reports to the MOC Duty Manager.",
       "applyUrl": "https://careers.tuigroup.com/en/job/luton/moc-support-engineer/2937/43060388800"
     },
     {
@@ -1813,12 +1924,18 @@
         "B787"
       ],
       "license": "UK CAA",
-      "contract": "Full-time",
-      "salary": "",
+      "contract": "Full-time, Permanent (37.5 hrs/week, shifts)",
+      "salary": "Competitive + shift allowance",
       "posted": "12 Dec 2026",
       "closes": "20 Dec 2026",
-      "requirements": [],
-      "extraInfo": "Full details are on the Virgin Atlantic careers site.",
+      "requirements": [
+        "UK CAA Part-66 B2 licence",
+        "Company approvals on one or more widebody types (A330, A350 or B787, RR Trent)",
+        "Proven certifying engineer experience, incl. supervising small teams",
+        "Recent hands-on line and/or base maintenance experience",
+        "Full UK driving licence"
+      ],
+      "extraInfo": "Heathrow hangar. Applications reviewed on a rolling basis and the advert may close early.",
       "applyUrl": "https://careers.virginatlantic.com/search-and-apply/b2-certifying-engineer"
     },
     {
@@ -1853,16 +1970,22 @@
       "company": "Vueling",
       "logoCode": "VY",
       "title": "Dispatch & Ops Engineering Safety and Compliance Officer",
-      "base": "Barcelona (BCN), Spain",
+      "base": "Viladecans – Barcelona, Spain",
       "region": "Europe",
       "aircraft": [],
-      "license": "",
+      "license": "EASA",
       "contract": "Full-time",
       "salary": "",
       "posted": "12 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Full details are on the Vueling careers site.",
+      "requirements": [
+        "Degree in Aerospace Engineering or Aeronautical Management, or extensive flight dispatch / iOCC experience",
+        "2 years in iOCC and/or Operations Engineering roles",
+        "Good knowledge of EASA regulations and Safety Management Systems",
+        "Experience with compliance audits and non-conformity management",
+        "English C1 and fluent Spanish"
+      ],
+      "extraInfo": "Oversees safety risks in the iOCC and Operations Engineering and runs compliance audits of the AOC and contracted providers. Benefits: flight benefits, variable pay, flexible benefits and health programme.",
       "applyUrl": "https://careers.vueling.com/jobs/8784165-dispatch-and-ops-engineering-safety-compliance-officer"
     },
     {
@@ -1882,8 +2005,8 @@
       "posted": "12 Dec 2026",
       "closes": "",
       "requirements": [],
-      "extraInfo": "Eurowings is recruiting ready-entry and direct-entry First Officers and Captains. Apply through the Lufthansa Group careers portal linked from the Eurowings career page.",
-      "applyUrl": "https://eurowings.com/career",
+      "extraInfo": "Eurowings says on its careers site that it is looking for pilots. Open the Cockpit Crew section there for current positions and requirements.",
+      "applyUrl": "https://careers.eurowings.com/en/",
       "rank": [
         "captain",
         "first-officer"
@@ -1898,29 +2021,97 @@
       "category": "pilot",
       "company": "Condor",
       "logoCode": "DE",
-      "title": "First Officers & Captains (A330 / A32X)",
-      "base": "Frankfurt (FRA) and German bases",
+      "title": "First Officer A32X (A320 type rated)",
+      "base": "Germany (Condor bases)",
       "region": "Europe",
       "aircraft": [
-        "A320",
-        "A330"
+        "A320"
       ],
       "license": "EASA",
       "contract": "Full-time",
       "salary": "",
       "posted": "12 Dec 2026",
       "closes": "",
-      "requirements": [],
-      "extraInfo": "Condor regularly recruits First Officers and Captains; an A330 and/or A32X type rating is preferred. Applications go through Interpersonal.",
-      "applyUrl": "https://www.condor.com/de/unternehmen/jobs-karriere/berufserfahrene.jsp",
+      "requirements": [
+        "Valid A320 type rating",
+        "At least 150 flight hours after LIFUS (desirable)",
+        "Fluent German and English, written and spoken (Language Proficiency Level 4)",
+        "General or subject-specific higher education entrance qualification (Fachhochschulreife / Hochschulreife)"
+      ],
+      "extraInfo": "Flying Condor's A320/A321 fleet, with A32Xneo aircraft joining. Selection is run by Interpersonal through Condor's page on career.aero.",
+      "applyUrl": "https://www.career.aero/condor/de/job/show/id/4228",
       "rank": [
-        "captain",
         "first-officer"
       ],
       "typeRating": [
-        "rated",
-        "non-rated"
+        "rated"
       ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "easyJet",
+      "logoCode": "EZY",
+      "region": "Europe",
+      "license": "UK CAA",
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "",
+      "extraInfo": "Permanent contract, Manchester base only. Selection: online assessments, then an assessment centre with a simulator check.",
+      "title": "A320 Rated Captains (2027) – Manchester",
+      "base": "Manchester (MAN), United Kingdom",
+      "aircraft": [
+        "A320"
+      ],
+      "contract": "Full-time, Permanent",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ],
+      "requirements": [
+        "Valid A320 type rating at time of joining",
+        "4,000 total flying hours, incl. 500 hrs on the A320 family",
+        "500 PIC hours on jets over 30 t MTOW by induction date",
+        "UK CAA licence with a valid A320 LPC at induction",
+        "UK CAA Class 1 medical, ICAO English Level 4",
+        "Right to live and work in the UK"
+      ],
+      "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17417"
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "easyJet",
+      "logoCode": "EZY",
+      "region": "Europe",
+      "license": "UK CAA",
+      "salary": "",
+      "posted": "12 Dec 2026",
+      "closes": "13 Dec 2026",
+      "extraInfo": "easyJet pays for the A320 type rating (with a contractual bond), followed by the operator conversion course. Gatwick base only.",
+      "title": "Non-Type Rated Captains (2027) – London Gatwick",
+      "base": "London Gatwick (LGW), United Kingdom",
+      "aircraft": [
+        "A320"
+      ],
+      "contract": "Full-time, Permanent",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "non-rated"
+      ],
+      "requirements": [
+        "Commercial passenger Captain on jets over 30 t MTOW within the last 12 months",
+        "4,000 total flying hours",
+        "1,000 PIC hours on jets over 30 t MTOW by induction date",
+        "UK CAA licence and Class 1 medical, ICAO English Level 4",
+        "Right to live and work in the UK",
+        "Available to start an A320 type rating course in February 2027"
+      ],
+      "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17124"
     }
   ]
 }

@@ -26,7 +26,7 @@ window.ACJ = {
     ],
     CATEGORIES: [['pilot','Pilot / Flight Crew'], ['cabin','Cabin Crew'], ['mechanic','Maintenance & Engineering'], ['occ','Operations Control (OCC)'], ['administrative','Administrative & Office'], ['other','Other']],
     REGIONS: ['Europe', 'Middle East', 'North America', 'Central Asia', 'Asia-Pacific', 'Africa'],
-    LICENSES: ['EASA', 'FAA', 'UK CAA', 'GCAA'],
+    LICENSES: ['EASA', 'FAA', 'UK CAA', 'GCAA', 'CASA', 'CAA NZ', 'JCAB', 'CAAT', 'CAAM', 'CAAS', 'CAD HK', 'DGCA', 'ICAO'],
     MONTHS: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     fmtDate: function (iso) {
         if (!iso) return '';
