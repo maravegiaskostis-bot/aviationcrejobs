@@ -1,11 +1,10 @@
 {
   "jobs": [
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Aegean Airlines",
-      "logoCode": "AEG",
       "title": "Type Rated Captains A320",
+      "logoCode": "AEG",
+      "category": "pilot",
       "base": "Athens (ATH), Greece",
       "region": "Europe",
       "aircraft": [
@@ -25,14 +24,14 @@
         "Unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance, profitability bonus, 50% higher flying allowance in summer and staff travel.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Type-Rated-Captains-for-A320/1347735255/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Type-Rated-Captains-for-A320/1347735255/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Aegean Airlines",
-      "logoCode": "AEG",
       "title": "Non-Type Rated Captains A320",
+      "logoCode": "AEG",
+      "category": "pilot",
       "base": "Athens (ATH), Greece",
       "region": "Europe",
       "aircraft": [
@@ -52,14 +51,14 @@
         "Unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance, profitability bonus, 50% higher flying allowance in summer and staff travel.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-Captains-for-A320/1353411555/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-Captains-for-A320/1353411555/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "cabin",
       "company": "Aegean Airlines",
-      "logoCode": "AEG",
       "title": "Cabin Crew Member (Athens)",
+      "logoCode": "AEG",
+      "category": "cabin",
       "base": "Athens (ATH), Greece",
       "region": "Europe",
       "aircraft": [],
@@ -74,14 +73,14 @@
         "French, Russian, Italian or German is an asset"
       ],
       "extraInfo": "Apply with a CV and a recent passport photo. Benefits listed by Aegean include flight tickets, private health insurance and structured professional training.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Cabin-Crew-Member-%28Based-in-Athens%29/1353551255/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Cabin-Crew-Member-%28Based-in-Athens%29/1353551255/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "cabin",
       "company": "SKY express",
-      "logoCode": "SKY",
       "title": "Cabin Crew Member (No EASA Attestation Required)",
+      "logoCode": "SKY",
+      "category": "cabin",
       "base": "Greece",
       "region": "Europe",
       "aircraft": [
@@ -97,14 +96,14 @@
         "No previous EASA Cabin Crew Attestation required"
       ],
       "extraInfo": "Entry-level cabin crew role. Full details and requirements are on the SKY express application page.",
-      "applyUrl": "https://eforms.skyexpress.aero/eforms/ccto_03/224/"
+      "applyUrl": "https://eforms.skyexpress.aero/eforms/ccto_03/224/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Emirates",
-      "logoCode": "EK",
       "title": "Direct Entry Captain (A350 / A380)",
+      "logoCode": "EK",
+      "category": "pilot",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -125,14 +124,14 @@
         "A350: 3,000 hrs PIC on any Airbus FBW (excl. A220) and currently flying Airbus FBW as Captain"
       ],
       "extraInfo": "Monthly take-home cash about AED 48,000 (based on 85 flying hours). Company accommodation with utilities, education allowance for up to 3 children, 42 days annual leave with Business Class tickets, pension contribution, medical and loss-of-licence insurance, and annual profit share. Attach CV, passport, ATPL and Class 1 medical when applying.",
-      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/186"
+      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/186",
+      "featured": true
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Emirates",
-      "logoCode": "EK",
       "title": "First Officer (B777 / A350 / A380)",
+      "logoCode": "EK",
+      "category": "pilot",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -154,14 +153,14 @@
         "ICAO English Level 4 or above"
       ],
       "extraInfo": "Monthly take-home cash about AED 32,100 (based on 85 flying hours). Enhanced package for pilots with 4,000+ hrs on ≥20T jets (incl. 2,000 on ≥50T) and ICAO English Level 5. Company accommodation with utilities, education allowance, 42 days annual leave, pension contribution, medical insurance and annual profit share. Attach CV, passport, licence and Class 1 medical when applying.",
-      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/5"
+      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/5",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "cabin",
       "company": "Emirates",
-      "logoCode": "EK",
       "title": "Cabin Crew",
+      "logoCode": "EK",
+      "category": "cabin",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [],
@@ -179,14 +178,14 @@
         "Able to meet UAE employment visa requirements"
       ],
       "extraInfo": "Pay: basic salary AED 4,980/month plus flying pay of AED 69.60/hour (avg. 80-100 hrs/month) and overseas meal allowance (Grade II, Economy). Free accommodation and transport, profit share, medical, life and dental insurance, and discounted travel for friends and family. Have a recent CV in English and a recent photo ready.",
-      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/267"
+      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/267",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Etihad Airways",
-      "logoCode": "EY",
       "title": "Freighter First Officer (Cargo)",
+      "logoCode": "EY",
+      "category": "pilot",
       "base": "Abu Dhabi (AUH), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -206,14 +205,14 @@
         "English Level 4 or above"
       ],
       "extraInfo": "175-day working pattern. Package combines basic salary, productivity and variable pay and an annual incentive. Benefits include medical and life insurance, staff travel and end-of-service benefits.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000164478102-freighter-first-officer"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000164478102-freighter-first-officer",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Etihad Airways",
-      "logoCode": "EY",
       "title": "Captain A320",
+      "logoCode": "EY",
+      "category": "pilot",
       "base": "Abu Dhabi (AUH), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -234,14 +233,14 @@
         "TRE/TRI an advantage"
       ],
       "extraInfo": "Package based on 75 flying hours a month, including housing, layover and meal allowances. Education allowance for up to 3 children, 42 days annual leave, income protection, staff travel and relocation support.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160539989-captain-a320"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160539989-captain-a320",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Etihad Airways",
-      "logoCode": "EY",
       "title": "Captain A330",
+      "logoCode": "EY",
+      "category": "pilot",
       "base": "Abu Dhabi (AUH), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -262,14 +261,14 @@
         "TRE/TRI an advantage"
       ],
       "extraInfo": "Package based on 75 flying hours a month, including housing, layover and meal allowances. Education allowance for up to 3 children, 42 days annual leave, income protection, staff travel and relocation support.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160537469-captain-a330-"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160537469-captain-a330-",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "flydubai",
-      "logoCode": "FZ",
       "title": "Captain B737 (Type Rated & Non-Type Rated)",
+      "logoCode": "FZ",
+      "category": "pilot",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -287,14 +286,14 @@
         "High school diploma or equivalent"
       ],
       "extraInfo": "Benefits include education assistance, medical insurance, 42 days paid leave, annual leave ticket, concessional travel and pilot income protection. Training bond of 3 years: USD 24,000 (type rated) or USD 36,000 (non-type rated).",
-      "applyUrl": "https://careers.flydubai.com/captain"
+      "applyUrl": "https://careers.flydubai.com/captain",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "flydubai",
-      "logoCode": "FZ",
       "title": "First Officer B737 (Type Rated & Non-Type Rated)",
+      "logoCode": "FZ",
+      "category": "pilot",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -312,14 +311,14 @@
         "High school diploma or equivalent"
       ],
       "extraInfo": "AED 35,250 a month covers basic salary, housing and transport; flying pay averages AED 11,410 a month at about 70 hours. Benefits include education assistance, medical insurance, 42 days paid leave and concessional travel. Training bond of 3 years: USD 24,000 (type rated) or USD 36,000 (non-type rated).",
-      "applyUrl": "https://careers.flydubai.com/first-officer"
+      "applyUrl": "https://careers.flydubai.com/first-officer",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "flydubai",
-      "logoCode": "FZ",
       "title": "Second Officer B737 (Low Hours)",
+      "logoCode": "FZ",
+      "category": "pilot",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -339,14 +338,14 @@
         "High school diploma or equivalent"
       ],
       "extraInfo": "Entry-level role for low-hours pilots. Benefits include medical insurance, 36 days paid leave, annual leave ticket and pilot income protection. Training bond of 5 years: USD 36,000.",
-      "applyUrl": "https://careers.flydubai.com/second-officer"
+      "applyUrl": "https://careers.flydubai.com/second-officer",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "cabin",
       "company": "flydubai",
-      "logoCode": "FZ",
       "title": "Cabin Crew",
+      "logoCode": "FZ",
+      "category": "cabin",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -366,14 +365,14 @@
         "No visible tattoos in uniform; willing to relocate to Dubai"
       ],
       "extraInfo": "AED 8,275 a month covers basic salary, housing and transport; flying pay averages AED 4,500 a month at about 90 hours. Benefits include medical insurance, 30 days paid leave and annual leave ticket. Training bond of USD 2,650 in the first year.",
-      "applyUrl": "https://careers.flydubai.com/cabin-crew"
+      "applyUrl": "https://careers.flydubai.com/cabin-crew",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Riyadh Air",
-      "logoCode": "RX",
       "title": "Direct Entry Captain A321",
+      "logoCode": "RX",
+      "category": "pilot",
       "base": "Riyadh (RUH), Saudi Arabia",
       "region": "Middle East",
       "aircraft": [
@@ -386,14 +385,14 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5435/direct-entry-captain-a321/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5435/direct-entry-captain-a321/job",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Riyadh Air",
-      "logoCode": "RX",
       "title": "First Officer A321",
+      "logoCode": "RX",
+      "category": "pilot",
       "base": "Riyadh (RUH), Saudi Arabia",
       "region": "Middle East",
       "aircraft": [
@@ -406,14 +405,14 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5434/first-officer-a321/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5434/first-officer-a321/job",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Riyadh Air",
-      "logoCode": "RX",
       "title": "Direct Entry Captain B787",
+      "logoCode": "RX",
+      "category": "pilot",
       "base": "Riyadh (RUH), Saudi Arabia",
       "region": "Middle East",
       "aircraft": [
@@ -426,14 +425,14 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1123/direct-entry-captain-b787/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1123/direct-entry-captain-b787/job",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "mechanic",
       "company": "flydubai",
-      "logoCode": "FZ",
       "title": "Engineering & Maintenance Roles (multiple)",
+      "logoCode": "FZ",
+      "category": "mechanic",
       "base": "Dubai (DXB), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -446,14 +445,14 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Roles across Line Maintenance, Technical Services, Materials and Workshops on the B737 NG and MAX fleet. Package includes basic salary plus housing, transport and engineering allowances, education assistance, medical insurance and annual leave ticket. You can also join the flydubai Talent Community for roles not yet posted.",
-      "applyUrl": "https://careers.flydubai.com/engineering"
+      "applyUrl": "https://careers.flydubai.com/engineering",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Riyadh Air",
-      "logoCode": "RX",
       "title": "First Officer B787",
+      "logoCode": "RX",
+      "category": "pilot",
       "base": "Riyadh (RUH), Saudi Arabia",
       "region": "Middle East",
       "aircraft": [
@@ -466,14 +465,14 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1124/first-officer-b787/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1124/first-officer-b787/job",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Etihad Airways",
-      "logoCode": "EY",
       "title": "First Officer A330",
+      "logoCode": "EY",
+      "category": "pilot",
       "base": "Abu Dhabi (AUH), UAE",
       "region": "Middle East",
       "aircraft": [
@@ -493,14 +492,14 @@
         "Under 50 on joining; ICAO English Level 4 or better"
       ],
       "extraInfo": "Package based on 75 flying hours a month, including housing, layover and meal allowances. Education allowance for up to 3 children, 42 days annual leave, income protection, staff travel and relocation support.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160536789-first-officer-a330"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160536789-first-officer-a330",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "cabin",
       "company": "DAT (Danish Air Transport)",
-      "logoCode": "DAT",
       "title": "A320 Cabin Attendant",
+      "logoCode": "DAT",
+      "category": "cabin",
       "base": "Copenhagen (CPH), Denmark",
       "region": "Europe",
       "aircraft": [
@@ -520,13 +519,14 @@
         "Available to start 1 March 2027"
       ],
       "extraInfo": "Training at the OCC in Kaunas, Lithuania. Staff travel on 70+ airlines via MY ID TRAVEL for you, your immediate family and companions.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/airbus-cabin-attendants-copenhagen/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/airbus-cabin-attendants-copenhagen/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "DAT (Danish Air Transport)",
+      "title": "A320 Captain",
       "logoCode": "DAT",
+      "category": "pilot",
       "base": "Copenhagen (CPH), Denmark",
       "region": "Europe",
       "aircraft": [
@@ -537,7 +537,6 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "title": "A320 Captain",
       "requirements": [
         "Minimum 3,500 total flight hours",
         "Minimum 1,000 hours PIC on the A320 family",
@@ -547,13 +546,14 @@
         "Right to live and work in Denmark; clean criminal record; valid driving licence"
       ],
       "extraInfo": "Danish employment contract. Selection: interview, psychological assessment and simulator check. Scandinavian language skills are an advantage.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/a320-captains-copenhagen/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/a320-captains-copenhagen/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "DAT (Danish Air Transport)",
+      "title": "A320 First Officer",
       "logoCode": "DAT",
+      "category": "pilot",
       "base": "Copenhagen (CPH), Denmark",
       "region": "Europe",
       "aircraft": [
@@ -564,7 +564,6 @@
       "salary": "",
       "posted": "11 Dec 2026",
       "closes": "",
-      "title": "A320 First Officer",
       "requirements": [
         "Valid A320 type rating and completed EASA operator conversion course",
         "Minimum 500 hours on the A320 family",
@@ -573,14 +572,14 @@
         "Right to live and work in Denmark; clean criminal record; valid driving licence"
       ],
       "extraInfo": "Danish employment contract. Scandinavian language skills are an advantage.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/a320-first-officers-copenhagen/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/a320-first-officers-copenhagen/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "DAT (Danish Air Transport)",
-      "logoCode": "DAT",
       "title": "ATR Type-Rated Captains & First Officers",
+      "logoCode": "DAT",
+      "category": "pilot",
       "base": "Denmark, Norway, Italy & Germany (approved home base)",
       "region": "Europe",
       "aircraft": [
@@ -598,14 +597,14 @@
         "English Language Proficiency Level 4 or higher"
       ],
       "extraInfo": "Flexible (20-10) or fixed (14-14) rosters, guaranteed days off, commuting possible. EUR 1,500 sign-on bonus for Captains, fast-track command for First Officers and a possible later move to the A320. Applications are handled by Nordic Crew Supply (NCS) for DAT.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains-and-first-officers/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains-and-first-officers/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "DAT (Danish Air Transport)",
-      "logoCode": "DAT",
       "title": "Direct Entry ATR Captain",
+      "logoCode": "DAT",
+      "category": "pilot",
       "base": "Approved home base (commuter-friendly roster)",
       "region": "Europe",
       "aircraft": [
@@ -624,14 +623,14 @@
         "Right to work in the EU; valid driving licence"
       ],
       "extraInfo": "Flexible (20-10) or fixed (14-14) rosters with guaranteed days off. EUR 1,500 sign-on bonus and a possible later move to the A320. Applications accepted year-round via Nordic Crew Supply (NCS).",
-      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "DAT (Danish Air Transport)",
-      "logoCode": "DAT",
       "title": "Airbus Chief Pilot (A320)",
+      "logoCode": "DAT",
+      "category": "pilot",
       "base": "Kaunas (KUN), Lithuania",
       "region": "Europe",
       "aircraft": [
@@ -651,10 +650,16 @@
         "Management experience an advantage"
       ],
       "extraInfo": "Combines line flying with Chief Pilot duties, with at least 10 days a month at the Lithuanian headquarters.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/a320-chief-pilot/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/a320-chief-pilot/",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "Aegean Airlines",
+      "title": "Digital Data Analyst",
+      "logoCode": "AEG",
+      "category": "administrative",
+      "base": "Athens (ATH), Greece",
+      "region": "Europe",
       "aircraft": [],
       "license": "",
       "contract": "Full-time",
@@ -669,16 +674,16 @@
         "Military service completed, where applicable"
       ],
       "extraInfo": "Digital & eCommerce team: website and app reporting (GA4, Data Studio), tracking with Google Tag Manager, dashboards, A/B test and SEO analysis. Benefits listed by Aegean include flight tickets and private health insurance. Apply with a CV in English.",
-      "category": "administrative",
-      "company": "Aegean Airlines",
-      "logoCode": "AEG",
-      "title": "Digital Data Analyst",
-      "base": "Athens (ATH), Greece",
-      "region": "Europe",
-      "applyUrl": "https://jobs.aegeanair.com/job/Digital-Data-Analyst/1379667055/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Digital-Data-Analyst/1379667055/",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "Etihad Airways",
+      "title": "Cabin Crew",
+      "logoCode": "EY",
+      "category": "cabin",
+      "base": "Abu Dhabi (AUH), UAE",
+      "region": "Middle East",
       "aircraft": [],
       "license": "GCAA",
       "contract": "Full-time",
@@ -693,16 +698,16 @@
         "No visible tattoos or piercings in uniform"
       ],
       "extraInfo": "Salary includes flight-hour and layover pay depending on roster. Benefits include furnished shared accommodation, free transport, 30 days annual leave, worldwide medical insurance and staff travel.",
-      "category": "cabin",
-      "company": "Etihad Airways",
-      "logoCode": "EY",
-      "title": "Cabin Crew",
-      "base": "Abu Dhabi (AUH), UAE",
-      "region": "Middle East",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000153721915-cabin-crew"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000153721915-cabin-crew",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "Marathon Airlines",
+      "title": "Crew Planning & Control Officer",
+      "logoCode": "MAR",
+      "category": "occ",
+      "base": "Glyfada, Athens, Greece",
+      "region": "Europe",
       "aircraft": [],
       "license": "EASA",
       "contract": "Full-time",
@@ -718,16 +723,16 @@
         "Excellent English"
       ],
       "extraInfo": "Schedules and monitors flight and cabin crew within EASA Flight Time Limitations and makes real-time roster changes during disruptions.",
-      "category": "occ",
-      "company": "Marathon Airlines",
-      "logoCode": "MAR",
-      "title": "Crew Planning & Control Officer",
-      "base": "Glyfada, Athens, Greece",
-      "region": "Europe",
-      "applyUrl": "https://flymarathon.aero/careers/crew-planning-control-officer/"
+      "applyUrl": "https://flymarathon.aero/careers/crew-planning-control-officer/",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "Marathon Airlines",
+      "title": "Flight Operations Officer",
+      "logoCode": "MAR",
+      "category": "occ",
+      "base": "Glyfada, Athens, Greece",
+      "region": "Europe",
       "aircraft": [],
       "license": "EASA",
       "contract": "Full-time",
@@ -741,16 +746,16 @@
         "Fluent English; other languages an advantage"
       ],
       "extraInfo": "Flight planning and briefings, managing delays and disruptions, and coordinating with crews, ATC and ground handlers from the Operations Control Center. Apply with a cover letter and CV.",
-      "category": "occ",
-      "company": "Marathon Airlines",
-      "logoCode": "MAR",
-      "title": "Flight Operations Officer",
-      "base": "Glyfada, Athens, Greece",
-      "region": "Europe",
-      "applyUrl": "https://flymarathon.aero/careers/flight-operations-officer/"
+      "applyUrl": "https://flymarathon.aero/careers/flight-operations-officer/",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "Air Dolomiti (Lufthansa Group)",
+      "title": "Direct Entry Captain",
+      "logoCode": "EN",
+      "category": "pilot",
+      "base": "Florence (FLR) or Venice (VCE), Italy",
+      "region": "Europe",
       "aircraft": [
         "Embraer"
       ],
@@ -768,16 +773,16 @@
         "EU citizenship or unlimited residence and work permit"
       ],
       "extraInfo": "Entry bonus for selected candidates. Benefits include a 13th salary, company pension plan and flight privileges.",
-      "category": "pilot",
-      "company": "Air Dolomiti (Lufthansa Group)",
-      "logoCode": "EN",
-      "title": "Direct Entry Captain",
-      "base": "Florence (FLR) or Venice (VCE), Italy",
-      "region": "Europe",
-      "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=132950"
+      "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=132950",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "Lufthansa Aviation Training",
+      "title": "Aircraft Maintenance Technician (Cat A / B1.2)",
+      "logoCode": "LAT",
+      "category": "mechanic",
+      "base": "Rostock-Laage, Germany",
+      "region": "Europe",
       "aircraft": [],
       "license": "EASA",
       "contract": "Full-time, 2-year contract",
@@ -792,16 +797,16 @@
         "Ability to obtain security clearance (ZUP)"
       ],
       "extraInfo": "Maintaining the light piston training fleet of the Lufthansa Pilot Academy. Multiple positions.",
-      "category": "mechanic",
-      "company": "Lufthansa Aviation Training",
-      "logoCode": "LAT",
-      "title": "Aircraft Maintenance Technician (Cat A / B1.2)",
-      "base": "Rostock-Laage, Germany",
-      "region": "Europe",
-      "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=134518"
+      "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=134518",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "SAS Scandinavian Airlines",
+      "title": "Direct Entry Captain E195 (TR/NTR)",
+      "logoCode": "SK",
+      "category": "pilot",
+      "base": "Copenhagen, Oslo, Bergen or Stockholm",
+      "region": "Europe",
       "aircraft": [
         "E2"
       ],
@@ -818,16 +823,16 @@
         "4,000 hrs incl. 250 PIC/PICUS, or 3,500 hrs incl. 500 PIC >16T, or 3,000 hrs incl. 1,000 PIC >16T"
       ],
       "extraInfo": "Fully funded type rating (3-year bond), 42 days annual leave, at least 11 days off per month and worldwide staff travel. Fixed base of your choice.",
-      "category": "pilot",
-      "company": "SAS Scandinavian Airlines",
-      "logoCode": "SK",
-      "title": "Direct Entry Captain E195 (TR/NTR)",
-      "base": "Copenhagen, Oslo, Bergen or Stockholm",
-      "region": "Europe",
-      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-DIRECT-ENTRY-CAPTAIN-E195-%28TRNTR%29-ALL-BASES/1291477801/"
+      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-DIRECT-ENTRY-CAPTAIN-E195-%28TRNTR%29-ALL-BASES/1291477801/",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "SAS Scandinavian Airlines",
+      "title": "Experienced First Officer (E195 & A320)",
+      "logoCode": "SK",
+      "category": "pilot",
+      "base": "Copenhagen, Oslo, Stockholm or Bergen",
+      "region": "Europe",
       "aircraft": [
         "Embraer",
         "A320"
@@ -845,16 +850,16 @@
         "Right to live and work in the EU"
       ],
       "extraInfo": "Recruiting for summer 2027. Bases: BGO (E195), ARN (A320), OSL and CPH (E195 and A320). Non-Scandinavian EASA licences must be converted before course start.",
-      "category": "pilot",
-      "company": "SAS Scandinavian Airlines",
-      "logoCode": "SK",
-      "title": "Experienced First Officer (E195 & A320)",
-      "base": "Copenhagen, Oslo, Stockholm or Bergen",
-      "region": "Europe",
-      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-EXPERIENCED-FIRST-OFFICER/1288107401/"
+      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-EXPERIENCED-FIRST-OFFICER/1288107401/",
+      "featured": false
     },
     {
-      "featured": false,
+      "company": "SKY express",
+      "title": "Business Process Lead & PSS Administrator",
+      "logoCode": "SKY",
+      "category": "other",
+      "base": "Greece",
+      "region": "Europe",
       "aircraft": [],
       "license": "",
       "contract": "",
@@ -863,20 +868,14 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full details and requirements are on the SKY express application page.",
-      "category": "other",
-      "company": "SKY express",
-      "logoCode": "SKY",
-      "title": "Business Process Lead & PSS Administrator",
-      "base": "Greece",
-      "region": "Europe",
-      "applyUrl": "https://eforms.skyexpress.aero/eforms/it_pssa/282/"
+      "applyUrl": "https://eforms.skyexpress.aero/eforms/it_pssa/282/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Aegean Airlines",
-      "logoCode": "AEG",
       "title": "Non-Type Rated First Officers (A320 & ATR 42/72)",
+      "logoCode": "AEG",
+      "category": "pilot",
       "base": "Athens (ATH), Greece",
       "region": "Europe",
       "aircraft": [
@@ -898,14 +897,14 @@
         "Unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance and staff travel.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-First-Officers-A320-&-ATR-4272/1345969155/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-First-Officers-A320-&-ATR-4272/1345969155/",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "mechanic",
       "company": "SKY express",
-      "logoCode": "SKY",
       "title": "Aircraft Stores Personnel",
+      "logoCode": "SKY",
+      "category": "mechanic",
       "base": "Greece",
       "region": "Europe",
       "aircraft": [],
@@ -913,17 +912,17 @@
       "contract": "",
       "salary": "",
       "posted": "11 Dec 2026",
+      "closes": "",
       "requirements": [],
       "extraInfo": "Stores and parts role in SKY express maintenance. Full details, base and requirements are on the SKY express application page.",
       "applyUrl": "https://eforms.skyexpress.aero/eforms/hrtechsp_02/98/",
-      "closes": ""
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "mechanic",
       "company": "SKY express",
-      "logoCode": "SKY",
       "title": "Aircraft Engineers — Licensed B1 & Avionics B2",
+      "logoCode": "SKY",
+      "category": "mechanic",
       "base": "Greece",
       "region": "Europe",
       "aircraft": [
@@ -934,19 +933,19 @@
       "contract": "",
       "salary": "",
       "posted": "11 Dec 2026",
+      "closes": "",
       "requirements": [
         "EASA Part-66 B1 or B2 licence"
       ],
       "extraInfo": "SKY express operates Airbus A320 family and ATR aircraft. Full details, base and requirements are on the SKY express application page.",
       "applyUrl": "https://eforms.skyexpress.aero/eforms/hr_b1_b2/180/",
-      "closes": ""
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Air Astana",
-      "logoCode": "KC",
       "title": "First Officer — Non-Type Rated",
+      "logoCode": "KC",
+      "category": "pilot",
       "base": "Almaty (ALA), Kazakhstan",
       "region": "Central Asia",
       "aircraft": [],
@@ -965,14 +964,14 @@
         "Flown a multi-engine, multi-crew aeroplane within the last 6 months (other applicants may be considered based on overall experience)"
       ],
       "extraInfo": "Further details are on the Air Astana careers page.",
-      "applyUrl": "https://job.airastana.com/vacancies/detail/b37e4923-2b57-b267-67e4-cf65dbcb655b"
+      "applyUrl": "https://job.airastana.com/vacancies/detail/b37e4923-2b57-b267-67e4-cf65dbcb655b",
+      "featured": false
     },
     {
-      "featured": false,
-      "category": "pilot",
       "company": "Marathon Airlines",
-      "logoCode": "MAR",
       "title": "Captain — Embraer E175/E195",
+      "logoCode": "MAR",
+      "category": "pilot",
       "base": "Athens (ATH), Greece",
       "region": "Europe",
       "aircraft": [
@@ -982,6 +981,7 @@
       "contract": "Full-time",
       "salary": "",
       "posted": "11 Dec 2026",
+      "closes": "",
       "requirements": [
         "3,000+ total flight hours",
         "500+ hours on type",
@@ -992,7 +992,7 @@
       ],
       "extraInfo": "Apply with a cover letter and CV covering your licences, ratings and command/FO experience. Only shortlisted candidates are contacted.",
       "applyUrl": "https://flymarathon.aero/careers/captain-embraer-e175-e195/",
-      "closes": ""
+      "featured": false
     }
   ]
 }
