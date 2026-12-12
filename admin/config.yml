@@ -71,6 +71,22 @@ collections:
                 widget: "select"
                 required: false
                 options: ["EASA", "FAA", "UK CAA", "GCAA"]
+              - label: "Pilot rank (pilot jobs only)"
+                name: "rank"
+                widget: "select"
+                multiple: true
+                required: false
+                options:
+                  - { label: "Captain", value: "captain" }
+                  - { label: "First Officer", value: "first-officer" }
+              - label: "Type rating (pilot jobs only)"
+                name: "typeRating"
+                widget: "select"
+                multiple: true
+                required: false
+                options:
+                  - { label: "Type rated", value: "rated" }
+                  - { label: "Non-type rated", value: "non-rated" }
               - { label: "Contract", name: "contract", widget: "string", required: false, hint: "e.g. Full-time, Permanent" }
               - { label: "Salary", name: "salary", widget: "string", required: false }
               - { label: "Posted date", name: "posted", widget: "string", hint: "e.g. 11 Dec 2026" }
