@@ -25,7 +25,13 @@
         "Unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance, profitability bonus, 50% higher flying allowance in summer and staff travel.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Type-Rated-Captains-for-A320/1347735255/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Type-Rated-Captains-for-A320/1347735255/",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -52,7 +58,13 @@
         "Unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance, profitability bonus, 50% higher flying allowance in summer and staff travel.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-Captains-for-A320/1353411555/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-Captains-for-A320/1353411555/",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -125,7 +137,11 @@
         "A350: 3,000 hrs PIC on any Airbus FBW (excl. A220) and currently flying Airbus FBW as Captain"
       ],
       "extraInfo": "Monthly take-home cash about AED 48,000 (based on 85 flying hours). Company accommodation with utilities, education allowance for up to 3 children, 42 days annual leave with Business Class tickets, pension contribution, medical and loss-of-licence insurance, and annual profit share. Attach CV, passport, ATPL and Class 1 medical when applying.",
-      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/186"
+      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/186",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -154,7 +170,11 @@
         "ICAO English Level 4 or above"
       ],
       "extraInfo": "Monthly take-home cash about AED 32,100 (based on 85 flying hours). Enhanced package for pilots with 4,000+ hrs on ≥20T jets (incl. 2,000 on ≥50T) and ICAO English Level 5. Company accommodation with utilities, education allowance, 42 days annual leave, pension contribution, medical insurance and annual profit share. Attach CV, passport, licence and Class 1 medical when applying.",
-      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/5"
+      "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/5",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -206,7 +226,13 @@
         "English Level 4 or above"
       ],
       "extraInfo": "175-day working pattern. Package combines basic salary, productivity and variable pay and an annual incentive. Benefits include medical and life insurance, staff travel and end-of-service benefits.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000164478102-freighter-first-officer"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000164478102-freighter-first-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -234,7 +260,13 @@
         "TRE/TRI an advantage"
       ],
       "extraInfo": "Package based on 75 flying hours a month, including housing, layover and meal allowances. Education allowance for up to 3 children, 42 days annual leave, income protection, staff travel and relocation support.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160539989-captain-a320"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160539989-captain-a320",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -262,7 +294,13 @@
         "TRE/TRI an advantage"
       ],
       "extraInfo": "Package based on 75 flying hours a month, including housing, layover and meal allowances. Education allowance for up to 3 children, 42 days annual leave, income protection, staff travel and relocation support.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160537469-captain-a330-"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160537469-captain-a330-",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -287,7 +325,14 @@
         "High school diploma or equivalent"
       ],
       "extraInfo": "Benefits include education assistance, medical insurance, 42 days paid leave, annual leave ticket, concessional travel and pilot income protection. Training bond of 3 years: USD 24,000 (type rated) or USD 36,000 (non-type rated).",
-      "applyUrl": "https://careers.flydubai.com/captain"
+      "applyUrl": "https://careers.flydubai.com/captain",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -312,7 +357,14 @@
         "High school diploma or equivalent"
       ],
       "extraInfo": "AED 35,250 a month covers basic salary, housing and transport; flying pay averages AED 11,410 a month at about 70 hours. Benefits include education assistance, medical insurance, 42 days paid leave and concessional travel. Training bond of 3 years: USD 24,000 (type rated) or USD 36,000 (non-type rated).",
-      "applyUrl": "https://careers.flydubai.com/first-officer"
+      "applyUrl": "https://careers.flydubai.com/first-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -339,7 +391,13 @@
         "High school diploma or equivalent"
       ],
       "extraInfo": "Entry-level role for low-hours pilots. Benefits include medical insurance, 36 days paid leave, annual leave ticket and pilot income protection. Training bond of 5 years: USD 36,000.",
-      "applyUrl": "https://careers.flydubai.com/second-officer"
+      "applyUrl": "https://careers.flydubai.com/second-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -386,7 +444,11 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5435/direct-entry-captain-a321/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5435/direct-entry-captain-a321/job",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -406,7 +468,11 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5434/first-officer-a321/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/5434/first-officer-a321/job",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -426,7 +492,11 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1123/direct-entry-captain-b787/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1123/direct-entry-captain-b787/job",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -466,7 +536,11 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements and package are on the Riyadh Air careers page. Riyadh Air never asks applicants for payments or bank details.",
-      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1124/first-officer-b787/job"
+      "applyUrl": "https://pilots-riyadhair.icims.com/jobs/1124/first-officer-b787/job",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -493,7 +567,13 @@
         "Under 50 on joining; ICAO English Level 4 or better"
       ],
       "extraInfo": "Package based on 75 flying hours a month, including housing, layover and meal allowances. Education allowance for up to 3 children, 42 days annual leave, income protection, staff travel and relocation support.",
-      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160536789-first-officer-a330"
+      "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160536789-first-officer-a330",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -547,7 +627,13 @@
         "Right to live and work in Denmark; clean criminal record; valid driving licence"
       ],
       "extraInfo": "Danish employment contract. Selection: interview, psychological assessment and simulator check. Scandinavian language skills are an advantage.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/a320-captains-copenhagen/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/a320-captains-copenhagen/",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -573,7 +659,13 @@
         "Right to live and work in Denmark; clean criminal record; valid driving licence"
       ],
       "extraInfo": "Danish employment contract. Scandinavian language skills are an advantage.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/a320-first-officers-copenhagen/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/a320-first-officers-copenhagen/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -598,7 +690,14 @@
         "English Language Proficiency Level 4 or higher"
       ],
       "extraInfo": "Flexible (20-10) or fixed (14-14) rosters, guaranteed days off, commuting possible. EUR 1,500 sign-on bonus for Captains, fast-track command for First Officers and a possible later move to the A320. Applications are handled by Nordic Crew Supply (NCS) for DAT.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains-and-first-officers/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains-and-first-officers/",
+      "rank": [
+        "captain",
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -624,7 +723,13 @@
         "Right to work in the EU; valid driving licence"
       ],
       "extraInfo": "Flexible (20-10) or fixed (14-14) rosters with guaranteed days off. EUR 1,500 sign-on bonus and a possible later move to the A320. Applications accepted year-round via Nordic Crew Supply (NCS).",
-      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/atr-type-rated-captains/",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -651,7 +756,13 @@
         "Management experience an advantage"
       ],
       "extraInfo": "Combines line flying with Chief Pilot duties, with at least 10 days a month at the Lithuanian headquarters.",
-      "applyUrl": "https://dat.dk/it/corporate/careers/a320-chief-pilot/"
+      "applyUrl": "https://dat.dk/it/corporate/careers/a320-chief-pilot/",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -774,7 +885,13 @@
       "title": "Direct Entry Captain",
       "base": "Florence (FLR) or Venice (VCE), Italy",
       "region": "Europe",
-      "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=132950"
+      "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=132950",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -824,7 +941,14 @@
       "title": "Direct Entry Captain E195 (TR/NTR)",
       "base": "Copenhagen, Oslo, Bergen or Stockholm",
       "region": "Europe",
-      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-DIRECT-ENTRY-CAPTAIN-E195-%28TRNTR%29-ALL-BASES/1291477801/"
+      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-DIRECT-ENTRY-CAPTAIN-E195-%28TRNTR%29-ALL-BASES/1291477801/",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -851,7 +975,13 @@
       "title": "Experienced First Officer (E195 & A320)",
       "base": "Copenhagen, Oslo, Stockholm or Bergen",
       "region": "Europe",
-      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-EXPERIENCED-FIRST-OFFICER/1288107401/"
+      "applyUrl": "https://careers.sasgroup.net/job/Kastrup-EXPERIENCED-FIRST-OFFICER/1288107401/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -898,7 +1028,13 @@
         "Unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Apply with a CV in English. Benefits listed by Aegean include 14 salaries a year, private health insurance, pension scheme, loss-of-licence insurance and staff travel.",
-      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-First-Officers-A320-&-ATR-4272/1345969155/"
+      "applyUrl": "https://jobs.aegeanair.com/job/Non-Type-Rated-First-Officers-A320-&-ATR-4272/1345969155/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -965,7 +1101,13 @@
         "Flown a multi-engine, multi-crew aeroplane within the last 6 months (other applicants may be considered based on overall experience)"
       ],
       "extraInfo": "Further details are on the Air Astana careers page.",
-      "applyUrl": "https://job.airastana.com/vacancies/detail/b37e4923-2b57-b267-67e4-cf65dbcb655b"
+      "applyUrl": "https://job.airastana.com/vacancies/detail/b37e4923-2b57-b267-67e4-cf65dbcb655b",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -992,7 +1134,13 @@
       ],
       "extraInfo": "Apply with a cover letter and CV covering your licences, ratings and command/FO experience. Only shortlisted candidates are contacted.",
       "applyUrl": "https://flymarathon.aero/careers/captain-embraer-e175-e195/",
-      "closes": ""
+      "closes": "",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1019,7 +1167,13 @@
         "ICAO English Level 4, unrestricted right to work in the EU, age 65 or under"
       ],
       "extraInfo": "Applications through the Ryanair Group pilot jobs portal. An enhanced background check is required.",
-      "applyUrl": "https://pilotjobs.ryanair.com/job/85"
+      "applyUrl": "https://pilotjobs.ryanair.com/job/85",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1046,7 +1200,13 @@
         "ICAO English Level 4, unrestricted right to live and work in the EU"
       ],
       "extraInfo": "Candidates with under 1,500 CS-25 hours join as Junior First Officers. Basic salary is paid from day 1 of training, plus a one-off accommodation allowance.",
-      "applyUrl": "https://pilotjobs.ryanair.com/job/37"
+      "applyUrl": "https://pilotjobs.ryanair.com/job/37",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1117,7 +1277,12 @@
         "Must be eligible to work for the chosen AOC"
       ],
       "extraInfo": "One application form for First Officers and Direct Entry Captains on the A320/A321 fleet. Minimum requirements are on the Wizz Air pilot careers page.",
-      "applyUrl": "https://careers.wizzair.com/job/Wizz-Air-Group-Pilot-Application-Form-H-1103/1012257001/"
+      "applyUrl": "https://careers.wizzair.com/job/Wizz-Air-Group-Pilot-Application-Form-H-1103/1012257001/",
+      "rank": [
+        "captain",
+        "first-officer"
+      ],
+      "typeRating": []
     },
     {
       "featured": false,
@@ -1217,7 +1382,13 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Full requirements are on the easyJet careers site.",
-      "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17123"
+      "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17123",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1281,7 +1452,14 @@
         "E-Jet type rating desirable but not essential"
       ],
       "extraInfo": "Flying the Embraer 190 from London City.",
-      "applyUrl": "https://careers.ba.com/job/london/ba-cityflyer-direct-entry-captain-london-city-base/22348/94593554608"
+      "applyUrl": "https://careers.ba.com/job/london/ba-cityflyer-direct-entry-captain-london-city-base/22348/94593554608",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -1307,7 +1485,13 @@
         "Height 1.57 m – 1.91 m"
       ],
       "extraInfo": "",
-      "applyUrl": "https://careers.ba.com/job/heathrow/first-officer-direct-entry-pilot-long-haul-uk-caa-licence-holder/22348/99148699824"
+      "applyUrl": "https://careers.ba.com/job/heathrow/first-officer-direct-entry-pilot-long-haul-uk-caa-licence-holder/22348/99148699824",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1334,7 +1518,13 @@
         "Right to work in the UK (BA can sponsor a Skilled Worker visa for this campaign)"
       ],
       "extraInfo": "Pension with up to 15% employer contribution.",
-      "applyUrl": "https://careers.ba.com/job/heathrow/senior-first-officer-direct-entry-pilot-long-haul-and-short-haul-uk-caa-licence-holder/22348/101080647488"
+      "applyUrl": "https://careers.ba.com/job/heathrow/senior-first-officer-direct-entry-pilot-long-haul-and-short-haul-uk-caa-licence-holder/22348/101080647488",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1446,7 +1636,13 @@
         "English Language Proficiency Level 5 or above"
       ],
       "extraInfo": "High basic salary (not hours dependent), stable basing confirmed at offer.",
-      "applyUrl": "https://jet2careers.com/vacancy/7727"
+      "applyUrl": "https://jet2careers.com/vacancy/7727",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1471,7 +1667,13 @@
         "English Language Proficiency Level 5 or above"
       ],
       "extraInfo": "High basic salary (not hours dependent), stable basing confirmed at offer.",
-      "applyUrl": "https://jet2careers.com/vacancy/7728"
+      "applyUrl": "https://jet2careers.com/vacancy/7728",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1496,7 +1698,13 @@
         "English Language Proficiency Level 5 or above"
       ],
       "extraInfo": "High basic salary (not hours dependent), stable basing confirmed at offer.",
-      "applyUrl": "https://jet2careers.com/vacancy/7729"
+      "applyUrl": "https://jet2careers.com/vacancy/7729",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1523,7 +1731,13 @@
         "150 of those hrs in commercial aviation in the last 12 months"
       ],
       "extraInfo": "Start as First Officer on the European fleet or Second Officer on widebody. Open until filled.",
-      "applyUrl": "https://careers.klm.com/en/jobs/experienced-pilot/20882"
+      "applyUrl": "https://careers.klm.com/en/jobs/experienced-pilot/20882",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1550,7 +1764,13 @@
         "European passport and Dutch language (or willingness to learn)"
       ],
       "extraInfo": "Employed by KLM and assigned to the Martinair cargo operation.",
-      "applyUrl": "https://careers.klm.com/en/jobs/first-officer-b747-full-freighter/19502"
+      "applyUrl": "https://careers.klm.com/en/jobs/first-officer-b747-full-freighter/19502",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
     },
     {
       "featured": false,
@@ -1663,7 +1883,15 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Eurowings is recruiting ready-entry and direct-entry First Officers and Captains. Apply through the Lufthansa Group careers portal linked from the Eurowings career page.",
-      "applyUrl": "https://eurowings.com/career"
+      "applyUrl": "https://eurowings.com/career",
+      "rank": [
+        "captain",
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ]
     },
     {
       "featured": false,
@@ -1684,7 +1912,15 @@
       "closes": "",
       "requirements": [],
       "extraInfo": "Condor regularly recruits First Officers and Captains; an A330 and/or A32X type rating is preferred. Applications go through Interpersonal.",
-      "applyUrl": "https://www.condor.com/de/unternehmen/jobs-karriere/berufserfahrene.jsp"
+      "applyUrl": "https://www.condor.com/de/unternehmen/jobs-karriere/berufserfahrene.jsp",
+      "rank": [
+        "captain",
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated",
+        "non-rated"
+      ]
     }
   ]
 }

@@ -130,6 +130,20 @@
                         </select>
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilot Rank</label>
+                        <div class="grid grid-cols-2 gap-1.5 text-sm text-slate-700">
+                            <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-sky-50"><input type="checkbox" class="f-rank accent-sky-600" value="captain" onchange="renderJobs()"> Captain</label>
+                            <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-sky-50"><input type="checkbox" class="f-rank accent-sky-600" value="first-officer" onchange="renderJobs()"> First Officer</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Type Rating</label>
+                        <div class="grid grid-cols-2 gap-1.5 text-sm text-slate-700">
+                            <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-sky-50"><input type="checkbox" class="f-tr accent-sky-600" value="rated" onchange="renderJobs()"> Type rated</label>
+                            <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-sky-50"><input type="checkbox" class="f-tr accent-sky-600" value="non-rated" onchange="renderJobs()"> Non-type rated</label>
+                        </div>
+                    </div>
+                    <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">License / Authority</label>
                         <select id="filter-license" onchange="renderJobs()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="all">All Authorities</option>
@@ -397,12 +411,32 @@
             return `<a href="${esc(job.applyUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="${cls}">Apply on ${esc(job.company)}'s site ↗</a>`;
         }
 
+        // Pilot rank / type rating: use the job's own tags if set, otherwise read them from the title
+        function jobRanks(job) {
+            if (Array.isArray(job.rank) && job.rank.length) return job.rank;
+            if (job.category !== 'pilot') return [];
+            const t = (job.title || '').toLowerCase(), r = [];
+            if (/captain|commander|chief pilot/.test(t)) r.push('captain');
+            if (/first officer|second officer|co-?pilot/.test(t)) r.push('first-officer');
+            return r;
+        }
+        function jobTypeRating(job) {
+            if (Array.isArray(job.typeRating) && job.typeRating.length) return job.typeRating;
+            if (job.category !== 'pilot') return [];
+            const t = (job.title || '').toLowerCase(), r = [];
+            if (/non[- ]?type[- ]?rated|\bntr\b|non[- ]rated/.test(t)) r.push('non-rated');
+            if (/type[- ]?rated|\btr\b|\brated\b/.test(t.replace(/non[- ]?type[- ]?rated|non[- ]rated|\bntr\b/g, ''))) r.push('rated');
+            return r;
+        }
+
         function renderJobs() {
             const search = document.getElementById('filter-search').value.toLowerCase().trim();
             const cat = document.getElementById('filter-category').value;
             const aircraft = document.getElementById('filter-aircraft').value;
             const license = document.getElementById('filter-license').value;
             const region = document.getElementById('filter-region').value;
+            const ranks = [...document.querySelectorAll('.f-rank:checked')].map(c => c.value);
+            const trs = [...document.querySelectorAll('.f-tr:checked')].map(c => c.value);
 
             const filtered = JOBS_DATA.map((j, i) => ({ ...j, _i: i })).filter(job => {
                 if (SAVED_ONLY && !SAVED.has(window.ACJ.jobKey(job))) return false;
@@ -410,6 +444,8 @@
                 if (aircraft !== 'all' && !aircraftMatches(job, aircraft)) return false;
                 if (license !== 'all' && job.license !== license) return false;
                 if (region !== 'all' && job.region !== region) return false;
+                if (ranks.length && !jobRanks(job).some(r => ranks.includes(r))) return false;
+                if (trs.length && !jobTypeRating(job).some(t => trs.includes(t))) return false;
                 if (search) {
                     const hay = `${job.title} ${job.company} ${job.base} ${aircraftText(job)} ${job.license}`.toLowerCase();
                     if (!hay.includes(search)) return false;
@@ -483,6 +519,7 @@
         function resetFilters() {
             ['filter-category', 'filter-aircraft', 'filter-license', 'filter-region'].forEach(id => document.getElementById(id).value = 'all');
             document.getElementById('filter-search').value = '';
+            document.querySelectorAll('.f-rank, .f-tr').forEach(c => c.checked = false);
             renderJobs();
         }
 
