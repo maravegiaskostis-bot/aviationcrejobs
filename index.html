@@ -105,12 +105,10 @@
                         <option value="other">Other</option>
                     </select>
                 </div>
-                <form name="newsletter" method="POST" action="https://api.web3forms.com/submit" class="lg:col-span-4 flex items-center gap-2 bg-sky-50/80 border border-sky-100 rounded-xl p-1.5">
-                    <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
-                    <input type="hidden" name="subject" value="New newsletter subscriber">
-                    <input type="hidden" name="from_name" value="Aviation Crew Jobs">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-                    <input type="email" name="email" required placeholder="Get the weekly job digest..." class="w-full bg-transparent px-2.5 py-1 text-xs sm:text-sm focus:outline-none text-slate-800">
+                <form name="newsletter" method="POST" action="https://0232e11f.sibforms.com/serve/MUIFAOixz0PqsWPok0Yp7Te5EkjOSC_1cF5q7zLufLmuuPK3iOmRx6-i8OJh2SQKeAUydUCNG_fyCT7kDrJ3GhJi3e8Ukd8uc5EriQ2qupFo9xyIx49zvx3HuLIcaBNlxrIqwX-v9EDOnD1F-Kf7De0sSgMyW1sOwi0wh6fnrd95XECyhwgDZHgMAt0Ya6BwLrO-PsHJZMvzTOgyyw==" class="lg:col-span-4 flex items-center gap-2 bg-sky-50/80 border border-sky-100 rounded-xl p-1.5">
+                    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="display:none">
+                    <input type="hidden" name="locale" value="en">
+                    <input type="email" name="EMAIL" required placeholder="Get the weekly job digest..." class="w-full bg-transparent px-2.5 py-1 text-xs sm:text-sm focus:outline-none text-slate-800">
                     <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3 py-2 rounded-lg whitespace-nowrap transition">Join Free</button>
                 </form>
             </div>
@@ -550,6 +548,25 @@
                     else { showToast("You're subscribed to the weekly job digest."); }
                 } catch (err) {
                     showToast('Sorry, something went wrong sending this. Please try again in a moment.');
+                } finally {
+                    btn.disabled = false; btn.textContent = label;
+                }
+            });
+        });
+
+        // Newsletter: send the email to the Brevo list in the background (Brevo then emails a confirmation link)
+        document.querySelectorAll('form[name="newsletter"]').forEach(form => {
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const btn = form.querySelector('[type="submit"]');
+                const label = btn.textContent;
+                btn.disabled = true; btn.textContent = 'Sending...';
+                try {
+                    await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
+                    form.reset();
+                    showToast('Almost done! Check your inbox and click the link to confirm your subscription.');
+                } catch (err) {
+                    showToast('Sorry, something went wrong. Please try again in a moment.');
                 } finally {
                     btn.disabled = false; btn.textContent = label;
                 }
