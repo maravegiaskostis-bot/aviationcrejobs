@@ -43,6 +43,19 @@
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <style>
+        #jobs-map { background: #0b1f38; }
+        #jobs-map .leaflet-control-attribution { background: rgba(11,31,56,.7); color: #94a3b8; }
+        #jobs-map .leaflet-control-attribution a { color: #7dd3fc; }
+        .acj-country-tip { background: #0f294a; color: #fff; border: 1px solid #38bdf8; font-size: 12px; box-shadow: none; }
+        .acj-country-tip:before { display: none; }
+        #jobs-map .leaflet-bar { border: 1px solid #38bdf8; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+        #jobs-map .leaflet-bar a { background: #0f294a; color: #fff; width: 34px; height: 34px; line-height: 32px; font-size: 20px; border-bottom-color: #1e4a7a; }
+        #jobs-map .leaflet-bar a:hover { background: #164a7d; }
+        #jobs-map a.acj-reset { display: block; width: auto; padding: 0 10px; font-size: 12px; font-weight: 700; line-height: 30px; height: 30px; background: #0f294a; color: #fff; border-radius: 6px; text-decoration: none; }
+        #jobs-map a.acj-reset:hover { background: #164a7d; }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-navy-900">
 
@@ -190,10 +203,13 @@
                 <div class="flex items-center justify-between px-1">
                     <h2 id="vacancies-heading" class="text-base font-bold text-navy-900">Active Vacancies <span id="job-count-badge" class="ml-1.5 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
                     </h2>
-                    <button id="map-toggle" type="button" onclick="toggleMap()" class="text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-100 hover:bg-sky-100 px-3 py-1.5 rounded-lg transition">🗺 Hide map</button>
+                    <div id="view-switch" class="inline-flex bg-slate-100 border border-slate-200 rounded-xl p-1 text-xs font-semibold">
+                        <button type="button" data-view="list" onclick="setView('list')" class="view-btn px-3.5 py-1.5 rounded-lg transition bg-white text-navy-900 shadow-sm">☰ List</button>
+                        <button type="button" data-view="map" onclick="setView('map')" class="view-btn px-3.5 py-1.5 rounded-lg transition text-slate-500 hover:text-navy-900">🗺 Map</button>
+                    </div>
                 </div>
-                <div id="map-wrap" class="bg-white rounded-2xl border border-slate-200 p-2 shadow-sm">
-                    <div id="jobs-map" class="w-full rounded-xl overflow-hidden" style="height:340px;z-index:0"></div>
+                <div id="map-wrap" style="display:none;background:#0b1f38" class="hidden rounded-2xl border border-slate-800 p-2 shadow-sm">
+                    <div id="jobs-map" class="w-full rounded-xl overflow-hidden" style="height:560px;z-index:0"></div>
                     <p class="text-[11px] text-slate-500 px-1 pt-1.5">Zoom and drag the map, then click a bubble to see the jobs there. It follows your filters. <span id="map-note"></span></p>
                 </div>
                 <div id="job-listings-container" class="space-y-3.5"></div>
@@ -490,15 +506,79 @@
             return pts;
         }
         let JOB_MAP = null, JOB_LAYER = null, MAP_JOBS = [];
+        // Dark map: country shapes (English names) drawn from world-atlas, no street tiles
+        let COUNTRY_LAYER = null, COUNTRY_FEATURES = null, COUNTRY_COUNTS = new Map();
+        const MAP_STYLE = {
+            base: { color: '#3d5f8a', weight: 0.7, fillColor: '#1b3557', fillOpacity: 1 },
+            jobs: { color: '#3d5f8a', weight: 0.7, fillColor: '#24507e', fillOpacity: 1 },
+            hover: { color: '#7dd3fc', weight: 2, fillColor: '#2f6fa8', fillOpacity: 1 }
+        };
+        function countryStyle(f) { return COUNTRY_COUNTS.get(f.properties.name) ? MAP_STYLE.jobs : MAP_STYLE.base; }
+        function ringHas(ring, x, y) {
+            let inside = false;
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+                const [xi, yi] = ring[i], [xj, yj] = ring[j];
+                if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+            }
+            return inside;
+        }
+        function countryAt(lat, lng) {
+            if (!COUNTRY_FEATURES) return null;
+            for (const f of COUNTRY_FEATURES) {
+                const g = f.geometry; if (!g) continue;
+                const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+                for (const poly of polys) if (ringHas(poly[0], lng, lat) && !poly.slice(1).some(h => ringHas(h, lng, lat))) return f.properties.name;
+            }
+            return null;
+        }
+        function refreshCountries() {
+            if (!COUNTRY_LAYER) return;
+            COUNTRY_LAYER.eachLayer(l => {
+                const name = l.feature.properties.name, n = COUNTRY_COUNTS.get(name) || 0;
+                l.setStyle(countryStyle(l.feature));
+                l.setTooltipContent(`<strong>${esc(name)}</strong>${n ? ` · ${n} job${n > 1 ? 's' : ''}` : ''}`);
+            });
+        }
+        async function loadCountries() {
+            try {
+                const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')).json();
+                COUNTRY_FEATURES = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');
+                // Shapes that cross the date line (Russia, Fiji...) would draw as a band across the map: shift them east
+                COUNTRY_FEATURES.forEach(f => {
+                    const g = f.geometry; if (!g) return;
+                    const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+                    polys.forEach(poly => poly.forEach(ring => {
+                        if (ring.some((pt, i) => i && Math.abs(pt[0] - ring[i - 1][0]) > 180)) ring.forEach(pt => { if (pt[0] < 0) pt[0] += 360; });
+                    }));
+                });
+                COUNTRY_LAYER = L.geoJSON({ type: 'FeatureCollection', features: COUNTRY_FEATURES }, {
+                    style: countryStyle,
+                    onEachFeature: (f, layer) => {
+                        layer.bindTooltip('', { sticky: true, direction: 'top', className: 'acj-country-tip' });
+                        layer.on('mouseover', () => { layer.setStyle(MAP_STYLE.hover); layer.bringToFront(); });
+                        layer.on('mouseout', () => layer.setStyle(countryStyle(f)));
+                        layer.on('click', () => JOB_MAP.fitBounds(layer.getBounds(), { maxZoom: 6, padding: [20, 20] }));
+                    }
+                }).addTo(JOB_MAP);
+                updateMap(MAP_JOBS);
+            } catch (e) { console.warn('Country shapes could not load', e); }
+        }
         function initMap() {
             if (JOB_MAP || typeof L === 'undefined' || !document.getElementById('jobs-map')) return;
-            JOB_MAP = L.map('jobs-map', { worldCopyJump: true, minZoom: 1, scrollWheelZoom: false }).setView([30, 20], 2);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 10, attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(JOB_MAP);
+            JOB_MAP = L.map('jobs-map', { worldCopyJump: false, minZoom: 1, maxZoom: 8, scrollWheelZoom: false, zoomSnap: 0.5,
+                maxBounds: [[-70, -200], [85, 200]], attributionControl: true }).setView([28, 45], 2);
+            JOB_MAP.attributionControl.setPrefix('').addAttribution('Map data: Natural Earth');
             JOB_LAYER = L.layerGroup().addTo(JOB_MAP);
-            JOB_MAP.on('focus', () => JOB_MAP.scrollWheelZoom.enable());
+            const ResetCtl = L.Control.extend({ options: { position: 'topleft' }, onAdd() {
+                const b = L.DomUtil.create('a', 'acj-reset leaflet-bar');
+                b.href = '#'; b.title = 'Show the whole world'; b.innerHTML = '🌍 World';
+                L.DomEvent.on(b, 'click', e => { L.DomEvent.stop(e); JOB_MAP.setView([28, 45], 2); });
+                return b;
+            } });
+            new ResetCtl().addTo(JOB_MAP);
+            JOB_MAP.on('focus click', () => JOB_MAP.scrollWheelZoom.enable());
             JOB_MAP.on('blur', () => JOB_MAP.scrollWheelZoom.disable());
+            if (typeof topojson !== 'undefined') loadCountries();
         }
         function updateMap(jobs) {
             MAP_JOBS = jobs;
@@ -516,11 +596,17 @@
                     groups.get(k).jobs.push(job);
                 });
             });
+            COUNTRY_COUNTS = new Map();
+            groups.forEach(({ p, jobs: js }) => {
+                const c = countryAt(p[0], p[1]);
+                if (c) COUNTRY_COUNTS.set(c, (COUNTRY_COUNTS.get(c) || 0) + js.length);
+            });
+            refreshCountries();
             groups.forEach(({ p, jobs: js }) => {
                 const n = js.length, size = n > 9 ? 34 : 28;
                 const icon = L.divIcon({
                     className: '',
-                    html: `<div style="width:${size}px;height:${size}px;line-height:${size}px" class="rounded-full bg-sky-600 text-white text-xs font-bold text-center shadow-lg ring-2 ring-white">${n}</div>`,
+                    html: `<div style="width:${size}px;height:${size}px;line-height:${size - 4}px;border-radius:50%;background:#0284c7;color:#fff;font-size:12px;font-weight:700;text-align:center;border:2px solid #bae6fd;box-shadow:0 2px 8px rgba(0,0,0,.5);box-sizing:border-box">${n}</div>`,
                     iconSize: [size, size], iconAnchor: [size / 2, size / 2]
                 });
                 const place = esc((js[0].base || '').split(/,| or /)[0]);
@@ -531,15 +617,17 @@
             const note = document.getElementById('map-note');
             if (note) note.textContent = unplaced ? `${unplaced} job${unplaced > 1 ? 's' : ''} covering several bases or a whole region ${unplaced > 1 ? 'are' : 'is'} in the list only.` : '';
         }
-        function toggleMap() {
-            const wrap = document.getElementById('map-wrap'), btn = document.getElementById('map-toggle');
-            const hide = !wrap.classList.contains('hidden');
-            wrap.classList.toggle('hidden', hide);
-            wrap.style.display = hide ? 'none' : '';
-            btn.textContent = hide ? '🗺 Show map' : '🗺 Hide map';
-            if (!hide && JOB_MAP) setTimeout(() => JOB_MAP.invalidateSize(), 50);
+        function setView(v) {
+            const map = v === 'map';
+            const wrap = document.getElementById('map-wrap');
+            wrap.classList.toggle('hidden', !map); wrap.style.display = map ? '' : 'none';
+            document.getElementById('job-listings-container').style.display = map ? 'none' : '';
+            document.querySelectorAll('.view-btn').forEach(b => {
+                const on = b.dataset.view === v;
+                b.className = 'view-btn px-3.5 py-1.5 rounded-lg transition ' + (on ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-500 hover:text-navy-900');
+            });
+            if (map) { initMap(); updateMap(MAP_JOBS); setTimeout(() => JOB_MAP && JOB_MAP.invalidateSize(), 50); }
         }
-
         function renderJobs() {
             const search = document.getElementById('filter-search').value.toLowerCase().trim();
             const cat = document.getElementById('filter-category').value;
