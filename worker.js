@@ -150,7 +150,7 @@ async function sitemap(request, env) {
   const today = new Date().toISOString().slice(0, 10);
   const iso = s => { const d = parseDate(s); return d ? d.toISOString().slice(0, 10) : today; };
   const urls = [['/', today, '1.0'], ['/jobs', today, '0.8'], ...Object.keys(CATEGORY_PAGES).map(k => ['/' + k, today, '0.8']),
-    ['/about.html', null, '0.3'], ['/contact.html', null, '0.3'], ['/privacy.html', null, '0.2'],
+    ['/training.html', today, '0.7'], ['/about.html', null, '0.3'], ['/contact.html', null, '0.3'], ['/privacy.html', null, '0.2'],
     ...jobs.map(j => ['/jobs/' + j.slug, iso(j.posted), '0.6'])];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(([u, d, p]) => `  <url><loc>${SITE}${encodeURI(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n';
