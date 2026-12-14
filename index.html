@@ -12,8 +12,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <title>Aviation Crew Jobs — Job Board & Career Ecosystem</title>
-    <meta name="description" content="Aviation Crew Jobs: a free job board for pilots, cabin crew and aircraft maintenance engineers. Browse vacancies and apply directly on each airline's own website.">
+    <title>Aviation Crew Jobs – Pilot, Cabin Crew &amp; Aircraft Engineer Jobs Worldwide</title>
+    <meta name="description" content="Free aviation job board: pilot (captain &amp; first officer), cabin crew, aircraft engineer (B1/B2) and airline operations jobs at Emirates, Etihad, easyJet and 50+ airlines. Filter by aircraft, licence and rank, and apply on the airline's own site.">
     <meta name="claude:search" content="Aviation Crew Jobs is a free aviation job board for pilots, cabin crew and maintenance engineers. Browse jobs with filters and apply on each employer's own website; employers can submit a job for free. Navy and sky blue design with spaces for Google AdSense ads.">
 
     <!-- ============================================================
@@ -299,8 +299,11 @@
                 <span class="text-sky-400">✈</span> Aviation Crew Jobs
             </div>
             <p class="text-center">Free job board for Pilots, Cabin Crew &amp; Aircraft Maintenance Engineers. Applications are handled by each employer.</p>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
                 <button onclick="openPostJobModal()" class="hover:text-white">Post a Job</button>
+                <a href="/pilot-jobs" class="hover:text-white">Pilot jobs</a>
+                <a href="/cabin-crew-jobs" class="hover:text-white">Cabin crew jobs</a>
+                <a href="/aircraft-engineer-jobs" class="hover:text-white">Engineer jobs</a>
                 <a href="/about.html" class="hover:text-white">About</a>
                 <a href="/contact.html" class="hover:text-white">Contact</a>
                 <a href="/privacy.html" class="hover:text-white">Privacy Policy</a>
@@ -379,6 +382,8 @@
                     }
                 } catch (e) { /* airline jobs unavailable: show the rest */ }
                 JOBS_DATA = [...airlineJobs, ...(data.jobs || [])].filter(isOpen);
+                const seenSlugs = new Set();
+                JOBS_DATA.forEach(j => { let s = jobSlug(j), n = 2; while (seenSlugs.has(s)) s = jobSlug(j) + '-' + n++; seenSlugs.add(s); j.slug = s; });
             } catch (e) {
                 container.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-sm text-slate-500">Jobs could not be loaded. Please refresh the page.</div>';
                 return;
@@ -386,6 +391,21 @@
             renderJobs();
         }
 
+        // Each job's own page address (/jobs/...). Same rule as worker.js: keep both in step.
+        function slugify(s) {
+            return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').toLowerCase()
+                .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+        }
+        function jobSlug(j) {
+            if (j.id) return slugify(j.company + ' ' + j.title) + '-' + String(j.id).replace(/[^a-z0-9]/gi, '').toLowerCase();
+            let h = 5381; const s = (j.applyUrl || '') + '|' + j.title;
+            for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+            return slugify(j.company + ' ' + j.title) + '-' + h.toString(36).slice(0, 5);
+        }
+        function copyJobLink(i) {
+            const url = location.origin + '/jobs/' + JOBS_DATA[i].slug;
+            (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => showToast('Link copied: share it anywhere'), () => prompt('Copy this link:', url));
+        }
         const catLabelOf = c => ({ pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance', occ: 'Operations Control (OCC)', administrative: 'Administrative', other: 'Other' })[c] || 'Other';
         const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -687,7 +707,7 @@
                                 <span class="text-slate-300">•</span>
                                 <span class="text-[11px] font-medium text-slate-500">${catLabelOf(job.category)}</span>
                             </div>
-                            <h3 class="font-bold text-navy-900 text-base leading-snug">${esc(job.title)}</h3>
+                            <h3 class="font-bold text-navy-900 text-base leading-snug"><a href="/jobs/${esc(job.slug)}" onclick="if(!(event.metaKey||event.ctrlKey))event.preventDefault()" class="hover:underline">${esc(job.title)}</a></h3>
                             <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-600">
                                 <span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">📍 ${esc(job.base)}</span>
                                 ${[].concat(job.aircraft).length ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-md font-medium">✈ ${esc(aircraftText(job))}</span>` : ''}
@@ -751,7 +771,7 @@
                 <div class="mt-5">
                     ${applyLink(job, true)}
                     ${saveBtn({ ...job, _i: i }, true)}
-                    <p class="text-[11px] text-slate-400 text-center mt-2">You'll apply on the employer's own website.</p>
+                    <p class="text-[11px] text-slate-400 text-center mt-2">You'll apply on the employer's own website. · <button type="button" onclick="copyJobLink(${i})" class="text-sky-700 font-semibold hover:underline">🔗 Copy link to this job</button></p>
                 </div>`;
             document.getElementById('job-modal').classList.remove('hidden');
         }
