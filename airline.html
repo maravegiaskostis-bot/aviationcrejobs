@@ -110,7 +110,6 @@
                 <div class="inline-flex bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm self-start">
                     <button data-tab="jobs" class="tab px-4 py-2 rounded-lg text-sm font-bold">My jobs</button>
                     <button data-tab="post" class="tab px-4 py-2 rounded-lg text-sm font-bold">Post a job</button>
-                    <button data-tab="questions" class="tab px-4 py-2 rounded-lg text-sm font-bold">Apply questions</button>
                     <button data-tab="profile" class="tab px-4 py-2 rounded-lg text-sm font-bold">Profile</button>
                 </div>
             </div>
@@ -120,21 +119,6 @@
                 <div id="jobs-list" class="space-y-3"></div>
             </div>
 
-
-            <!-- Apply questions -->
-            <div id="tab-questions" class="tabpane hidden">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-                    <h2 class="text-lg font-bold text-navy-900">Your extra apply questions</h2>
-                    <p class="text-sm text-slate-500 mt-1 mb-5">Candidates already give their contact details, licence, hours, medical, right to work and CV. Add anything else you need here. These questions are shown on all your jobs, and the answers appear on page 1 of the application PDF you receive.</p>
-                    <div id="q-list" class="space-y-3"></div>
-                    <p id="q-empty" class="hidden text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4 text-center">No extra questions yet. Example: “Has military service been completed?”</p>
-                    <div class="flex flex-wrap gap-2 mt-4">
-                        <button type="button" onclick="addQuestion()" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-sm font-semibold px-4 py-2 rounded-xl">+ Add a question</button>
-                    </div>
-                    <p id="q-err" class="text-sm text-rose-700 mt-3 min-h-[1.25rem]"></p>
-                    <button type="button" onclick="saveQuestions()" class="w-full mt-2 bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Save questions</button>
-                </div>
-            </div>
 
             <!-- Post / edit job -->
             <div id="tab-post" class="tabpane hidden">
@@ -153,6 +137,20 @@
                         <div><label class="lbl">Salary (optional)</label><input name="salary" class="inp" placeholder="e.g. €5,000 / month"></div>
                         <div><label class="lbl">Closing date (optional)</label><input name="closes" type="date" class="inp"><p class="text-[11px] text-slate-500 mt-1">The job hides itself after this date.</p></div>
                     </div>
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">Extra apply questions <span class="font-normal text-slate-500">(optional)</span></p>
+                                <p class="text-xs text-slate-500">Anything you need besides contact details, licence, hours, medical and CV. Answers appear on page 1 of the application PDF.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <select id="q-copy" onchange="copyQuestions(this.value)" class="hidden text-sm border border-slate-200 rounded-xl px-2 py-2 bg-white"></select>
+                                <button type="button" onclick="addQuestion()" class="bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 text-sm font-semibold px-4 py-2 rounded-xl">+ Add a question</button>
+                            </div>
+                        </div>
+                        <div id="q-list" class="space-y-3 mt-3"></div>
+                        <p id="q-err" class="text-sm text-rose-700 mt-2 empty:hidden"></p>
+                    </div>
                     <div>
                         <label class="lbl">Aircraft <span class="font-normal text-slate-500">(your fleet is ticked by default)</span></label>
                         <div id="f-aircraft" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm bg-slate-50 rounded-xl p-3 border border-slate-200"></div>
@@ -160,7 +158,10 @@
                     <div><label class="lbl">Requirements <span class="font-normal text-slate-500">(one per line)</span></label><textarea name="requirements" rows="5" class="inp" placeholder="EASA ATPL&#10;Minimum 1,500 hours&#10;Class 1 Medical"></textarea></div>
                     <div><label class="lbl">More information</label><textarea name="extra_info" rows="3" class="inp"></textarea></div>
                     <div><label class="lbl">Link to apply *</label><input name="apply_url" type="url" required class="inp" placeholder="https://"></div>
-                    <button id="job-submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Publish job</button>
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="previewJob()" class="bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 font-bold py-3 rounded-xl">👁 Preview</button>
+                        <button id="job-submit" class="sm:col-span-2 bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Publish job</button>
+                    </div>
                 </form>
             </div>
 
@@ -195,6 +196,21 @@
             </div>
         </section>
     </main>
+
+    <!-- Job preview -->
+    <div id="pv-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-start justify-center p-4 overflow-y-auto" onclick="if(event.target===this)closePreview()">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl my-8">
+            <div class="flex items-center justify-between px-6 py-3 border-b border-slate-200 bg-amber-50 rounded-t-2xl">
+                <p class="text-sm font-bold text-amber-900">Preview — this is how candidates will see your job</p>
+                <button type="button" onclick="closePreview()" class="text-slate-500 hover:text-navy-900 text-lg">✕</button>
+            </div>
+            <div id="pv-body" class="p-6"></div>
+            <div class="flex flex-col sm:flex-row gap-3 px-6 pb-6">
+                <button type="button" onclick="closePreview()" class="flex-1 bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 font-bold py-3 rounded-xl">← Back to editing</button>
+                <button type="button" onclick="closePreview(); $('job-form').requestSubmit()" id="pv-publish" class="flex-1 bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Publish job</button>
+            </div>
+        </div>
+    </div>
 
     <script>
         const A = window.ACJ;
@@ -293,7 +309,6 @@
             paintLogo();
             $('dash-public').href = '/company.html?a=' + encodeURIComponent(airline.slug);
             fillProfile();
-            fillQuestions();
             resetJobForm();
             await loadJobs();
             show('dash'); showTab('jobs');
@@ -378,6 +393,7 @@
             $('job-form-title').textContent = 'Post a new job';
             $('job-submit').textContent = 'Publish job';
             $('job-cancel').classList.add('hidden');
+            setQuestions([]);
         }
         function editJob(id) {
             const j = jobs.find(x => x.id === id); if (!j) return;
@@ -388,6 +404,7 @@
             f.closes.value = j.closes || '';
             f.requirements.value = (j.requirements || []).join('\n');
             aircraftBoxes($('f-aircraft'), 'aircraft', j.aircraft || []);
+            setQuestions(j.apply_questions || []);
             $('job-form-title').textContent = 'Edit job';
             $('job-submit').textContent = 'Save changes';
             $('job-cancel').classList.remove('hidden');
@@ -402,6 +419,9 @@
                 closes: f.closes.value || null, aircraft: checkedValues(f, 'aircraft'),
                 requirements: lines(f.requirements.value), extra_info: f.extra_info.value.trim(), apply_url: f.apply_url.value.trim()
             };
+            const qs = cleanQuestions();
+            if (!qs) return;
+            row.apply_questions = qs;
             const btn = $('job-submit'); btn.disabled = true;
             const q = editingId
                 ? sb.from('airline_jobs').update(row).eq('id', editingId)
@@ -464,14 +484,27 @@
         }
 
 
-        // ---------- Apply questions ----------
+        // ---------- Extra apply questions (per job) ----------
         let questions = [];
         const QTYPES = [['yesno','Yes / No'],['choice','Pick from a list'],['text','Short text answer']];
         function newQid() { return 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+        function setQuestions(list) {
+            questions = JSON.parse(JSON.stringify(Array.isArray(list) ? list : []));
+            $('q-err').textContent = '';
+            const withQs = jobs.filter(j => j.id !== editingId && Array.isArray(j.apply_questions) && j.apply_questions.length);
+            $('q-copy').innerHTML = '<option value="">Copy from a job…</option>' + withQs.map(j => `<option value="${esc(j.id)}">${esc(j.title)} (${j.apply_questions.length})</option>`).join('');
+            $('q-copy').classList.toggle('hidden', !withQs.length);
+            renderQuestions();
+        }
+        function copyQuestions(id) {
+            const j = jobs.find(x => x.id === id); $('q-copy').value = '';
+            if (!j) return;
+            j.apply_questions.forEach(q => questions.push({ ...JSON.parse(JSON.stringify(q)), id: newQid() }));
+            renderQuestions();
+        }
         function renderQuestions() {
-            $('q-empty').classList.toggle('hidden', questions.length > 0);
             $('q-list').innerHTML = questions.map((q, i) => `
-                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+                <div class="border border-slate-200 rounded-xl p-4 bg-white">
                     <div class="flex items-start gap-3">
                         <span class="mt-2 w-6 h-6 shrink-0 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">${i + 1}</span>
                         <div class="flex-1 space-y-3">
@@ -485,11 +518,11 @@
                                     </div>
                                 </div>
                             </div>
-                            ${q.type === 'choice' ? `<div><label class="lbl">Choices (one per line)</label><textarea class="inp" rows="3" placeholder="Completed\nExempt\nNot applicable" oninput="questions[${i}].options=this.value.split('\\n').map(s=>s.trim()).filter(Boolean)">${esc((q.options || []).join('\n'))}</textarea></div>` : ''}
+                            ${q.type === 'choice' ? `<div><label class="lbl">Choices (one per line)</label><textarea class="inp" rows="3" placeholder="Completed&#10;Exempt&#10;Not applicable" oninput="questions[${i}].options=this.value.split('\\n').map(s=>s.trim()).filter(Boolean);$('q-err').textContent=''">${esc((q.options || []).join('\n'))}</textarea></div>` : ''}
                         </div>
                         <div class="flex flex-col gap-1 shrink-0">
-                            <button type="button" title="Move up" onclick="moveQuestion(${i},-1)" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-white ${i === 0 ? 'invisible' : ''}">↑</button>
-                            <button type="button" title="Move down" onclick="moveQuestion(${i},1)" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-white ${i === questions.length - 1 ? 'invisible' : ''}">↓</button>
+                            <button type="button" title="Move up" onclick="moveQuestion(${i},-1)" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-100 ${i === 0 ? 'invisible' : ''}">↑</button>
+                            <button type="button" title="Move down" onclick="moveQuestion(${i},1)" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-100 ${i === questions.length - 1 ? 'invisible' : ''}">↓</button>
                             <button type="button" title="Delete" onclick="questions.splice(${i},1);renderQuestions()" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50">✕</button>
                         </div>
                     </div>
@@ -499,24 +532,56 @@
             if (questions.length >= 15) { $('q-err').textContent = 'You can add up to 15 questions.'; return; }
             questions.push({ id: newQid(), label: '', type: 'yesno', options: [], required: true });
             renderQuestions();
+            const ins = $('q-list').querySelectorAll('input.inp'); ins[ins.length - 1]?.focus();
         }
         function moveQuestion(i, d) { const q = questions.splice(i, 1)[0]; questions.splice(i + d, 0, q); renderQuestions(); }
-        function fillQuestions() {
-            questions = JSON.parse(JSON.stringify(Array.isArray(airline.apply_questions) ? airline.apply_questions : []));
-            $('q-err').textContent = '';
-            renderQuestions();
-        }
-        async function saveQuestions() {
+        function cleanQuestions() {
             $('q-err').textContent = '';
             const clean = questions.map(q => ({ id: q.id || newQid(), label: String(q.label || '').trim().slice(0, 200), type: q.type, required: !!q.required, options: q.type === 'choice' ? (q.options || []).slice(0, 20) : [] }));
             const bad = clean.findIndex(q => !q.label);
-            if (bad >= 0) { $('q-err').textContent = `Question ${bad + 1} is empty. Type the question or delete it.`; return; }
             const badChoice = clean.findIndex(q => q.type === 'choice' && q.options.length < 2);
-            if (badChoice >= 0) { $('q-err').textContent = `Question ${badChoice + 1} needs at least two choices.`; return; }
-            const { data, error } = await sb.from('airlines').update({ apply_questions: clean }).eq('id', airline.id).select().single();
-            if (error) return msg('Could not save questions: ' + error.message, false);
-            airline = data; fillQuestions(); msg('Questions saved.');
+            const err = bad >= 0 ? `Question ${bad + 1} is empty. Type the question or delete it.` : badChoice >= 0 ? `Question ${badChoice + 1} needs at least two choices.` : '';
+            if (err) { $('q-err').textContent = err; $('q-err').scrollIntoView({ behavior: 'smooth', block: 'center' }); return null; }
+            return clean;
         }
+
+        // ---------- Preview before publishing ----------
+        function previewJob() {
+            const f = $('job-form');
+            if (!f.reportValidity()) return;
+            const qs = cleanQuestions(); if (!qs) return;
+            const cat = (A.CATEGORIES.find(c => (Array.isArray(c) ? c[0] : c) === f.category.value) || []);
+            const catLabel = Array.isArray(cat) ? cat[1] : cat;
+            const chip = t => `<span class="inline-flex items-center gap-1 text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${t}</span>`;
+            const reqs = lines(f.requirements.value), ac = checkedValues(f, 'aircraft');
+            const closes = f.closes.value ? new Date(f.closes.value + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+            const qHtml = qs.map((q, i) => {
+                const mark = q.required ? '<span class="text-rose-600">*</span>' : '<span class="text-xs font-normal text-slate-400">(optional)</span>';
+                const ctrl = q.type === 'yesno' ? `<div class="flex gap-4 text-sm"><label class="flex items-center gap-1.5"><input type="radio" name="pq${i}"> Yes</label><label class="flex items-center gap-1.5"><input type="radio" name="pq${i}"> No</label></div>`
+                    : q.type === 'choice' ? `<select class="inp"><option>Choose…</option>${q.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>`
+                    : `<input class="inp" placeholder="Type your answer">`;
+                return `<div><label class="lbl">${esc(q.label)} ${mark}</label>${ctrl}</div>`;
+            }).join('');
+            $('pv-body').innerHTML = `
+                <p class="text-xs font-bold text-sky-700">${esc(airline.name)} <span class="text-slate-400 font-medium">· ${esc(catLabel || '')}</span></p>
+                <h2 class="text-2xl font-extrabold text-navy-900 mt-1">${esc(f.title.value)}</h2>
+                <div class="flex flex-wrap gap-2 mt-3">
+                    ${chip('📍 ' + esc(f.base.value))}${ac.length ? chip('✈️ ' + esc(ac.join(', '))) : ''}${f.license.value ? chip(esc(f.license.value)) : ''}
+                    ${f.contract.value ? chip(esc(f.contract.value)) : ''}${f.salary.value ? chip('💶 ' + esc(f.salary.value)) : ''}
+                    ${closes ? `<span class="text-xs font-medium bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg">Closes ${closes}</span>` : ''}
+                </div>
+                ${reqs.length ? `<h3 class="text-sm font-bold text-navy-900 mt-5 mb-1">Requirements</h3><ul class="list-disc pl-5 text-sm text-slate-700 space-y-0.5">${reqs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+                ${f.extra_info.value.trim() ? `<h3 class="text-sm font-bold text-navy-900 mt-4 mb-1">More info</h3><p class="text-sm text-slate-700 whitespace-pre-line">${esc(f.extra_info.value.trim())}</p>` : ''}
+                <div class="mt-6 border-t border-slate-200 pt-5">
+                    <p class="text-sm font-bold text-navy-900">When candidates apply</p>
+                    <p class="text-xs text-slate-500 mb-3">Their saved profile fills in contact details, licence, hours, medical and CV.${qs.length ? ' Then they answer your extra questions:' : ' You have not added extra questions.'}</p>
+                    ${qs.length ? `<div class="space-y-3 bg-slate-50 border border-slate-200 rounded-xl p-4">${qHtml}</div>` : ''}
+                    <div class="mt-4 bg-amber-400 text-navy-900 font-bold text-center py-3 rounded-xl">Apply now</div>
+                </div>`;
+            $('pv-publish').textContent = editingId ? 'Save changes' : 'Publish job';
+            $('pv-modal').classList.remove('hidden');
+        }
+        function closePreview() { $('pv-modal').classList.add('hidden'); }
 
         // ---------- Profile ----------
         function fillProfile() {
