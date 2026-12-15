@@ -5232,6 +5232,182 @@
       ],
       "extraInfo": "High basic salary not tied to hours, stable basing confirmed at offer, and a seniority-based base transfer policy.",
       "applyUrl": "https://jet2careers.com/vacancy/6905/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "15 Dec 2026",
+      "closes": "",
+      "company": "HelloJets",
+      "logoCode": "HJ",
+      "region": "Europe",
+      "license": "EASA",
+      "contract": "Full-time",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "rated"
+      ],
+      "extraInfo": "Romanian charter & ACMI airline. Fixed roster published 15 days ahead and accommodation at the operating base.",
+      "category": "pilot",
+      "title": "Captain A320 / B737 (Type Rated)",
+      "base": "Bucharest (OTP), Romania & other bases",
+      "aircraft": [
+        "A320",
+        "B737"
+      ],
+      "requirements": [
+        "EASA ATPL(A) with ME and IR",
+        "5,000 block hours total time",
+        "Type rated on the A320 or B737, with 2,000 hrs as commander on type",
+        "Class 1 medical, ICAO English Level 4+"
+      ],
+      "applyUrl": "https://hellojets.com/career/pilots/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "15 Dec 2026",
+      "closes": "",
+      "company": "HelloJets",
+      "logoCode": "HJ",
+      "region": "Europe",
+      "license": "EASA",
+      "contract": "Full-time",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ],
+      "extraInfo": "Only for fast-track candidates. Fixed roster published 15 days ahead and accommodation at the operating base.",
+      "category": "pilot",
+      "title": "First Officer A320 / B737 – Fast Track to Command",
+      "base": "Bucharest (OTP), Romania & other bases",
+      "aircraft": [
+        "A320",
+        "B737"
+      ],
+      "requirements": [
+        "EASA ATPL(A) with ME and IR",
+        "4,000 block hours total, with 2,000 on the A320 or B737",
+        "Class 1 medical, ICAO English Level 4+",
+        "Upgrade option after at least 6 months with HelloJets"
+      ],
+      "applyUrl": "https://hellojets.com/career/pilots/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "15 Dec 2026",
+      "closes": "",
+      "company": "HelloJets",
+      "logoCode": "HJ",
+      "region": "Europe",
+      "license": "EASA",
+      "contract": "Full-time",
+      "rank": [],
+      "typeRating": [],
+      "extraInfo": "Fixed plus variable pay, accommodation and travel allowance away from base, and travel benefits for you and your family.",
+      "category": "cabin",
+      "title": "Cabin Crew – Prague",
+      "base": "Prague (PRG), Czech Republic",
+      "aircraft": [
+        "A320",
+        "B737"
+      ],
+      "requirements": [
+        "Fluent Czech and/or Slovak, and English at B2 or above",
+        "Secondary education (high school diploma or equivalent)",
+        "Valid passport and ID with no travel restrictions; no criminal record",
+        "EASA Cabin Crew Attestation, Class 2 medical and B737NG/A320 experience are an advantage"
+      ],
+      "applyUrl": "https://hellojets.com/career/cabin-crew-prague/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "15 Dec 2026",
+      "closes": "",
+      "company": "HelloJets",
+      "logoCode": "HJ",
+      "region": "Europe",
+      "license": "EASA",
+      "contract": "Full-time",
+      "rank": [],
+      "typeRating": [],
+      "extraInfo": "",
+      "category": "cabin",
+      "title": "Cabin Crew – Brno",
+      "base": "Brno (BRQ), Czech Republic",
+      "aircraft": [
+        "A320",
+        "B737"
+      ],
+      "requirements": [
+        "Czech and/or Slovak, and English at B2 or above",
+        "Secondary education completed",
+        "Valid passport and national ID with no travel restrictions; clean criminal record",
+        "EASA Cabin Crew Attestation, Class 2 medical and B737NG/A320 experience are an advantage"
+      ],
+      "applyUrl": "https://hellojets.com/career/cabin-crew-brno/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "15 Dec 2026",
+      "closes": "",
+      "company": "HelloJets",
+      "logoCode": "HJ",
+      "region": "Europe",
+      "license": "EASA",
+      "contract": "Full-time",
+      "rank": [],
+      "typeRating": [],
+      "extraInfo": "",
+      "category": "mechanic",
+      "title": "Licensed Aircraft Engineer (B1)",
+      "base": "Romania & HelloJets bases",
+      "aircraft": [
+        "A320",
+        "B737"
+      ],
+      "requirements": [
+        "Valid EASA Part-66 B1 licence",
+        "Hands-on B737NG or A320 experience",
+        "Strong diagnostic and troubleshooting skills",
+        "Calm under pressure, with high safety standards"
+      ],
+      "applyUrl": "https://hellojets.com/career/licensed-aircraft-engineer/"
+    },
+    {
+      "featured": false,
+      "salary": "",
+      "posted": "15 Dec 2026",
+      "closes": "",
+      "company": "HelloJets",
+      "logoCode": "HJ",
+      "region": "Europe",
+      "license": "EASA",
+      "contract": "Full-time",
+      "rank": [],
+      "typeRating": [],
+      "extraInfo": "Accommodation provided at bases outside Romania.",
+      "category": "mechanic",
+      "title": "Aircraft Mechanic (B737NG / A320)",
+      "base": "Romania & HelloJets bases",
+      "aircraft": [
+        "A320",
+        "B737"
+      ],
+      "requirements": [
+        "Hands-on B737NG or A320 experience",
+        "Part-66 basic (blank) licence is a plus",
+        "Aerospace engineering studies are an advantage",
+        "Strong troubleshooting and team-working skills"
+      ],
+      "applyUrl": "https://hellojets.com/career/aircraft-mechanics/"
     }
   ]
 }
