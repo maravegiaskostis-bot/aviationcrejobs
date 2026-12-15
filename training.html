@@ -169,7 +169,7 @@
         ];
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const LABEL = { school: 'Flight school', tr: 'Type rating', mx: 'Maintenance', cabin: 'Cabin crew', med: 'Medical centre', lang: 'English test', prep: 'Assessment prep' };
-        const COLOR = { school: 'bg-sky-50 text-sky-800', tr: 'bg-indigo-50 text-indigo-800', mx: 'bg-amber-50 text-amber-800', cabin: 'bg-rose-50 text-rose-800', med: 'bg-emerald-50 text-emerald-800', lang: 'bg-violet-50 text-violet-800', prep: 'bg-teal-50 text-teal-800' };
+        const COLOR = { school: 'bg-sky-50 text-sky-800', tr: 'bg-indigo-50 text-indigo-800', mx: 'bg-amber-50 text-amber-800', cabin: 'bg-rose-50 text-rose-800', med: 'bg-emerald-50 text-emerald-800', lang: 'bg-fuchsia-50 text-fuchsia-800', prep: 'bg-yellow-50 text-yellow-800' };
         let CAT = 'all';
         const sel = document.getElementById('country');
         sel.classList.toggle('hidden', !PROVIDERS.length);
@@ -214,7 +214,7 @@
         }
 
         // ---------- Map ----------
-        const PIN = { school: ['#0284c7', '✈️'], tr: ['#6366f1', '🛫'], mx: ['#d97706', '🔧'], cabin: ['#e11d48', '💺'], med: ['#059669', '🩺'], lang: ['#7c3aed', '🗣️'], prep: ['#0d9488', '🎯'] };
+        const PIN = { school: ['#0284c7', '✈️'], tr: ['#4f46e5', '🛫'], mx: ['#ea580c', '🔧'], cabin: ['#dc2626', '💺'], med: ['#16a34a', '🩺'], lang: ['#c026d3', '🗣️'], prep: ['#eab308', '🎯'] };
         const MAP_STYLE = {
             base: { color: '#3d5f8a', weight: 0.7, fillColor: '#1b3557', fillOpacity: 1 },
             has: { color: '#3d5f8a', weight: 0.7, fillColor: '#24507e', fillOpacity: 1 },
