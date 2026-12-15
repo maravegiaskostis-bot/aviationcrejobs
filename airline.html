@@ -110,6 +110,7 @@
                 <div class="inline-flex bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm self-start">
                     <button data-tab="jobs" class="tab px-4 py-2 rounded-lg text-sm font-bold">My jobs</button>
                     <button data-tab="post" class="tab px-4 py-2 rounded-lg text-sm font-bold">Post a job</button>
+                    <button data-tab="questions" class="tab px-4 py-2 rounded-lg text-sm font-bold">Apply questions</button>
                     <button data-tab="profile" class="tab px-4 py-2 rounded-lg text-sm font-bold">Profile</button>
                 </div>
             </div>
@@ -117,6 +118,22 @@
             <!-- My jobs -->
             <div id="tab-jobs" class="tabpane">
                 <div id="jobs-list" class="space-y-3"></div>
+            </div>
+
+
+            <!-- Apply questions -->
+            <div id="tab-questions" class="tabpane hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h2 class="text-lg font-bold text-navy-900">Your extra apply questions</h2>
+                    <p class="text-sm text-slate-500 mt-1 mb-5">Candidates already give their contact details, licence, hours, medical, right to work and CV. Add anything else you need here. These questions are shown on all your jobs, and the answers appear on page 1 of the application PDF you receive.</p>
+                    <div id="q-list" class="space-y-3"></div>
+                    <p id="q-empty" class="hidden text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4 text-center">No extra questions yet. Example: “Has military service been completed?”</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <button type="button" onclick="addQuestion()" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-sm font-semibold px-4 py-2 rounded-xl">+ Add a question</button>
+                    </div>
+                    <p id="q-err" class="text-sm text-rose-700 mt-3 min-h-[1.25rem]"></p>
+                    <button type="button" onclick="saveQuestions()" class="w-full mt-2 bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Save questions</button>
+                </div>
             </div>
 
             <!-- Post / edit job -->
@@ -276,6 +293,7 @@
             paintLogo();
             $('dash-public').href = '/company.html?a=' + encodeURIComponent(airline.slug);
             fillProfile();
+            fillQuestions();
             resetJobForm();
             await loadJobs();
             show('dash'); showTab('jobs');
@@ -443,6 +461,61 @@
             if (error) return msg('Could not remove logo: ' + error.message, false);
             if (old) await sb.storage.from('logos').remove([old]);
             airline = data; paintLogo(); msg('Logo removed.');
+        }
+
+
+        // ---------- Apply questions ----------
+        let questions = [];
+        const QTYPES = [['yesno','Yes / No'],['choice','Pick from a list'],['text','Short text answer']];
+        function newQid() { return 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+        function renderQuestions() {
+            $('q-empty').classList.toggle('hidden', questions.length > 0);
+            $('q-list').innerHTML = questions.map((q, i) => `
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+                    <div class="flex items-start gap-3">
+                        <span class="mt-2 w-6 h-6 shrink-0 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">${i + 1}</span>
+                        <div class="flex-1 space-y-3">
+                            <div><label class="lbl">Question</label><input class="inp" value="${esc(q.label)}" maxlength="200" placeholder="Has military service been completed?" oninput="questions[${i}].label=this.value;$('q-err').textContent=''"></div>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div><label class="lbl">Answer type</label><select class="inp" onchange="questions[${i}].type=this.value;renderQuestions()">${QTYPES.map(([v, l]) => `<option value="${v}"${q.type === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+                                <div><label class="lbl">Answer is</label>
+                                    <div class="inline-flex bg-white border border-slate-200 rounded-xl p-1 text-sm font-semibold">
+                                        <button type="button" onclick="questions[${i}].required=true;renderQuestions()" class="px-3 py-1.5 rounded-lg ${q.required ? 'bg-rose-50 text-rose-800 border border-rose-200' : 'text-slate-500'}">Mandatory</button>
+                                        <button type="button" onclick="questions[${i}].required=false;renderQuestions()" class="px-3 py-1.5 rounded-lg ${!q.required ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'text-slate-500'}">Optional</button>
+                                    </div>
+                                </div>
+                            </div>
+                            ${q.type === 'choice' ? `<div><label class="lbl">Choices (one per line)</label><textarea class="inp" rows="3" placeholder="Completed\nExempt\nNot applicable" oninput="questions[${i}].options=this.value.split('\\n').map(s=>s.trim()).filter(Boolean)">${esc((q.options || []).join('\n'))}</textarea></div>` : ''}
+                        </div>
+                        <div class="flex flex-col gap-1 shrink-0">
+                            <button type="button" title="Move up" onclick="moveQuestion(${i},-1)" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-white ${i === 0 ? 'invisible' : ''}">↑</button>
+                            <button type="button" title="Move down" onclick="moveQuestion(${i},1)" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-white ${i === questions.length - 1 ? 'invisible' : ''}">↓</button>
+                            <button type="button" title="Delete" onclick="questions.splice(${i},1);renderQuestions()" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50">✕</button>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+        function addQuestion() {
+            if (questions.length >= 15) { $('q-err').textContent = 'You can add up to 15 questions.'; return; }
+            questions.push({ id: newQid(), label: '', type: 'yesno', options: [], required: true });
+            renderQuestions();
+        }
+        function moveQuestion(i, d) { const q = questions.splice(i, 1)[0]; questions.splice(i + d, 0, q); renderQuestions(); }
+        function fillQuestions() {
+            questions = JSON.parse(JSON.stringify(Array.isArray(airline.apply_questions) ? airline.apply_questions : []));
+            $('q-err').textContent = '';
+            renderQuestions();
+        }
+        async function saveQuestions() {
+            $('q-err').textContent = '';
+            const clean = questions.map(q => ({ id: q.id || newQid(), label: String(q.label || '').trim().slice(0, 200), type: q.type, required: !!q.required, options: q.type === 'choice' ? (q.options || []).slice(0, 20) : [] }));
+            const bad = clean.findIndex(q => !q.label);
+            if (bad >= 0) { $('q-err').textContent = `Question ${bad + 1} is empty. Type the question or delete it.`; return; }
+            const badChoice = clean.findIndex(q => q.type === 'choice' && q.options.length < 2);
+            if (badChoice >= 0) { $('q-err').textContent = `Question ${badChoice + 1} needs at least two choices.`; return; }
+            const { data, error } = await sb.from('airlines').update({ apply_questions: clean }).eq('id', airline.id).select().single();
+            if (error) return msg('Could not save questions: ' + error.message, false);
+            airline = data; fillQuestions(); msg('Questions saved.');
         }
 
         // ---------- Profile ----------
