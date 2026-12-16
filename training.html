@@ -86,7 +86,7 @@
             </div>
             <!-- Search and filters (below the map) -->
             <div class="grid gap-2 mt-3 sm:grid-cols-2 lg:grid-cols-12">
-                <div class="relative lg:col-span-5">
+                <div class="relative lg:col-span-3">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔎</span>
                     <input id="q" type="search" placeholder="Search: name, city, EASA, Class 1…" class="w-full text-sm border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
                 </div>
@@ -96,6 +96,9 @@
                 <select id="country" class="lg:col-span-2 text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white"><option value="all">All countries</option></select>
                 <select id="medclass" class="hidden lg:col-span-2 text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white">
                     <option value="all">All medicals</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>LAPL</option><option>Cabin crew</option>
+                </select>
+                <select id="medkind" class="hidden lg:col-span-2 text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white">
+                    <option value="all">Initial or renewal</option><option value="initial">Initial (first time)</option><option value="reval">Revalidation / renewal</option>
                 </select>
                 <button id="clear" type="button" class="lg:col-span-1 text-sm font-semibold text-sky-700 hover:bg-sky-50 border border-slate-200 rounded-xl px-3 py-2.5 bg-white">Clear</button>
             </div>
@@ -171,16 +174,19 @@
         const PROVIDERS = [
             { cat: 'med', name: 'Athens AeMC – Hellenic Air Force Hospital', place: 'Papagou, Athens', country: 'Greece',
               url: 'https://hcaa.gov.gr/en/aeromedical-examiner-list', urlLabel: 'Official HCAA listing', approval: 'GR AeMC 16001', authority: ['EASA'], authorityNote: 'EASA rules · approved by HCAA (Greece)',
-              courses: ['Class 1', 'Class 2', 'Class 3'], address: 'P. Kanellopoulou 3, 115 25 Athens', phone: '+30 210 746 4717', email: 'amc.kai@haf.gr',
+              courses: ['Class 1', 'Class 2', 'Class 3'], medicals: [{ c: 'Class 1', initial: true, reval: true }, { c: 'Class 2', initial: true, reval: true }, { c: 'Class 3', initial: true, reval: true }],
+              address: 'P. Kanellopoulou 3, 115 25 Athens', phone: '+30 210 746 4717', email: 'amc.kai@haf.gr',
               note: 'Aero-medical centre approved by the Hellenic Civil Aviation Authority. Initial Class 1 medicals must be done at an AeMC. Call to book.', lat: 37.9905, lng: 23.7835 },
             { cat: 'med', name: 'Thessaloniki AeMC', place: 'Kalamaria, Thessaloniki', country: 'Greece',
               url: 'https://hcaa.gov.gr/en/aeromedical-examiner-list', urlLabel: 'Official HCAA listing', approval: 'GR AeMC 16002', authority: ['EASA'], authorityNote: 'EASA rules · approved by HCAA (Greece)',
-              courses: ['Class 1', 'Class 2', 'Class 3'], address: 'Ethnikis Antistaseos 44, 551 33 Kalamaria, Thessaloniki', phone: '+30 2310 488 715',
+              courses: ['Class 1', 'Class 2', 'Class 3'], medicals: [{ c: 'Class 1', initial: true, reval: true }, { c: 'Class 2', initial: true, reval: true }, { c: 'Class 3', initial: true, reval: true }],
+              address: 'Ethnikis Antistaseos 44, 551 33 Kalamaria, Thessaloniki', phone: '+30 2310 488 715',
               note: 'Aero-medical centre approved by the Hellenic Civil Aviation Authority, for pilots and crew in northern Greece. Call to book.', lat: 40.5826, lng: 22.9526 },
             // Add schools and centres here when they ask to be listed, for example:
             // { cat: 'school', name: 'School name', place: 'City', country: 'Greece', url: 'https://...', approval: 'EASA ATO · XX.ATO.000',
             //   courses: ['Integrated ATPL'], note: 'One short sentence about them.', lat: 37.94, lng: 23.94, authority: ['EASA'] },
-            // authority: EASA, UK CAA, FAA, GCAA or Other ICAO. For medical centres, courses = the medicals they do: Class 1, Class 2, Class 3, LAPL, Cabin crew.
+            // authority: EASA, UK CAA, FAA, GCAA or Other ICAO. For medical centres, courses = the medicals they do: Class 1, Class 2, Class 3, LAPL, Cabin crew,
+            // and medicals = [{ c: 'Class 1', initial: true, reval: true }, ...] to say if they do first-time (initial) and/or revalidation/renewal exams.
             // lat / lng = where the pin goes on the map (right-click the place in Google Maps to copy them).
         ];
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -190,18 +196,23 @@
         const sel = document.getElementById('country');
         [...new Set(PROVIDERS.map(p => p.country))].sort().forEach(c => sel.add(new Option(c, c)));
         const MED_INFO = { 'Class 1': 'airline / commercial pilots', 'Class 2': 'private pilots', 'Class 3': 'air traffic controllers', 'LAPL': 'light aircraft pilots', 'Cabin crew': 'cabin crew medical report' };
-        const qBox = document.getElementById('q'), authSel = document.getElementById('authority'), medSel = document.getElementById('medclass');
+        const qBox = document.getElementById('q'), authSel = document.getElementById('authority'), medSel = document.getElementById('medclass'), kindSel = document.getElementById('medkind');
         function matches(p) {
             const q = qBox.value.trim().toLowerCase();
             if (authSel.value !== 'all' && !(p.authority || []).includes(authSel.value)) return false;
             if (sel.value !== 'all' && p.country !== sel.value) return false;
             if (CAT === 'med' && medSel.value !== 'all' && !(p.courses || []).includes(medSel.value)) return false;
+            if (CAT === 'med' && kindSel.value !== 'all') {
+                const rows = (p.medicals || []).filter(m => medSel.value === 'all' || m.c === medSel.value);
+                if (!rows.some(m => m[kindSel.value])) return false;
+            }
             if (!q) return true;
-            const hay = [p.name, p.place, p.country, p.approval, p.address, p.note, p.authorityNote, LABEL[p.cat], ...(p.authority || []), ...(p.courses || [])].join(' ').toLowerCase();
+            const hay = [p.name, p.place, p.country, p.approval, p.address, p.note, p.authorityNote, LABEL[p.cat], ...(p.authority || []), ...(p.courses || []), ...((p.medicals || []).some(m => m.initial) ? ['initial', 'first'] : []), ...((p.medicals || []).some(m => m.reval) ? ['revalidation', 'renewal'] : [])].join(' ').toLowerCase();
             return q.split(/\s+/).every(w => hay.includes(w));
         }
         function render() {
             medSel.classList.toggle('hidden', CAT !== 'med');
+            kindSel.classList.toggle('hidden', CAT !== 'med');
             const inCat = PROVIDERS.filter(p => CAT === 'all' || p.cat === CAT);
             const items = inCat.filter(matches);
             document.getElementById('count').textContent = items.length;
@@ -231,7 +242,11 @@
                     <h3 class="font-extrabold text-navy-900 text-lg leading-snug">${esc(p.name)}</h3>
                     <p class="text-xs text-slate-500 mt-0.5">📍 ${esc(p.place)}${p.country !== 'Worldwide' && p.place !== p.country ? ', ' + esc(p.country) : ''}</p>
                     ${(p.authority || []).length ? `<p class="mt-2 text-xs"><span class="font-bold bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-md">${p.authority.map(esc).join(' · ')}</span>${p.authorityNote ? ` <span class="text-slate-500">${esc(p.authorityNote.replace(/^EASA rules · /, ''))}</span>` : ''}</p>` : ''}
-                    ${p.cat === 'med' ? `<div class="mt-3"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Medicals offered</p><ul class="text-sm text-slate-700 space-y-0.5">${p.courses.map(x => `<li><span class="font-semibold text-emerald-700">✓ ${esc(x)}</span>${MED_INFO[x] ? ` <span class="text-slate-500 text-xs">– ${MED_INFO[x]}</span>` : ''}</li>`).join('')}</ul></div>`
+                    ${p.cat === 'med' && (p.medicals || []).length ? `<div class="mt-3"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Medicals offered</p>
+                        <table class="w-full text-sm"><thead><tr class="text-[11px] text-slate-500"><th class="text-left font-semibold pb-1">Class</th><th class="font-semibold pb-1">Initial</th><th class="font-semibold pb-1">Renewal</th></tr></thead><tbody>
+                        ${p.medicals.map(m => `<tr class="border-t border-slate-100"><td class="py-1"><span class="font-semibold text-navy-900">${esc(m.c)}</span>${MED_INFO[m.c] ? `<span class="block text-[11px] text-slate-500 leading-tight">${MED_INFO[m.c]}</span>` : ''}</td><td class="text-center">${m.initial ? '<span class="text-emerald-700 font-bold">✓</span>' : '<span class="text-slate-300">–</span>'}</td><td class="text-center">${m.reval ? '<span class="text-emerald-700 font-bold">✓</span>' : '<span class="text-slate-300">–</span>'}</td></tr>`).join('')}
+                        </tbody></table></div>`
+                    : p.cat === 'med' ? `<div class="mt-3"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Medicals offered</p><ul class="text-sm text-slate-700 space-y-0.5">${p.courses.map(x => `<li><span class="font-semibold text-emerald-700">✓ ${esc(x)}</span>${MED_INFO[x] ? ` <span class="text-slate-500 text-xs">– ${MED_INFO[x]}</span>` : ''}</li>`).join('')}</ul></div>`
                     : `<div class="flex flex-wrap gap-1.5 mt-3">${p.courses.map(x => `<span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md">${esc(x)}</span>`).join('')}</div>`}
                     <p class="text-sm text-slate-600 mt-3 flex-1">${esc(p.note)}</p>
                     ${p.address || p.phone || p.email ? `<div class="mt-3 text-xs text-slate-600 space-y-1 bg-slate-50 rounded-xl p-3">
@@ -326,8 +341,9 @@
         sel.addEventListener('change', render);
         authSel.addEventListener('change', render);
         medSel.addEventListener('change', render);
+        kindSel.addEventListener('change', render);
         qBox.addEventListener('input', render);
-        document.getElementById('clear').addEventListener('click', () => { qBox.value = ''; authSel.value = 'all'; sel.value = 'all'; medSel.value = 'all'; render(); });
+        document.getElementById('clear').addEventListener('click', () => { qBox.value = ''; authSel.value = 'all'; sel.value = 'all'; medSel.value = 'all'; kindSel.value = 'all'; render(); });
         render();
     </script>
 </body>
