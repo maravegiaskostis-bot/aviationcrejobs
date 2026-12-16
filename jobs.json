@@ -3,6 +3,416 @@
     {
       "featured": false,
       "category": "pilot",
+      "company": "JetSMART Argentina",
+      "logoCode": "WJ",
+      "title": "First Officer A320 – Low-Hour (200 h)",
+      "base": "Buenos Aires (AEP), Argentina",
+      "region": "Latin America",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "ANAC Argentina",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid Argentine Commercial Pilot Licence (or Commercial First Class)",
+        "Valid Class 1 medical (CMA)",
+        "Minimum 200 logged flight hours",
+        "ICAO English Level 4 or higher",
+        "MCC course required for CPL holders; A320 FAM course highly desirable; valid passport (US B1/B2 visa desirable)"
+      ],
+      "extraInfo": "Ultra-low-cost airline flying an all-Airbus A320/A321neo fleet across South America. Ad is in Spanish.",
+      "applyUrl": "https://recruitment.jetsmart.net/job/PRIMER-OFICIAL-Buenos-Air/1329568962/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "WestJet",
+      "logoCode": "WS",
+      "title": "B737 First Officer – Candidate Pool",
+      "base": "Western Canada crew bases (Calgary, Edmonton, Vancouver)",
+      "region": "North America",
+      "aircraft": [
+        "B737"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid Transport Canada ATPL",
+        "Minimum 2,000 hours total; 500 hours multi-engine multi-crew preferred",
+        "Group 1 instrument rating and Class 1 medical",
+        "Canadian citizen or permanent resident with valid passport",
+        "Clear criminal record; able to obtain a RAIC"
+      ],
+      "extraInfo": "This posting builds a pool for future openings, mainly in Western bases. 75-hour minimum monthly guarantee.",
+      "applyUrl": "https://jobs.dayforcehcm.com/en-CA/WestJet/PILOT/jobs/6089",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "WestJet Encore",
+      "logoCode": "WR",
+      "title": "Q400 First Officer – Calgary",
+      "base": "Calgary (YYC), Canada",
+      "region": "North America",
+      "aircraft": [
+        "Dash8"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Transport Canada CPL (ATPL preferred); IATRA or SAMRA and SARON exams",
+        "Minimum 750 hours total, including 100 hours fixed-wing PIC",
+        "Valid Group 1 instrument rating and Class 1 medical",
+        "Legal right to work in Canada with valid passport / PR card",
+        "Clear criminal record; able to obtain a RAIC before ground school"
+      ],
+      "extraInfo": "PICUS programme lets CPL holders build PIC time toward the ATPL. Non-seniority schedule bidding, 75-hour monthly guarantee, path to WestJet mainline. Over 1,000 hours and multi-crew experience preferred.",
+      "applyUrl": "https://jobs.dayforcehcm.com/en-CA/WestJet/PILOT/jobs/7063",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Jazz Aviation (Air Canada Express)",
+      "logoCode": "QK",
+      "title": "First Officer – Low-Hour Entry (500 h)",
+      "base": "Toronto (YYZ), Montreal (YUL), Calgary (YYC) or Vancouver (YVR), Canada",
+      "region": "North America",
+      "aircraft": [
+        "Dash8"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "From CAD 68.93 per credit hour + approx. CAD 800–1,000/month tax-free expenses",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Transport Canada CPL with multi-engine rating and Group 1 instrument rating (current)",
+        "IATRA passed in the last 24 months, or ATPL written exam passed",
+        "Minimum 500 hours total flight time",
+        "Valid Class 1 medical and Transport Canada English proficiency",
+        "Canadian citizen or permanent resident; able to obtain a RAIC; high school diploma"
+      ],
+      "extraInfo": "Canada's largest regional airline. One application covers all bases; your base is assigned on day two of ground school. Pilot flow path to Air Canada mainline.",
+      "applyUrl": "https://www.careerbeacon.com/en/job/2210224/jazz-aviation-lp/pilot-first-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Porter Airlines",
+      "logoCode": "PD",
+      "title": "First Officer – Dash 8-400",
+      "base": "Toronto City (YTZ) or Ottawa (YOW), Canada",
+      "region": "North America",
+      "aircraft": [
+        "Dash8"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Transport Canada ATPL or IATRA",
+        "Minimum 1,000 hours total time",
+        "Legal right to work in Canada",
+        "Valid Canadian passport, or international passport with a valid US crew visa (C-1/D)",
+        "Aviation college or university degree is an asset"
+      ],
+      "extraInfo": "Existing years of service on the Dash 8-400 at other carriers are recognised for pay. Candidates below the minimums may still be considered.",
+      "applyUrl": "https://careers.flyporter.com/jobs/5320",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Porter Airlines",
+      "logoCode": "PD",
+      "title": "First Officer – Embraer E195-E2",
+      "base": "Toronto Pearson (YYZ), Canada",
+      "region": "North America",
+      "aircraft": [
+        "E2"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Transport Canada ATPL, or SAMRA and SARON exams completed",
+        "Minimum 1,500 hours total time",
+        "Legal right to work in Canada",
+        "Valid Canadian passport, or international passport with a valid US crew visa (C-1/D)",
+        "E170-family time, CARs 705 experience and jet time in busy airspace are assets"
+      ],
+      "extraInfo": "Porter plans to hire over 1,200 pilots in the next four years, with a fast upgrade to jet Captain. Candidates below the minimums may still be considered.",
+      "applyUrl": "https://careers.flyporter.com/jobs/5312",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "mechanic",
+      "company": "Air Atlanta Icelandic (via Airborne Personnel)",
+      "logoCode": "CC",
+      "title": "B1/B2 Engineers B747 / B777 – Contract",
+      "base": "Hong Kong (HKG), Hangzhou (HGH) or Budapest (BUD)",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "B747",
+        "B777",
+        "Widebody"
+      ],
+      "license": "EASA",
+      "contract": "1-year renewable contract",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Current EASA B1 and/or B2 licence",
+        "Type-rated and experienced on B747 (CF6-80 or PW4000) and/or B777-200/300 (GE or RR)",
+        "Strong line maintenance experience",
+        "Comfortable with maintenance documentation and computer-based records",
+        "Valid medical certificate"
+      ],
+      "extraInfo": "Competitive fee and bonuses, flexible shift pattern, tickets between home and base, accommodation and transport when away.",
+      "applyUrl": "https://www.aviationcv.com/job/b747b777-b1b2-engineers-air-atlanta-icelandic-hkg-hgh-bud-68888",
+      "rank": [],
+      "typeRating": []
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Air Atlanta Icelandic (via Airborne Personnel)",
+      "logoCode": "CC",
+      "title": "B777 First Officer – Non-Type Rated",
+      "base": "Kópavogur, Iceland (worldwide ACMI operations)",
+      "region": "Europe",
+      "aircraft": [
+        "B777",
+        "Widebody"
+      ],
+      "license": "EASA",
+      "contract": "1-year renewable contract",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "EASA Part-FCL ATPL",
+        "At least 1,000 hours on CS-25 aircraft, or 500 hours on Boeing",
+        "Valid Class 1 medical",
+        "ICAO English Level 5 or higher",
+        "Valid EU passport / citizenship"
+      ],
+      "extraInfo": "Type rating training and loan agreements offered. Daily fee plus per diem; rosters 21/14, 20/10, 24/12 or 21/21. Accommodation on duty, travel and insurance covered.",
+      "applyUrl": "https://www.aviationcv.com/job/b777-non-type-rated-first-officer-air-atlanta-icelandic-70413",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "cabin",
+      "company": "Norra (Nordic Regional Airlines)",
+      "logoCode": "N7",
+      "title": "Cabin Crew Member – Open Application",
+      "base": "Helsinki-Vantaa (HEL), Finland",
+      "region": "Europe",
+      "aircraft": [
+        "ATR",
+        "Embraer"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Aged 18+, height 157–180 cm, able to swim 50 m",
+        "Meets EASA Part-MED cabin crew medical standards",
+        "Fluent Finnish and English",
+        "At least 1 year of customer service experience",
+        "Upper secondary education; no visible tattoos or piercings with uniform; clean background"
+      ],
+      "extraInfo": "Open application to the cabin crew pool. Candidates are invited as new courses are confirmed. Ad is in Finnish.",
+      "applyUrl": "https://ats.talentadore.com/apply/cabin-crew-member-avoin-haku/DapjOx",
+      "rank": [],
+      "typeRating": []
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Norra (Nordic Regional Airlines)",
+      "logoCode": "N7",
+      "title": "Captain ATR 72 – Direct Entry & Fast Track",
+      "base": "Helsinki-Vantaa (HEL), Finland",
+      "region": "Europe",
+      "aircraft": [
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "EASA CPL(A) or ATPL(A)",
+        "Minimum 3,000 hours on CS-25 aeroplanes",
+        "Direct Entry: minimum 500 hours as pilot in command (Fast Track needs no previous command time)",
+        "Valid or expired ME/IR, valid Class 1 medical",
+        "Finnish Level 5+ and English Level 4+"
+      ],
+      "extraInfo": "ATR 72-500/-600 experience or type rating is an advantage. Courses run through the year. Ad is in Finnish.",
+      "applyUrl": "https://ats.talentadore.com/apply/kapteeni-direct-entry-fast-track/mJNJM7",
+      "rank": [
+        "captain"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Norra (Nordic Regional Airlines)",
+      "logoCode": "N7",
+      "title": "First Officer ATR 72 – Pilot Pool (Non-Type Rated)",
+      "base": "Helsinki-Vantaa (HEL), Finland",
+      "region": "Europe",
+      "aircraft": [
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Minimum age 18",
+        "Completed ATPL(A) theory training and exams",
+        "Valid or expired ME/IR or SE/IR rating",
+        "Valid Class 1 medical; good hearing and colour vision",
+        "Fluent Finnish and English Level 4+; clean background for security clearance"
+      ],
+      "extraInfo": "Continuous recruitment into a pilot pool. Selected pilots are hired first as First Officers on the ATR fleet, which flies Finnair's regional routes. Ad is in Finnish.",
+      "applyUrl": "https://ats.talentadore.com/apply/liikennelentaja/m23nQ9",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "mechanic",
+      "company": "Finnair Technical Operations",
+      "logoCode": "AY",
+      "title": "Component Mechanic – Electrical Repair Shop",
+      "base": "Helsinki-Vantaa (HEL), Finland",
+      "region": "Europe",
+      "aircraft": [
+        "A320",
+        "A330",
+        "A350",
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "Full-time",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Technical or vocational qualification (e.g. electrical or similar)",
+        "Experience in a similar maintenance environment with electronics or electrical work",
+        "Good teamwork skills",
+        "Fluent spoken and written Finnish and English",
+        "Clean background (security check)"
+      ],
+      "extraInfo": "Maintains and repairs aircraft batteries and other electronic components. Mainly weekday day shifts. Ad is in Finnish.",
+      "applyUrl": "https://finnair.wd103.myworkdayjobs.com/finnair/job/Vantaa/Component-Mechanic--Shklaitekorjaamo_R266341",
+      "rank": [],
+      "typeRating": []
+    },
+    {
+      "featured": false,
+      "category": "occ",
+      "company": "Finnair",
+      "logoCode": "AY",
+      "title": "OCC Crew Controller",
+      "base": "Helsinki-Vantaa (HEL), Finland",
+      "region": "Europe",
+      "aircraft": [
+        "A320",
+        "A330",
+        "A350",
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "Full-time",
+      "salary": "",
+      "posted": "17 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "At least 5 years experience in airline operations",
+        "CLA and EASA FTL knowledge",
+        "Jeppesen CMS crew system experience is an asset",
+        "Bachelor's degree or equivalent experience",
+        "Good written and spoken Finnish and English"
+      ],
+      "extraInfo": "24/7 shifts in the Operations Control Center at Finnair HQ near Helsinki Airport, managing daily crew roster changes and disruptions.",
+      "applyUrl": "https://finnair.wd103.myworkdayjobs.com/finnair/job/Vantaa/OCC-Crew-Controller_R266339",
+      "rank": [],
+      "typeRating": []
+    },
+    {
+      "featured": false,
+      "category": "pilot",
       "company": "Aegean Airlines",
       "logoCode": "AEG",
       "title": "Type Rated Captains A320",
