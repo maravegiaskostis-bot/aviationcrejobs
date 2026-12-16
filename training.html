@@ -97,6 +97,17 @@
                 <select id="medclass" class="hidden lg:col-span-2 text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white">
                     <option value="all">All medicals</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>LAPL</option><option>Cabin crew</option>
                 </select>
+                <details id="course-box" class="hidden relative lg:col-span-2">
+                    <summary class="list-none cursor-pointer text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white flex items-center justify-between"><span id="course-label">Courses &amp; licences</span><span class="text-slate-400">▾</span></summary>
+                    <div class="absolute right-0 z-[700] mt-1 bg-white border border-slate-200 rounded-xl shadow-xl p-3 w-80 max-h-96 overflow-y-auto">
+                        <p class="text-xs text-slate-500">Tick everything you need. Schools that do <strong>all</strong> of them are shown.</p>
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-2 mb-1">Licence</p><div class="grid grid-cols-2 gap-x-2 gap-y-1"><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="ATPL (A) – aeroplane"> ATPL (A) – aeroplane</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="ATPL (H) – helicopter"> ATPL (H) – helicopter</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="CPL (A)"> CPL (A)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="CPL (H)"> CPL (H)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="PPL (A)"> PPL (A)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="PPL (H)"> PPL (H)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="LAPL"> LAPL</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="lic" value="Ultralight"> Ultralight</label></div>
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-2 mb-1">Integrated</p><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="Integrated ATPL"> Integrated ATPL</label>
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-2 mb-1">Modular courses</p><div class="grid grid-cols-2 gap-x-2 gap-y-1"><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="PPL"> PPL</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="Night rating"> Night rating</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="Hour building"> Hour building</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="ATPL theory"> ATPL theory</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="CPL"> CPL</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="ME (multi-engine)"> ME (multi-engine)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="IR (instrument rating)"> IR (instrument rating)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="PBN"> PBN</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="MCC"> MCC</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="APS MCC"> APS MCC</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="JOC"> JOC</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="UPRT"> UPRT</label></div>
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-2 mb-1">Instructor</p><div class="grid grid-cols-2 gap-x-2 gap-y-1"><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="FI (flight instructor)"> FI (flight instructor)</label><label class="flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer"><input type="checkbox" class="cbx accent-sky-600" data-kind="course" value="IRI / CRI"> IRI / CRI</label></div>
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-2 mb-1">Extras</p><div id="extras-box" class="grid grid-cols-2 gap-x-2 gap-y-1"></div>
+                    </div>
+                </details>
                 <select id="medkind" class="hidden lg:col-span-2 text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white">
                     <option value="all">Initial or renewal</option><option value="initial">Initial (first time)</option><option value="reval">Revalidation / renewal</option>
                 </select>
@@ -185,7 +196,11 @@
             // Add schools and centres here when they ask to be listed, for example:
             // { cat: 'school', name: 'School name', place: 'City', country: 'Greece', url: 'https://...', approval: 'EASA ATO · XX.ATO.000',
             //   courses: ['Integrated ATPL'], note: 'One short sentence about them.', lat: 37.94, lng: 23.94, authority: ['EASA'] },
-            // authority: EASA, UK CAA, FAA, GCAA or Other ICAO. For medical centres, courses = the medicals they do: Class 1, Class 2, Class 3, LAPL, Cabin crew,
+            // authority: EASA, UK CAA, FAA, GCAA or Other ICAO. For flight schools, courses can be: Integrated ATPL, PPL, Night rating, Hour building, ATPL theory, CPL,
+            //   ME (multi-engine), IR (instrument rating), PBN, MCC, APS MCC, JOC, UPRT, FI (flight instructor), IRI / CRI  (use these exact words so the filter works).
+            //   licences can be: 'ATPL (A) – aeroplane', 'ATPL (H) – helicopter', 'CPL (A)', 'CPL (H)', 'PPL (A)', 'PPL (H)', 'LAPL', 'Ultralight'.
+            //   extras = anything else, e.g. ['Aerobatics', 'Tailwheel']. New words get their own tick box automatically.
+            // For medical centres, courses = the medicals they do: Class 1, Class 2, Class 3, LAPL, Cabin crew,
             // and medicals = [{ c: 'Class 1', initial: true, reval: true }, ...] to say if they do first-time (initial) and/or revalidation/renewal exams.
             // lat / lng = where the pin goes on the map (right-click the place in Google Maps to copy them).
         ];
@@ -196,23 +211,34 @@
         const sel = document.getElementById('country');
         [...new Set(PROVIDERS.map(p => p.country))].sort().forEach(c => sel.add(new Option(c, c)));
         const MED_INFO = { 'Class 1': 'airline / commercial pilots', 'Class 2': 'private pilots', 'Class 3': 'air traffic controllers', 'LAPL': 'light aircraft pilots', 'Cabin crew': 'cabin crew medical report' };
-        const qBox = document.getElementById('q'), authSel = document.getElementById('authority'), medSel = document.getElementById('medclass'), kindSel = document.getElementById('medkind');
+        const qBox = document.getElementById('q'), authSel = document.getElementById('authority'), medSel = document.getElementById('medclass'), kindSel = document.getElementById('medkind'), courseBox = document.getElementById('course-box');
+        const EXTRAS = ['Aerobatics', 'Mountain rating', 'Seaplane', 'Tailwheel', 'Formation flying'];
+        [...new Set([...EXTRAS, ...PROVIDERS.flatMap(p => p.extras || [])])].forEach(v => {
+            const l = document.createElement('label'); l.className = 'flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer';
+            l.innerHTML = `<input type="checkbox" class="cbx accent-sky-600" data-kind="extra" value="${esc(v)}"> ${esc(v)}`;
+            document.getElementById('extras-box').appendChild(l);
+        });
+        const ticked = () => [...document.querySelectorAll('.cbx:checked')].map(x => x.value);
         function matches(p) {
             const q = qBox.value.trim().toLowerCase();
             if (authSel.value !== 'all' && !(p.authority || []).includes(authSel.value)) return false;
             if (sel.value !== 'all' && p.country !== sel.value) return false;
             if (CAT === 'med' && medSel.value !== 'all' && !(p.courses || []).includes(medSel.value)) return false;
+            if (CAT === 'school') { const have = [...(p.courses || []), ...(p.licences || []), ...(p.extras || []), ...(p.extras || [])]; if (!ticked().every(t => have.includes(t))) return false; }
             if (CAT === 'med' && kindSel.value !== 'all') {
                 const rows = (p.medicals || []).filter(m => medSel.value === 'all' || m.c === medSel.value);
                 if (!rows.some(m => m[kindSel.value])) return false;
             }
             if (!q) return true;
-            const hay = [p.name, p.place, p.country, p.approval, p.address, p.note, p.authorityNote, LABEL[p.cat], ...(p.authority || []), ...(p.courses || []), ...((p.medicals || []).some(m => m.initial) ? ['initial', 'first'] : []), ...((p.medicals || []).some(m => m.reval) ? ['revalidation', 'renewal'] : [])].join(' ').toLowerCase();
+            const hay = [p.name, p.place, p.country, p.approval, p.address, p.note, p.authorityNote, LABEL[p.cat], ...(p.authority || []), ...(p.courses || []), ...(p.licences || []), ...((p.medicals || []).some(m => m.initial) ? ['initial', 'first'] : []), ...((p.medicals || []).some(m => m.reval) ? ['revalidation', 'renewal'] : [])].join(' ').toLowerCase();
             return q.split(/\s+/).every(w => hay.includes(w));
         }
         function render() {
             medSel.classList.toggle('hidden', CAT !== 'med');
             kindSel.classList.toggle('hidden', CAT !== 'med');
+            courseBox.classList.toggle('hidden', CAT !== 'school');
+            const n = ticked().length;
+            document.getElementById('course-label').textContent = n ? `Courses & licences (${n})` : 'Courses & licences';
             const inCat = PROVIDERS.filter(p => CAT === 'all' || p.cat === CAT);
             const items = inCat.filter(matches);
             document.getElementById('count').textContent = items.length;
@@ -244,6 +270,12 @@
                     ${(p.authority || []).length ? `<p class="mt-2 text-xs"><span class="font-bold bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-md">${p.authority.map(esc).join(' · ')}</span>${p.authorityNote ? ` <span class="text-slate-500">${esc(p.authorityNote.replace(/^EASA rules · /, ''))}</span>` : ''}</p>` : ''}
                     ${p.cat === 'med' && (p.medicals || []).length ? `<div class="mt-3"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Medicals offered</p><ul class="text-sm text-slate-700 space-y-1">${p.medicals.map(m => `<li><span class="font-semibold text-emerald-700">✓ ${esc(m.c)}</span>${MED_INFO[m.c] ? ` <span class="text-slate-500 text-xs">– ${MED_INFO[m.c]}</span>` : ''}${m.initial ? ' <span class="ml-1 text-[10px] font-semibold bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded">Initial</span>' : ''}${m.reval ? ' <span class="text-[10px] font-semibold bg-sky-50 text-sky-800 px-1.5 py-0.5 rounded">Renewal</span>' : ''}</li>`).join('')}</ul></div>`
                     : p.cat === 'med' ? `<div class="mt-3"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Medicals offered</p><ul class="text-sm text-slate-700 space-y-0.5">${p.courses.map(x => `<li><span class="font-semibold text-emerald-700">✓ ${esc(x)}</span>${MED_INFO[x] ? ` <span class="text-slate-500 text-xs">– ${MED_INFO[x]}</span>` : ''}</li>`).join('')}</ul></div>`
+                    : p.cat === 'school' ? `<div class="mt-3">
+                        ${(p.licences || []).length ? `<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Licences</p><div class="flex flex-wrap gap-1.5 mb-2">${p.licences.map(x => `<span class="bg-indigo-50 text-indigo-800 border border-indigo-100 text-xs font-semibold px-2 py-0.5 rounded-md">${esc(x)}</span>`).join('')}</div>` : ''}
+                        ${p.courses.includes('Integrated ATPL') ? '<p class="mb-2"><span class="text-xs font-bold bg-sky-600 text-white px-2 py-0.5 rounded-md">✓ Integrated ATPL</span> <span class="text-xs text-slate-500">zero to frozen ATPL in one course</span></p>' : ''}
+                        ${p.courses.some(x => x !== 'Integrated ATPL') ? `<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Modular courses</p><div class="flex flex-wrap gap-1.5">${p.courses.filter(x => x !== 'Integrated ATPL').map(x => `<span class="bg-sky-50 text-sky-800 border border-sky-100 text-xs px-2 py-0.5 rounded-md">✓ ${esc(x)}</span>`).join('')}</div>` : ''}
+                        ${(p.extras || []).length ? `<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mt-2 mb-1">Also offers</p><div class="flex flex-wrap gap-1.5">${p.extras.map(x => `<span class="bg-amber-50 text-amber-800 border border-amber-100 text-xs px-2 py-0.5 rounded-md">★ ${esc(x)}</span>`).join('')}</div>` : ''}
+                    </div>`
                     : `<div class="flex flex-wrap gap-1.5 mt-3">${p.courses.map(x => `<span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md">${esc(x)}</span>`).join('')}</div>`}
                     <p class="text-sm text-slate-600 mt-3 flex-1">${esc(p.note)}</p>
                     ${p.address || p.phone || p.email ? `<div class="mt-3 text-xs text-slate-600 space-y-1 bg-slate-50 rounded-xl p-3">
@@ -339,8 +371,10 @@
         authSel.addEventListener('change', render);
         medSel.addEventListener('change', render);
         kindSel.addEventListener('change', render);
+        document.querySelectorAll('.cbx').forEach(x => x.addEventListener('change', render));
+        document.addEventListener('click', e => { if (courseBox.open && !courseBox.contains(e.target)) courseBox.open = false; });
         qBox.addEventListener('input', render);
-        document.getElementById('clear').addEventListener('click', () => { qBox.value = ''; authSel.value = 'all'; sel.value = 'all'; medSel.value = 'all'; kindSel.value = 'all'; render(); });
+        document.getElementById('clear').addEventListener('click', () => { qBox.value = ''; authSel.value = 'all'; sel.value = 'all'; medSel.value = 'all'; kindSel.value = 'all'; document.querySelectorAll('.cbx').forEach(x => x.checked = false); courseBox.open = false; render(); });
         render();
     </script>
 </body>
