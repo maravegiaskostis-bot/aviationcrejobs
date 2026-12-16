@@ -158,10 +158,37 @@ async function sitemap(request, env) {
 }
 
 // ---------- pieces ----------
+
+// Turn a salary text like "€3,000–5,800 gross/month" into Google's baseSalary (only when it is clear)
+function baseSalary(txt) {
+  if (!txt) return undefined;
+  const t = String(txt);
+  const cur = /AED/i.test(t) ? 'AED' : /€|EUR/i.test(t) ? 'EUR' : /£|GBP/i.test(t) ? 'GBP' : /USD|US\$|\$/i.test(t) ? 'USD' : /DKK/i.test(t) ? 'DKK' : /CHF/i.test(t) ? 'CHF' : /PLN/i.test(t) ? 'PLN' : '';
+  const at = re => { const m = t.search(re); return m < 0 ? Infinity : m; };
+  const pos = { MONTH: at(/month|\/mo\b/i), YEAR: at(/year|\/yr|annual|p\.a\./i), HOUR: at(/hour|\/h\b/i) };
+  const best = Object.entries(pos).sort((a, b) => a[1] - b[1])[0];
+  const unit = best[1] === Infinity ? '' : best[0];
+  if (!cur || !unit) return undefined;
+  const first = t.split(/[(+]| then | incl/i)[0];
+  const nums = (first.match(/\d[\d,.]*/g) || []).map(n => Number(n.replace(/,/g, ''))).filter(n => n >= 100);
+  const curCount = (first.match(/AED|€|EUR|£|GBP|USD|\$|DKK|NOK|SEK|CHF|PLN/gi) || []).map(x => x.toUpperCase().replace('€', 'EUR').replace('£', 'GBP').replace('$', 'USD'));
+  if (new Set(curCount).size > 1) nums.splice(1);
+  if (!nums.length) return undefined;
+  const value = { '@type': 'QuantitativeValue', unitText: unit };
+  if (nums.length >= 2 && nums[1] > nums[0]) { value.minValue = nums[0]; value.maxValue = nums[1]; }
+  else if (/up to/i.test(first)) value.maxValue = nums[0];
+  else if (/from|starting/i.test(first)) value.minValue = nums[0];
+  else value.value = nums[0];
+  return { '@type': 'MonetaryAmount', currency: cur, value };
+}
 function jobPosting(j, desc) {
   const parts = (j.base || '').split(',').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
   const countryName = (parts[parts.length - 1] || '').split(/[–-]/)[0].trim();
-  const code = COUNTRY[countryName.toLowerCase()];
+  const EXTRA = { 'türkiye': 'TR', turkey: 'TR', belgium: 'BE', jordan: 'JO', bulgaria: 'BG', romania: 'RO', latvia: 'LV', italy: 'IT', italian: 'IT', fiumicino: 'IT', rome: 'IT',
+    'gdańsk': 'PL', gdansk: 'PL', warsaw: 'PL', bergen: 'NO', stockholm: 'SE', zagreb: 'HR', zadar: 'HR', uk: 'GB', german: 'DE', germany: 'DE' };
+  const lowBase = (j.base || '').toLowerCase();
+  const code = COUNTRY[countryName.toLowerCase()] || EXTRA[countryName.toLowerCase()] ||
+    Object.entries({ ...COUNTRY, ...EXTRA }).find(([k]) => k.length > 2 && new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(lowBase))?.[1];
   const posted = parseDate(j.posted) || new Date();
   const closes = parseDate(j.closes);
   const valid = closes || new Date(posted.getTime() + 60 * 86400000);
@@ -176,7 +203,8 @@ function jobPosting(j, desc) {
     datePosted: posted.toISOString().slice(0, 10), validThrough: valid.toISOString().slice(0, 10) + 'T23:59',
     employmentType: type.length ? type : 'FULL_TIME',
     hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.logoUrl ? { logo: j.logoUrl } : {}) },
-    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: parts[0] || j.base || '', addressCountry: code || countryName || undefined } },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...(/\([A-Z]{3}\)|airport/i.test(j.base || '') ? { streetAddress: (j.base.split(',')[0] || '').trim() } : {}), addressLocality: parts[0] || j.base || '', ...(code ? { addressCountry: code } : {}) } },
+    ...(baseSalary(j.salary) ? { baseSalary: baseSalary(j.salary) } : {}),
     industry: 'Aviation', occupationalCategory: CAT_LABEL[j.category] || 'Aviation',
     url: `${SITE}/jobs/${j.slug}`, directApply: false
   };
