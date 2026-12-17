@@ -182,7 +182,7 @@ function baseSalary(txt) {
   return { '@type': 'MonetaryAmount', currency: cur, value };
 }
 function jobPosting(j, desc) {
-  const parts = (j.base || '').split(',').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
+  const parts = (j.base || '').split(/,(?![^(]*\))/).map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
   const countryName = (parts[parts.length - 1] || '').split(/[–-]/)[0].trim();
   const EXTRA = { 'türkiye': 'TR', turkey: 'TR', belgium: 'BE', jordan: 'JO', bulgaria: 'BG', romania: 'RO', latvia: 'LV', italy: 'IT', italian: 'IT', fiumicino: 'IT', rome: 'IT',
     'gdańsk': 'PL', gdansk: 'PL', warsaw: 'PL', bergen: 'NO', stockholm: 'SE', zagreb: 'HR', zadar: 'HR', uk: 'GB', german: 'DE', germany: 'DE', argentina: 'AR', chile: 'CL' };
@@ -203,7 +203,7 @@ function jobPosting(j, desc) {
     datePosted: posted.toISOString().slice(0, 10), validThrough: valid.toISOString().slice(0, 10) + 'T23:59',
     employmentType: type.length ? type : 'FULL_TIME',
     hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.logoUrl ? { logo: j.logoUrl } : {}) },
-    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...(/\([A-Z]{3}\)|airport/i.test(j.base || '') ? { streetAddress: (j.base.split(',')[0] || '').trim() } : {}), addressLocality: parts[0] || j.base || '', ...(code ? { addressCountry: code } : {}) } },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...((j.base || '').trim() ? { streetAddress: (/\([A-Z]{3}\)|airport/i.test(j.base) ? j.base.split(/,(?![^(]*\))/)[0] : (parts[0] || j.base)).trim() } : {}), addressLocality: parts[0] || j.base || '', ...(code ? { addressCountry: code } : {}) } },
     ...(baseSalary(j.salary) ? { baseSalary: baseSalary(j.salary) } : {}),
     industry: 'Aviation', occupationalCategory: CAT_LABEL[j.category] || 'Aviation',
     url: `${SITE}/jobs/${j.slug}`, directApply: false
