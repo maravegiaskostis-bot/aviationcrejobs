@@ -3,6 +3,70 @@
     {
       "featured": false,
       "category": "pilot",
+      "company": "Endeavor Air (Delta Connection)",
+      "logoCode": "9E",
+      "title": "Propel Career Path Program – Student Pilots to Delta",
+      "base": "Minneapolis (MSP), USA – placement at Endeavor crew bases",
+      "region": "North America",
+      "aircraft": [
+        "CRJ"
+      ],
+      "license": "FAA",
+      "contract": "Cadet / pathway programme",
+      "salary": "",
+      "posted": "18 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Student at a US university with an AABI-accredited flight programme, or graduate of a Propel affiliate flight school",
+        "Preferred: within 12 months of reaching R-ATP/ATP minimums",
+        "Preferred: CFI experience at an AABI university or affiliate school",
+        "Consistent training record and recent flying in the last 12 and 3 months",
+        "Legal authorisation to work in the United States"
+      ],
+      "extraInfo": "Defined career path from student pilot to Endeavor Air First Officer and on to a Delta flight deck, with support from both airlines. Students can apply once they meet the selection criteria. Contact: Propel@endeavorair.com.",
+      "applyUrl": "https://www.endeavorair.com/content/endeavor-air/en_us/careers/pilots/Propel.html",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Endeavor Air (Delta Connection)",
+      "logoCode": "9E",
+      "title": "First Officer CRJ – ATP / Restricted ATP",
+      "base": "Atlanta (ATL), Cincinnati (CVG), Detroit (DTW), Minneapolis (MSP), New York (LGA/JFK) or Raleigh-Durham (RDU), USA",
+      "region": "North America",
+      "aircraft": [
+        "CRJ"
+      ],
+      "license": "FAA",
+      "contract": "Permanent",
+      "salary": "USD 106.66/hour (year 1 First Officer)",
+      "posted": "18 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "FAA ATP, or Restricted ATP: 1,500 h (ATP), 1,500 h (R-ATP, age 21+), 1,250 h or 1,000 h with an FAA-approved aviation degree, 750 h for military pilots",
+        "Current FAA First Class Medical and FCC radio licence",
+        "Minimum age 21 (23 for the full ATP); legal authorisation to work in the United States",
+        "Valid passport with permission to travel to all Endeavor destinations",
+        "High school diploma or equivalent (bachelor's degree preferred); fluent English"
+      ],
+      "extraInfo": "Wholly owned Delta subsidiary flying CRJ-900/700 regional jets. Guaranteed path to Delta Air Lines with no extra interview, 75-hour monthly guarantee, per diem, 401(k) match from day 1. ATP-CTP training offered to qualified candidates. Pilots with 500+ hours of Part 121/135 time may get an accelerated class date.",
+      "applyUrl": "https://www.airlineapps.com/jobs/details.aspx?emp=Endeavor-Air&job=First-Officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
       "company": "JetSMART Argentina",
       "logoCode": "WJ",
       "title": "First Officer A320 – Low-Hour (200 h)",
