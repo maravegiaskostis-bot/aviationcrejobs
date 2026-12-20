@@ -7,6 +7,8 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/jobs", "/jobs/*", "/sitemap.xml", "/pilot-jobs", "/cabin-crew-jobs", "/aircraft-engineer-jobs", "/airline-operations-jobs"]
-  }
+    "run_worker_first": ["/api/*", "/jobs", "/jobs/*", "/sitemap.xml", "/pilot-jobs", "/cabin-crew-jobs", "/aircraft-engineer-jobs", "/airline-operations-jobs"]
+  },
+  // Daily at 06:00 UTC (08:00 Athens): logbook expiry reminder emails
+  "triggers": { "crons": ["0 6 * * *"] }
 }

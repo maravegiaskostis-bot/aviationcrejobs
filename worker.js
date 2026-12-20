@@ -32,6 +32,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
+    if (path === '/api/scan-logbook') return scanLogbook(request, env);
     try {
       if (path === '/sitemap.xml') return await sitemap(request, env);
       if (path === '/jobs') return await jobsIndex(request, env);
@@ -42,8 +43,134 @@ export default {
       return html(page('Something went wrong', '<p>Please try again in a moment, or <a href="/">see all jobs</a>.</p>', { robots: 'noindex' }), 500);
     }
     return env.ASSETS.fetch(request);
+  },
+  // Runs once a day (see "triggers" in wrangler.jsonc): emails pilots before a licence, medical or check expires
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendReminders(env));
   }
 };
+
+// ---------------------------------------------------------------------------------------------
+// Logbook: expiry reminders (needs the secrets SUPABASE_SERVICE_KEY and BREVO_API_KEY)
+// ---------------------------------------------------------------------------------------------
+const DOC_KIND = { medical1: 'Medical – Class 1', medical2: 'Medical – Class 2', licence: 'Licence', type: 'Type rating', ir: 'Instrument rating',
+  class: 'Class rating', lpc: 'LPC', opc: 'OPC', line: 'Line check', english: 'English proficiency', crm: 'CRM / recurrent training',
+  dg: 'Dangerous goods', sep: 'Safety & emergency procedures (SEP)', passport: 'Passport', visa: 'Visa', id: 'Crew ID / airside pass', other: 'Document' };
+// New-style Supabase secret keys (sb_secret_...) go in the apikey header only; older service_role keys also go in Authorization
+const svc = env => ({ apikey: env.SUPABASE_SERVICE_KEY, 'Content-Type': 'application/json',
+  ...(String(env.SUPABASE_SERVICE_KEY).startsWith('sb_') ? {} : { Authorization: 'Bearer ' + env.SUPABASE_SERVICE_KEY }) });
+const escH = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+async function sendReminders(env) {
+  if (!env.SUPABASE_SERVICE_KEY || !env.BREVO_API_KEY) return { skipped: 'missing secrets' };
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/due_reminders', { method: 'POST', headers: svc(env), body: '{}' });
+  if (!res.ok) return { error: 'due_reminders ' + res.status };
+  const due = await res.json();
+  const byEmail = {};
+  for (const d of due) (byEmail[d.email] = byEmail[d.email] || []).push(d);
+  let sent = 0;
+  for (const [email, docs] of Object.entries(byEmail)) {
+    docs.sort((a, b) => a.days_left - b.days_left);
+    const line = d => {
+      const name = escH((DOC_KIND[d.kind] || 'Document') + (d.label ? ' (' + d.label + ')' : ''));
+      const when = new Date(d.expires_on + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      const status = d.days_left < 0 ? '<b style="color:#be123c">expired</b> on ' + when
+        : d.days_left === 0 ? '<b style="color:#be123c">expires today</b>'
+        : 'expires in <b>' + d.days_left + ' day' + (d.days_left === 1 ? '' : 's') + '</b>, on ' + when;
+      return '<li style="margin:0 0 8px">' + name + ' ' + status + '</li>';
+    };
+    const first = docs[0];
+    const subject = docs.length > 1 ? docs.length + ' of your documents need renewing soon'
+      : (DOC_KIND[first.kind] || 'Document') + (first.days_left < 0 ? ' has expired' : first.days_left === 0 ? ' expires today' : ' expires in ' + first.days_left + ' day' + (first.days_left === 1 ? '' : 's'));
+    const htmlContent = '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#0f294a">'
+      + '<div style="background:#0f294a;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0;font-weight:bold;font-size:18px">Aviation Crew Jobs · Pilot logbook</div>'
+      + '<div style="background:#f8fafc;padding:22px;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px">'
+      + '<p style="margin:0 0 14px">Hi, this is a reminder from your logbook:</p><ul style="padding-left:18px;margin:0 0 18px">' + docs.map(line).join('') + '</ul>'
+      + '<p style="margin:0 0 20px"><a href="' + SITE + '/logbook.html" style="background:#0f294a;color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:bold;display:inline-block">Open my logbook</a></p>'
+      + '<p style="font-size:12px;color:#64748b;margin:0">You get these emails because you added expiry dates to your logbook on aviationcrewjobs.com. '
+      + 'You can turn them off on your <a href="' + SITE + '/logbook.html" style="color:#0369a1">logbook page</a>. Always check dates against your official documents.</p></div></div>';
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ sender: { name: 'Aviation Crew Jobs', email: 'info@aviationcrewjobs.com' }, to: [{ email }], subject, htmlContent })
+    });
+    if (!r.ok) continue;
+    sent++;
+    for (const d of docs) {
+      await fetch(SUPABASE_URL + '/rest/v1/pilot_documents?id=eq.' + encodeURIComponent(d.doc_id), {
+        method: 'PATCH', headers: { ...svc(env), Prefer: 'return=minimal' }, body: JSON.stringify({ reminded_stage: d.expires_on + ':' + d.stage })
+      });
+    }
+  }
+  return { due: due.length, sent };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Logbook: AI scan of a paper logbook page (needs ANTHROPIC_API_KEY and SUPABASE_SERVICE_KEY)
+// ---------------------------------------------------------------------------------------------
+const SCAN_LIMIT_PER_DAY = 20;
+const SCAN_FIELDS = ['date', 'dep', 'off_block', 'arr', 'on_block', 'ac_type', 'ac_reg', 'se', 'me', 'multi_pilot', 'total', 'pic_name',
+  'landings_day', 'landings_night', 'night', 'ifr', 'pic', 'copilot', 'dual', 'instructor', 'remarks'];
+const SCAN_HEADER = ['Date', 'From', 'Off-block', 'To', 'On-block', 'Aircraft type', 'Registration', 'SE', 'ME', 'Multi-pilot time', 'Total time',
+  'Name of PIC', 'Landings day', 'Landings night', 'Night', 'IFR', 'PIC', 'Co-pilot', 'Dual', 'Instructor', 'Remarks'];
+const SCAN_PROMPT = `This is a photo of a page from a pilot's flight logbook (usually EASA or FAA layout, printed or handwritten).
+Read every flight line on the page and return ONLY a JSON object, no other text:
+{"flights":[{${SCAN_FIELDS.map(f => '"' + f + '":""').join(',')}}],"notes":""}
+Rules:
+- One object per flight line, top to bottom. Skip empty lines and the "total this page / previous pages / total time" rows.
+- "date": YYYY-MM-DD. EASA logbooks write day/month, FAA logbooks month/day. If the year is not written on the line, use the year written elsewhere on the page; if there is none, leave the year out (DD/MM or MM/DD as written).
+- All times as h:mm (e.g. "1:35"). FAA decimal hours like 1.6 become "1:36". Clock times (off/on block) as HH:MM.
+- "pic","copilot","dual","instructor" are pilot-function times; "se"/"me" single-pilot single/multi-engine time; "multi_pilot" multi-pilot time.
+- "landings_day","landings_night" as whole numbers.
+- "pic_name": the name written in the PIC column ("SELF" if written).
+- If a value cannot be read with confidence, use "" for it. Never invent values.
+- "notes": one short sentence about anything unclear (or "").`;
+
+async function scanLogbook(request, env) {
+  const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405);
+  if (!env.ANTHROPIC_API_KEY || !env.SUPABASE_SERVICE_KEY) return json({ error: 'The AI scan is not switched on yet.' }, 503);
+  // 1) Who is asking? (must be logged in)
+  const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!token) return json({ error: 'Please log in first.' }, 401);
+  const who = await fetch(SUPABASE_URL + '/auth/v1/user', { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token } });
+  if (!who.ok) return json({ error: 'Please log in again.' }, 401);
+  const user = await who.json();
+  if (!user || !user.id) return json({ error: 'Please log in again.' }, 401);
+  // 2) Daily limit
+  const since = new Date(Date.now() - 864e5).toISOString();
+  const cnt = await fetch(SUPABASE_URL + '/rest/v1/logbook_scans?select=id&user_id=eq.' + user.id + '&created_at=gte.' + encodeURIComponent(since),
+    { headers: { ...svc(env), Prefer: 'count=exact', Range: '0-0' } });
+  const used = parseInt(((cnt.headers.get('content-range') || '').split('/')[1]) || '0', 10) || 0;
+  if (used >= SCAN_LIMIT_PER_DAY) return json({ error: 'You have reached today’s limit of ' + SCAN_LIMIT_PER_DAY + ' scanned pages. Please try again tomorrow.' }, 429);
+  // 3) The photo
+  let body;
+  try { body = await request.json(); } catch (e) { return json({ error: 'Could not read the photo.' }, 400); }
+  const data = String(body.image || '').replace(/^data:[^,]+,/, '');
+  const media = ['image/jpeg', 'image/png', 'image/webp'].includes(body.media_type) ? body.media_type : 'image/jpeg';
+  if (!data || data.length > 7_000_000) return json({ error: 'The photo is missing or too large.' }, 400);
+  // 4) Ask the AI to read it
+  const ai = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({
+      model: env.ANTHROPIC_MODEL || 'claude-sonnet-5-5', max_tokens: 8000,
+      messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: media, data } }, { type: 'text', text: SCAN_PROMPT }] }]
+    })
+  });
+  if (!ai.ok) return json({ error: 'The AI could not read this page right now. Please try again in a minute.' }, 502);
+  const out = await ai.json();
+  const text = (out.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+  let parsed;
+  try { parsed = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch (e) { return json({ error: 'The AI could not read this page. Try a sharper, straighter photo in good light.' }, 422); }
+  const flights = Array.isArray(parsed.flights) ? parsed.flights.slice(0, 60) : [];
+  await fetch(SUPABASE_URL + '/rest/v1/logbook_scans', { method: 'POST', headers: { ...svc(env), Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: user.id }) });
+  return json({
+    header: SCAN_HEADER,
+    rows: flights.map(f => SCAN_FIELDS.map(k => String(f[k] ?? '').slice(0, 120))),
+    notes: String(parsed.notes || '').slice(0, 300),
+    left: SCAN_LIMIT_PER_DAY - used - 1
+  });
+}
 
 // ---------- data ----------
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
