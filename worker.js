@@ -230,7 +230,7 @@ ${o.jsonld ? `<script type="application/ld+json">${o.jsonld}</script>` : ''}
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.55}
 a{color:#0369a1}header{background:#fff;border-bottom:1px solid #e2e8f0}header .in{max-width:880px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#0f294a;text-decoration:none;font-size:18px}.logo img{width:34px;height:34px}
+.nav{display:flex;gap:4px}.nav a{color:#0f294a;font-weight:600;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:10px}.nav a:hover{background:#f1f5f9}@media(max-width:480px){.nav a{padding:7px 6px;font-size:13px}.logo{font-size:15px}.logo img{width:28px;height:28px}}.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#0f294a;text-decoration:none;font-size:18px}.logo img{width:34px;height:34px}
 main{max-width:880px;margin:auto;padding:24px 20px 48px}.crumbs{font-size:13px;color:#64748b;margin-bottom:14px}
 h1{font-size:28px;line-height:1.2;margin:4px 0 12px;color:#0f294a}h2{font-size:18px;margin:28px 0 10px;color:#0f294a}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:26px}.eyebrow{margin:0;color:#0369a1;font-weight:600;font-size:14px}
@@ -243,7 +243,7 @@ ul{padding-left:20px}li{margin:4px 0}.count{font-size:13px;background:#e2e8f0;bo
 .list a:hover{border-color:#38bdf8}.list span{display:block;color:#64748b;font-size:13px;margin-top:2px}
 footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
-<header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><a class="btn" style="margin:0;padding:8px 14px;font-size:14px" href="/">Browse all jobs</a></div></header>
+<header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
 <main>${body}</main>
 <footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24543fe7fa394bf89953540a20150945"}'></script><!-- End Cloudflare Web Analytics --></body></html>`;
