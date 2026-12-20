@@ -3,6 +3,779 @@
     {
       "featured": false,
       "category": "pilot",
+      "company": "Kenn Borek Air",
+      "logoCode": "4K",
+      "title": "First Officer – Rotational (Canada & Arctic)",
+      "base": "Various locations in Canada (rotational)",
+      "region": "North America",
+      "aircraft": [],
+      "license": "TCCA",
+      "contract": "Full-time, rotational",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid IFR",
+        "Minimum 750 hours total preferred",
+        "Able to obtain medical and Transport Canada security clearances",
+        "Legally entitled to work in Canada; passport valid 6+ months",
+        "Arctic and off-strip experience is an asset"
+      ],
+      "extraInfo": "No relocation needed: airfare, accommodation and meals are provided on rotation. RRSP matching and wellness account.",
+      "applyUrl": "https://jobs.smartrecruiters.com/KennBorekAir/744000124031589-aviation-first-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Canadian North",
+      "logoCode": "5T",
+      "title": "B737 First Officer",
+      "base": "Edmonton (YEG), Calgary (YYC), Yellowknife (YZF), Iqaluit (YFB) or Ottawa (YOW), Canada",
+      "region": "North America",
+      "aircraft": [
+        "B737"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "1,000 hours total (1,500 preferred) with 750 fixed-wing multi-engine",
+        "Transport Canada CPL with IATRA, or SAMRA and SARON (ATPL preferred)",
+        "Valid Group 1 instrument rating and Category 1 medical",
+        "Legally entitled to work in Canada, with passport (and PR card if not Canadian)",
+        "Jet time and Inuktitut are assets"
+      ],
+      "extraInfo": "Pension plan after six months, loss-of-licence cover, jump seat and interline travel.",
+      "applyUrl": "https://canadiannorth.com/pilot-jobs/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Canadian North",
+      "logoCode": "5T",
+      "title": "ATR First Officer – from 250 h for aviation graduates",
+      "base": "Edmonton (YEG), Calgary (YYC), Yellowknife (YZF), Iqaluit (YFB) or Ottawa (YOW), Canada",
+      "region": "North America",
+      "aircraft": [
+        "ATR"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "750 hours total, or 250 hours for graduates of a recognised aviation degree/diploma",
+        "Transport Canada CPL with IATRA, or SAMRA and SARON exams",
+        "Valid Group 1 instrument rating and Category 1 medical",
+        "Legally entitled to work in Canada, with passport (and PR card if not Canadian)",
+        "Able to obtain a Restricted Area Identity Card; Inuktitut is an asset"
+      ],
+      "extraInfo": "Northern airline. Pension plan, loss-of-licence cover, jump seat and interline travel. A B737 First Officer role (1,000 h) is open on the same page.",
+      "applyUrl": "https://canadiannorth.com/pilot-jobs/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Gulf Air",
+      "logoCode": "GF",
+      "title": "Second Officer A320 (Bahraini nationals)",
+      "base": "Bahrain (BAH)",
+      "region": "Middle East",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "ICAO",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "31 Dec 2026",
+      "requirements": [
+        "Bahraini nationality",
+        "CPL/IR with ATPL theory, EASA ATPL, or equivalent accepted by the Bahrain CAA",
+        "At least 100 h PIC (70 h if gained on an integrated course) and valid ME/IR",
+        "MCC certificate (unless included in the type rating course)",
+        "ICAO English Level 4 and Class 1 medical"
+      ],
+      "extraInfo": "Low-hour entry with a path to First Officer and Captain. Reference GF2148.",
+      "applyUrl": "https://gulfairgroup.sniperhire.net/vacancy/176421",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Copa Airlines",
+      "logoCode": "CM",
+      "title": "First Officer – Standing Recruitment",
+      "base": "Panama City (PTY), Panama",
+      "region": "Latin America",
+      "aircraft": [
+        "B737"
+      ],
+      "license": "ICAO",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Minimum age 21",
+        "Foreign pilots: 1,000 hours and a commercial licence with single-engine, multi-engine and instrument ratings",
+        "Panamanian pilots: 250 hours with SE, ME and IR",
+        "ICAO English Level 4",
+        "CV, licences, medical, logbook, no-incident certificate, two references, passport (and US visa if held)"
+      ],
+      "extraInfo": "Selection includes knowledge, English and psychometric tests, HR and technical interviews and a flight test.",
+      "applyUrl": "https://www.copaair.com/en/web/gs/human-resources-first-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Republic Airways",
+      "logoCode": "YX",
+      "title": "RJet Cadet – Conditional Offer for Student Pilots",
+      "base": "Indianapolis (IND), USA",
+      "region": "North America",
+      "aircraft": [
+        "Embraer"
+      ],
+      "license": "FAA",
+      "contract": "Cadet / pathway programme",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "US work eligibility and FAA First Class Medical",
+        "No more than one checkride failure",
+        "R-ATP route (1,000/1,250 h): instrument rating and within 700 h or 6 months of conversion",
+        "ATP route (1,500 h): commercial certificate and within 1,000 h or 6 months of conversion",
+        "Résumé attached to the application"
+      ],
+      "extraInfo": "Conditional offer of employment as early as your instrument or commercial certificate, priority class dates and a direct recruiter contact. Interviews year-round; E170/E175 fleet.",
+      "applyUrl": "https://careers.rjet.com/jobs/jr-004825/rjet-cadet/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Central Mountain Air",
+      "logoCode": "9M",
+      "title": "DHC-8 First Officer – Vancouver",
+      "base": "Vancouver (YVR), Canada",
+      "region": "North America",
+      "aircraft": [
+        "Dash8"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "CAD 49,450–71,000 / year",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "CPL with IATRA (within 18 months) or restricted ATPL; current multi-engine IFR",
+        "1,000 hours total preferred; type, multi-crew or turbine experience an advantage",
+        "Category 1 medical and valid passport; able to hold a RAIC and enter the USA",
+        "No Transport Canada violations",
+        "Canadian citizen, permanent resident or valid work permit holder"
+      ],
+      "extraInfo": "RRSP matching, full benefits, staff travel and training support.",
+      "applyUrl": "https://www.flycma.com/job-postings/dhc8-firstofficer-yvr",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Air Transat (with CAE)",
+      "logoCode": "TS",
+      "title": "Ascension Academy – Cadet Pilot to A321 / A330",
+      "base": "Montreal (YUL), Canada – training in Phoenix, USA",
+      "region": "North America",
+      "aircraft": [
+        "A320",
+        "A330"
+      ],
+      "license": "TCCA",
+      "contract": "Cadet / pathway programme",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Canadian citizen or permanent resident, 18+ at the start of training",
+        "High school diploma",
+        "No licence beyond a private pilot licence",
+        "ICAO English Level 4",
+        "Passport copy, résumé, and transcript if studied in the last 5 years"
+      ],
+      "extraInfo": "About 18 months of training, mostly at CAE Phoenix (Falcon Field). Air Transat hires selected graduates. Intakes in March and September; bank financing available.",
+      "applyUrl": "https://jobs.smartrecruiters.com/TransatAT1/743999986723224-ascension-academy-with-air-transat",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Air Transat",
+      "logoCode": "TS",
+      "title": "First Officer A321 / A330",
+      "base": "Toronto Pearson (YYZ), Canada",
+      "region": "North America",
+      "aircraft": [
+        "A320",
+        "A330"
+      ],
+      "license": "TCCA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Transport Canada ATPL, or CPL with IATRA or SAMRA/SARON written",
+        "Class 1 medical and up-to-date certified logbook",
+        "Thorough knowledge of the CARs",
+        "Canadian citizen or permanent resident, with no travel restrictions to the USA",
+        "Aviation college diploma is an asset"
+      ],
+      "extraInfo": "Unionised, permanent full-time role. Staff travel to about 60 destinations, reduced-hour flight programme and guaranteed minimum credits.",
+      "applyUrl": "https://jobs.smartrecruiters.com/TransatAT1/744000121507327-first-officer",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Air New Zealand",
+      "logoCode": "NZ",
+      "title": "Jet Fleet Pilot (First Officer) – Expression of Interest",
+      "base": "Auckland (AKL), New Zealand",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "A320",
+        "B777",
+        "B787"
+      ],
+      "license": "CAA NZ",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "NZCAA ATPL, or CPL with all ATPL subjects, plus MEIR, BTK/BGT and Class 1 medical",
+        "1,500 hours total incl. 100 multi-engine, 100 ATO, 40 instrument, 25 night",
+        "12 months turboprop command (7,765 kg+), jet First Officer or jet Captain experience",
+        "English Language Proficiency Level 6",
+        "NZ or Australian citizen or resident"
+      ],
+      "extraInfo": "Most jet vacancies go to internal turboprop pilots; usually up to 10% are filled externally.",
+      "applyUrl": "https://careers.airnewzealand.co.nz/job/expression-of-interest-jet-fleet-pilot-in-auckland-nz-jid-171",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Air New Zealand",
+      "logoCode": "NZ",
+      "title": "First Officer – Turboprop Fleet (ATR / Q300), from 500 h",
+      "base": "Bases across New Zealand",
+      "region": "Asia-Pacific",
+      "aircraft": [
+        "ATR",
+        "Dash8"
+      ],
+      "license": "CAA NZ",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "NZCAA CPL/ATPL with MEIR, BTK/BGT and Class 1 medical",
+        "500 hours total, 25 night and 40 instrument",
+        "English Language Proficiency Level 6",
+        "NZ citizen, permanent resident or resident, or Australian citizen",
+        "Foreign licence holders must start NZCAA conversion (Aspeq) before interview"
+      ],
+      "extraInfo": "Expression of interest. Air New Zealand says it has a strong applicant pool, so reviews can take time.",
+      "applyUrl": "https://careers.airnewzealand.co.nz/job/expression-of-interest-first-officer-turboprop-fleet-in-auckland-nz-jid-149",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Rex (Regional Express)",
+      "logoCode": "ZL",
+      "title": "Saab 340 First Officer",
+      "base": "Across the Rex regional network, Australia",
+      "region": "Asia-Pacific",
+      "aircraft": [],
+      "license": "CASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "CASA CPL or ATPL with multi-engine instrument rating (or current IPC)",
+        "CASA Class 1 medical",
+        "Minimum 500 hours total",
+        "Preferred: 850+ h, multi-engine/turbine IFR time and all ATPL subjects",
+        "Right to work in Australia"
+      ],
+      "extraInfo": "Ongoing recruitment. Pay and conditions follow the Rex Pilots' Enterprise Agreement 2022.",
+      "applyUrl": "https://careers.rex.com.au/job-details/query/9491134/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Westair",
+      "logoCode": "WA",
+      "title": "First Officer B1900 / King Air 350",
+      "base": "Windhoek (WDH), Namibia",
+      "region": "Africa",
+      "aircraft": [],
+      "license": "ICAO",
+      "contract": "Full-time",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid CPL",
+        "B1900 or B350 rating required",
+        "Minimum 500 hours total, 250 multi-engine and 10 on type",
+        "Willing to travel for 6–12 week stretches across Africa",
+        "Pro Line 21 / Pro Line Fusion and G1000 endorsements preferred"
+      ],
+      "extraInfo": "Captain and First Officer roles on the same posting; only shortlisted candidates are contacted.",
+      "applyUrl": "https://westairgroupofcompanies.breezy.hr/p/a64e3a454e72-flight-crew-b1900-b350",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Airlink",
+      "logoCode": "4Z",
+      "title": "First Officer – Cadet (200 h), Connect (500 h) & Experienced",
+      "base": "Johannesburg (JNB), South Africa",
+      "region": "Africa",
+      "aircraft": [
+        "Embraer"
+      ],
+      "license": "ICAO",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "31 Dec 2026",
+      "requirements": [
+        "SACAA CPL, ATPL or frozen ATPL with a valid instrument rating",
+        "Cadet First Officer: 200+ h with ME/IR CPL; Connect First Officer: 500+ h",
+        "Experienced First Officer: 1,000 h total incl. 200 multi-engine and 200 turbine",
+        "South African citizens only",
+        "Grade 12 or equivalent"
+      ],
+      "extraInfo": "Southern Africa's largest regional airline. Three entry streams under one posting, from low-hour cadets to experienced pilots.",
+      "applyUrl": "https://www.flyairlink.com/pilot-careers",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Saudia",
+      "logoCode": "SV",
+      "title": "Saudia Cadet Program (Saudi nationals)",
+      "base": "Saudi Arabia",
+      "region": "Middle East",
+      "aircraft": [],
+      "license": "ICAO",
+      "contract": "Cadet / pathway programme",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Saudi nationals only",
+        "GACA multi-engine CPL with at least 240 hours, including 25 multi-engine",
+        "GACA AIP test score of 80%+, ICAO English Level 4 and GACA first-class medical",
+        "Science high school (80%+) and a science or engineering diploma or bachelor's degree",
+        "Height 165–193 cm"
+      ],
+      "extraInfo": "Low-hour entry for Saudi commercial pilots into the national carrier's fleet.",
+      "applyUrl": "https://careers.saudia.com/job/Saudia-Cadet-Program-02/857339423/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Qatar Airways",
+      "logoCode": "QR",
+      "title": "Type Rated First Officer – Airbus",
+      "base": "Doha (DOH), Qatar",
+      "region": "Middle East",
+      "aircraft": [
+        "A320",
+        "A330",
+        "A350",
+        "A380"
+      ],
+      "license": "ICAO",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "1 Mar 2027",
+      "requirements": [
+        "Current ICAO ATPL or frozen ATPL with IR on an Airbus type, plus ATPL theory",
+        "At least 1,000 hours total, multi-crew on jets over 30 t MTOW",
+        "At least 500 hours on the A380, A350, A340, A330 or A320",
+        "Last flight on one of these types within 12 months",
+        "Class 1 medical and English Level 4"
+      ],
+      "extraInfo": "Reference 260000GO.",
+      "applyUrl": "https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Airbus/70310",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Uzbekistan Airways",
+      "logoCode": "HY",
+      "title": "A320/A321 First Officer (Co-pilot)",
+      "base": "Tashkent (TAS), Uzbekistan",
+      "region": "Central Asia",
+      "aircraft": [
+        "A320"
+      ],
+      "license": "ICAO",
+      "contract": "Permanent",
+      "salary": "Up to UZS 75–90 million / month (70–90 hours)",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid ATPL with A320/321 type rating and valid medical",
+        "At least 500 hours on the A320/321; last flown on type within 9 months",
+        "ICAO English Level 4 or higher, valid for at least 6 months",
+        "Russian (and Uzbek for citizens) to the level needed for crew duties",
+        "Foreign citizens: at least 5 years of flight experience; age up to 55"
+      ],
+      "extraInfo": "Medical insurance, staff and family tickets, housing payment and up to 45 days' leave. Apply by email to pilot.career@uzairways.com with the application form from the page.",
+      "applyUrl": "https://corp.uzairways.com/en/node/1638",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "ASL Airlines Ireland (via OSM Aviation)",
+      "logoCode": "AG",
+      "title": "First Officer A330 – Type Rated",
+      "base": "Amsterdam (AMS), Netherlands",
+      "region": "Europe",
+      "aircraft": [
+        "A330",
+        "Widebody"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid EASA licence and Class 1 medical",
+        "At least 2,000 hours total, including 500 on the A330",
+        "Current A330 type rating and proficiency check; last A330 flight within 12 months",
+        "EU passport and right to live and work in the EU",
+        "ICAO English Level 4; no accident history"
+      ],
+      "extraInfo": "8 on / 6 off roster, routes across Europe and the Middle East. Recruitment is run by OSM Aviation.",
+      "applyUrl": "https://jobs.osmaviation.com/jobs/476/asl-first-officers-a330-ams",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "DHL Air Austria",
+      "logoCode": "D0",
+      "title": "First Officer B757/767",
+      "base": "Leipzig (LEJ), Germany",
+      "region": "Europe",
+      "aircraft": [
+        "B757",
+        "B767"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "EASA ATPL(A), or CPL(A) with ATPL credit",
+        "Valid EASA type rating and/or MEP rating; MCC and Advanced UPRT (FCL.745.A)",
+        "No hour minimum; 500 h on CS-25 and a B757/767 rating are advantages",
+        "ICAO English Level 4, Class 1 medical",
+        "EU citizenship, driving licence and school-leaving qualification"
+      ],
+      "extraInfo": "Austrian contract paid 14 times a year, rosters six weeks ahead, 36–42 days' leave, type rating travel and hotel covered, and widebody and command career paths.",
+      "applyUrl": "https://www.career.aero/dhl/de/job/show/id/4527",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Discover Airlines (Lufthansa Group)",
+      "logoCode": "4Y",
+      "title": "First Officer A330",
+      "base": "Frankfurt (FRA), Germany",
+      "region": "Europe",
+      "aircraft": [
+        "A330",
+        "Widebody"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "EASA ATPL(A) or MPL(A) with no operator obligation, ME/IR",
+        "Minimum 2,500 hours on CS-25 aircraft over 20 t MTOW",
+        "Class 1 medical; A330 type rating preferred",
+        "ICAO English Level 4; German B2 preferred for non-native speakers",
+        "EU passport; able to reach FRA within 90 minutes on standby"
+      ],
+      "extraInfo": "36 days' leave in year 1 rising to 42, allowances, and Lufthansa Group staff travel.",
+      "applyUrl": "https://www.career.aero/discover/en/job/show/id/4413",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Challenge Airlines",
+      "logoCode": "X7",
+      "title": "First Officer B747 / B777 (Cargo)",
+      "base": "Liège (LGG), Belgium",
+      "region": "Europe",
+      "aircraft": [
+        "B747",
+        "B777",
+        "Widebody"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Valid EASA ATPL or CPL",
+        "At least 1,000 hours on CS-25 aircraft",
+        "Valid EASA Class 1 medical",
+        "ICAO English Level 4 or higher",
+        "Boeing experience preferred; B747-400 or B777 experience a plus"
+      ],
+      "extraInfo": "Cargo airline. 13th-month bonus, health, travel, loss-of-licence and pension cover, pattern roster, per diem and business-class positioning.",
+      "applyUrl": "https://career.challenge-group.com/job/First-Officer-B747-B777/875-en_GB/",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Ryanair (Ryanair Group)",
+      "logoCode": "FR",
+      "title": "AFA B737 Cadet First Officers – Bases across Europe & UK",
+      "base": "Bases across Europe and the UK",
+      "region": "Europe",
+      "aircraft": [
+        "B737"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "EASA frozen ATPL (CPL) and/or dual UK/EASA licence with ME/IR and Class 1 medical",
+        "APS MCC certificate (standard MCC or MCC/JOC not accepted) and Advanced UPRT",
+        "Modular cadets: 100 h PIC (70 h PIC if gained during integrated training)",
+        "ICAO English Level 4 (spoken and written)",
+        "Unrestricted right to live and work in the EU and/or UK; enhanced background check"
+      ],
+      "extraInfo": "Low-hour cadet entry through the Ryanair-approved AFA type rating route. €60 AON online pre-assessment; selection in Dublin. See the AFA website for programme costs.",
+      "applyUrl": "https://pilotjobs.ryanair.com/job/48",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Helvetic Airways",
+      "logoCode": "2L",
+      "title": "Airline Pilot Cadet Programme (ab initio)",
+      "base": "Zurich (ZRH), Switzerland – training with Horizon Swiss Flight Academy",
+      "region": "Europe",
+      "aircraft": [
+        "Embraer"
+      ],
+      "license": "EASA",
+      "contract": "Cadet / pathway programme",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "Ab initio candidates aged 20 to 40 with a Class 1 medical",
+        "Passed Horizon's aptitude assessment, or SPHAIR candidate with an unrestricted airline pilot recommendation",
+        "Swiss citizen, or EU/EFTA national with a Swiss B or C permit",
+        "Good German",
+        "Clean criminal record; military or civil service completed where applicable"
+      ],
+      "extraInfo": "Accepted cadets get a pre-contract with Helvetic, jump-seat flights and access to crew ground training during their course. Apply through Horizon Swiss Flight Academy (info evening or aptitude assessment).",
+      "applyUrl": "https://career.helvetic.com/apcp",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
+      "company": "Binter (NAYSA)",
+      "logoCode": "NT",
+      "title": "ATR 72-600 First Officer",
+      "base": "Gran Canaria (LPA), Spain",
+      "region": "Europe",
+      "aircraft": [
+        "ATR"
+      ],
+      "license": "EASA",
+      "contract": "Permanent",
+      "salary": "",
+      "posted": "20 Dec 2026",
+      "closes": "",
+      "requirements": [
+        "ATPL theory with CPL or MPL, valid instrument rating and MCC (or equivalent)",
+        "Valid Class 1 medical (EU Part-MED)",
+        "EU passport valid for more than 6 months",
+        "ICAO English Level 4 and Spanish Level 5",
+        "No criminal record in the last 5 years; ATR 72-600 type rating desirable"
+      ],
+      "extraInfo": "Flying for NAYSA, part of the Binter group, on inter-island and regional routes from the Canary Islands. Candidates can join through the combined type rating course or already type-rated. Ad is in Spanish.",
+      "applyUrl": "https://trabajaconnosotros.bintercanarias.com/jobs/copilotos-atr72",
+      "rank": [
+        "first-officer"
+      ],
+      "typeRating": [
+        "non-rated"
+      ]
+    },
+    {
+      "featured": false,
+      "category": "pilot",
       "company": "Endeavor Air (Delta Connection)",
       "logoCode": "9E",
       "title": "Propel Career Path Program – Student Pilots to Delta",
