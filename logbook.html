@@ -6,7 +6,21 @@
     <meta name="robots" content="noindex">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="/logbook-touch-icon.png">
+    <link rel="manifest" href="/logbook.webmanifest">
+    <meta name="theme-color" content="#0f294a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Logbook">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <style>
+      /* Opened as the installed app: logbook only, no website menu */
+      @media (display-mode: standalone) {
+        .site-only { display: none !important; }
+        #logout-btn.sm\:inline { display: inline !important; }
+        header { padding-top: env(safe-area-inset-top); }
+      }
+    </style>
     <title>My logbook — Aviation Crew Jobs</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,7 +71,7 @@
                     <span class="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-sky-600">Pilot logbook</span>
                 </div>
             </a>
-            <div class="flex items-center gap-1 sm:gap-2"><a href="/" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">💼 </span>Jobs</a><a href="/training.html" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">🎓 </span><span class="hidden sm:inline">Training &amp; Medical</span><span class="sm:hidden">Training</span></a><a href="/logbook.html" aria-current="page" class="bg-sky-50 text-sky-800 border border-sky-200 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">📘 </span>Logbook</a><a href="/airline.html" class="text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition">Account</a><button id="logout-btn" onclick="signOut()" class="hidden text-slate-600 hover:text-navy-900 text-sm font-semibold px-2 py-2 whitespace-nowrap">Log out</button></div>
+            <div class="flex items-center gap-1 sm:gap-2"><a href="/" class="site-only text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">💼 </span>Jobs</a><a href="/training.html" class="site-only text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">🎓 </span><span class="hidden sm:inline">Training &amp; Medical</span><span class="sm:hidden">Training</span></a><a href="/logbook.html" aria-current="page" class="bg-sky-50 text-sky-800 border border-sky-200 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">📘 </span>Logbook</a><a href="/airline.html" class="site-only text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition">Account</a><button id="logout-btn" onclick="signOut()" class="hidden text-slate-600 hover:text-navy-900 text-sm font-semibold px-2 py-2 whitespace-nowrap">Log out</button></div>
         </div>
     </header>
 
@@ -837,5 +851,9 @@
         async function signOut() { await sb.auth.signOut(); location.href = '/'; }
         init();
     </script>
+<script>
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { const l = document.querySelector('header a[href="/"]'); if (l) l.href = '/logbook.html'; }
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/logbook-sw.js', { scope: '/logbook.html' }).catch(() => {}));
+</script>
 </body>
 </html>
