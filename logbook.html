@@ -40,7 +40,7 @@
         @page{size:A4 landscape;margin:9mm}
         @media print{
             body{background:#fff!important}
-            header,main,#modal,#dmodal{display:none!important}
+            header,main,#modal,#dmodal,#imodal{display:none!important}
             #printbook{display:block}
         }
     </style>
@@ -84,6 +84,8 @@
                 </div>
                 <div class="flex flex-wrap gap-2 noprint">
                     <button onclick="openForm()" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl">+ Add flight</button>
+                    <button onclick="$('upfile').click()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">⬆ Upload logbook</button>
+                    <input id="upfile" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls" class="hidden" onchange="readUpload(this.files[0]); this.value=''">
                     <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl pl-3 pr-1 text-sm font-semibold text-slate-600">Format
                         <select id="fmt" class="bg-transparent font-bold text-navy-900 py-2.5 pr-1 focus:outline-none" onchange="saveFmt()">
                             <option value="easa">EASA</option>
@@ -125,7 +127,7 @@
                 </table>
                 <div id="empty" class="hidden p-10 text-center">
                     <p class="font-bold text-navy-900 mb-1">No flights yet</p>
-                    <p class="text-sm text-slate-500 mb-4">Add your first flight, or your current totals as one “brought forward” entry.</p>
+                    <p class="text-sm text-slate-500 mb-4">Add your first flight, upload your logbook from Excel or CSV, or add your current totals as one “brought forward” entry.</p>
                     <button onclick="openForm()" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl noprint">+ Add flight</button>
                 </div>
             </div>
@@ -133,6 +135,21 @@
         </section>
     </main>
 
+    <div id="imodal" class="hidden fixed inset-0 z-50 bg-slate-900/50 overflow-y-auto">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-6">
+            <div class="bg-white w-full max-w-3xl rounded-2xl shadow-xl p-5 sm:p-7">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-extrabold text-navy-900">Upload your logbook</h2>
+                    <button type="button" onclick="closeImport()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Close">×</button>
+                </div>
+                <div id="imp-body"></div>
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 mt-6">
+                    <button type="button" onclick="closeImport()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 font-semibold px-5 py-2.5 rounded-xl">Cancel</button>
+                    <button type="button" id="imp-go" onclick="doImport()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-2.5 rounded-xl">Import</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="printbook" class="pb"></div>
 
     <!-- Add / edit flight -->
@@ -173,8 +190,8 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
                     <div><label class="lbl">Night <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('night')">= total</button></label><input name="night" class="inp" placeholder="0:00"></div>
                     <div><label class="lbl">IFR <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('ifr')">= total</button></label><input name="ifr" class="inp" placeholder="0:00"></div>
-                    <div><label class="lbl">Landings day</label><input name="landings_day" type="number" min="0" max="99" class="inp" value="1"></div>
-                    <div><label class="lbl">Landings night</label><input name="landings_night" type="number" min="0" max="99" class="inp" value="0"></div>
+                    <div><label class="lbl">Landings day</label><input name="landings_day" type="number" min="0" max="100000" class="inp" value="1"></div>
+                    <div><label class="lbl">Landings night</label><input name="landings_night" type="number" min="0" max="100000" class="inp" value="0"></div>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3 mt-3">
                     <div><label class="lbl">Name of PIC (if not you)</label><input name="pic_name" class="inp"></div>
@@ -382,14 +399,13 @@
         }
         function closeForm() { $('modal').classList.add('hidden'); document.body.style.overflow = ''; editing = null; }
         $('modal').addEventListener('click', e => { if (e.target === $('modal').firstElementChild) closeForm(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeForm(); if (!$('dmodal').classList.contains('hidden')) closeDoc(); } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeForm(); if (!$('dmodal').classList.contains('hidden')) closeDoc(); if (!$('imodal').classList.contains('hidden')) closeImport(); } });
 
         $('ff').addEventListener('submit', async e => {
             e.preventDefault();
             const f = F(), err = t => { $('ff-err').textContent = t; $('ff-err').classList.remove('hidden'); };
             const total = parseDur(f.total.value), night = parseDur(f.night.value), ifr = parseDur(f.ifr.value);
             if (!(total > 0)) return err('Enter the total time, for example 1:25 or 1.4.');
-            if (total > 1440) return err('Total time can’t be more than 24 hours for one entry.');
             if (isNaN(night) || isNaN(ifr)) return err('Night and IFR times must look like 0:45 or 0.75.');
             if (night > total || ifr > total) return err('Night and IFR time can’t be more than the total time.');
             for (const k of ['off_block', 'on_block']) if (f[k].value.trim() && parseClock(f[k].value) == null) return err('Block times must look like 08:30.');
@@ -399,9 +415,9 @@
                 off_block: clock(f.off_block.value), on_block: clock(f.on_block.value),
                 total_min: total, role, multi_engine: f.multi_engine.checked, turbine: f.turbine.checked, multi_pilot: f.multi_pilot.checked,
                 night_min: night, ifr_min: ifr,
-                landings_day: Math.max(0, Math.min(99, parseInt(f.landings_day.value || 0, 10))),
-                landings_night: Math.max(0, Math.min(99, parseInt(f.landings_night.value || 0, 10))),
-                pic_name: f.pic_name.value.trim(), remarks: f.remarks.value.trim(), updated_at: new Date().toISOString()
+                landings_day: Math.max(0, Math.min(100000, parseInt(f.landings_day.value || 0, 10))),
+                landings_night: Math.max(0, Math.min(100000, parseInt(f.landings_night.value || 0, 10))),
+                pic_name: f.pic_name.value.trim(), remarks: f.remarks.value.trim() || (total > 1440 ? 'Brought forward' : ''), updated_at: new Date().toISOString()
             };
             $('ff-save').disabled = true;
             const q = editing ? sb.from('logbook_flights').update(row).eq('id', editing.id) : sb.from('logbook_flights').insert(row);
@@ -582,6 +598,186 @@
             buildPrint(); window.print();
         }
         window.addEventListener('beforeprint', buildPrint);
+
+        // ---------- Upload a logbook (CSV / Excel) ----------
+        // Column names we recognise (our own EASA/FAA downloads, and common logbook apps)
+        const SYN = {
+            date: ['date', 'flightdate', 'dateutc', 'datelocal', 'day'],
+            dep: ['from', 'departureplace', 'dep', 'depplace', 'origin', 'routefrom', 'departure', 'departureairport', 'fromairport'],
+            arr: ['to', 'arrivalplace', 'arr', 'arrplace', 'destination', 'routeto', 'arrival', 'arrivalairport', 'toairport'],
+            off_block: ['departuretime', 'offblock', 'offblocktime', 'out', 'timeout', 'deptime', 'blockoff', 'outtime'],
+            on_block: ['arrivaltime', 'onblock', 'onblocktime', 'in', 'timein', 'arrtime', 'blockon', 'intime'],
+            ac_type: ['makemodelvariant', 'aircrafttype', 'makeandmodel', 'makemodel', 'type', 'model', 'aircraftmodel', 'actype', 'typeofaircraft', 'aircraft'],
+            ac_reg: ['registration', 'reg', 'ident', 'aircraftident', 'tail', 'tailnumber', 'aircraftid', 'acreg', 'aircraftregistration'],
+            total: ['totaltimeofflight', 'totaldurationofflight', 'totaltime', 'total', 'duration', 'blocktime', 'totalflighttime', 'flighttime'],
+            se: ['se', 'sel', 'airplanesel', 'singleengine', 'singleenginetime', 'asel'],
+            me: ['me', 'mel', 'airplanemel', 'multiengine', 'multienginetime', 'amel'],
+            mp: ['multipilottime', 'multipilot', 'mp', 'multicrew'],
+            night: ['night', 'nighttime', 'nightflight'],
+            ifr: ['ifr', 'instrumentifr', 'instrument', 'actualinstrument', 'ifrtime', 'instrumenttime'],
+            pic: ['pic', 'pictime', 'pilotincommand'],
+            copilot: ['copilot', 'sic', 'copilottime', 'sictime', 'secondincommand'],
+            dual: ['dual', 'dualreceived', 'dualtime'],
+            instructor: ['instructor', 'flightinstructor', 'cfi', 'instructortime', 'fi'],
+            ld: ['landingsday', 'day', 'daylandings', 'dayldg', 'ldgday', 'daylanding'],
+            ln: ['landingsnight', 'nightlandings', 'nightldg', 'ldgnight', 'nightlanding'],
+            pic_name: ['nameofpic', 'picname', 'captain', 'commander'],
+            remarks: ['remarksandendorsements', 'remarks', 'notes', 'comments', 'remark']
+        };
+        const norm = h => String(h || '').toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]/g, '');
+        let imp = null;
+        function parseCsv(text) {
+            const first = text.split(/\r?\n/)[0] || '';
+            const d = ['\t', ';', ','].map(c => [c, first.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+            const rows = []; let row = [], cur = '', q = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+                else if (ch === '"') q = true;
+                else if (ch === d) { row.push(cur); cur = ''; }
+                else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+                else cur += ch;
+            }
+            if (cur || row.length) { row.push(cur); rows.push(row); }
+            return rows.filter(r => r.some(c => String(c).trim()));
+        }
+        function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+        async function readUpload(file) {
+            if (!file) return;
+            let rows;
+            try {
+                if (/\.xlsx?$/i.test(file.name)) {
+                    if (!window.XLSX) await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+                    const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true });
+                    rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+                } else rows = parseCsv((await file.text()).replace(/^\ufeff/, ''));
+            } catch (e) { return msg('Could not read that file. Please upload a .csv or Excel (.xlsx) file.', false); }
+            // Find the header row: the first row (of the first 10) that names a date and a time column
+            let hi = -1, map = null;
+            for (let i = 0; i < Math.min(rows.length, 10) && hi < 0; i++) {
+                const m = mapHeaders(rows[i]);
+                if (m.date != null && (m.total != null || m.se != null || m.me != null || m.mp != null)) { hi = i; map = m; }
+            }
+            if (hi < 0) return msg('We couldn’t find the column names (we need at least a Date column and a Total time column). Try downloading our EASA or FAA file to see the layout.', false);
+            const body = rows.slice(hi + 1);
+            const dmy = guessDayFirst(body.map(r => r[map.date]));
+            const out = [], skipped = [];
+            body.forEach((r, i) => { const f = toFlight(r, map, dmy); if (f && f.ok) out.push(f.row); else if (f) skipped.push(i + hi + 2 + (f.why ? ' (' + f.why + ')' : '')); });
+            const key = f => [f.flight_date, f.ac_type, f.ac_reg, f.dep, f.arr, f.total_min].join('|').toLowerCase();
+            const have = new Set(flights.map(key));
+            const fresh = out.filter(f => !have.has(key(f)));
+            imp = { rows: fresh, dup: out.length - fresh.length };
+            const found = Object.keys(map).filter(k => map[k] != null);
+            const label = { date: 'Date', dep: 'From', arr: 'To', off_block: 'Off-block', on_block: 'On-block', ac_type: 'Aircraft', ac_reg: 'Registration', total: 'Total', se: 'SE', me: 'ME', mp: 'Multi-pilot', night: 'Night', ifr: 'IFR', pic: 'PIC', copilot: 'Co-pilot', dual: 'Dual', instructor: 'Instructor', ld: 'Landings day', ln: 'Landings night', pic_name: 'Name of PIC', remarks: 'Remarks' };
+            const sumMin = fresh.reduce((a, f) => a + f.total_min, 0);
+            $('imp-body').innerHTML = `
+                <p class="text-sm text-slate-700 mb-3"><b>${esc(file.name)}</b>: we found <b>${fresh.length} flight${fresh.length === 1 ? '' : 's'}</b> to add (${hm(sumMin)} total)${imp.dup ? `, and ${imp.dup} already in your logbook (they will be skipped)` : ''}.</p>
+                <p class="text-xs text-slate-500 mb-1">Columns we recognised:</p>
+                <div class="flex flex-wrap gap-1 mb-4">${found.map(k => `<span class="text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-full">${label[k]}</span>`).join('')}</div>
+                ${skipped.length ? `<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 mb-3">${skipped.length} row${skipped.length === 1 ? '' : 's'} skipped (no date or time), e.g. row ${esc(skipped.slice(0, 5).join(', row '))}.</p>` : ''}
+                <p class="text-xs text-slate-500 mb-3">Dates read as <b>${dmy ? 'day/month/year' : 'month/day/year'}</b>. Please check the first flights below before importing.</p>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl"><table class="lb w-full"><thead><tr><th>Date</th><th>From</th><th>To</th><th>Aircraft</th><th>Reg</th><th class="num">Total</th><th>Role</th><th class="num">Night</th><th class="num">IFR</th><th class="num">Ldg</th></tr></thead><tbody>
+                ${fresh.slice(0, 6).map(f => `<tr><td>${f.flight_date}</td><td>${esc(f.dep)}</td><td>${esc(f.arr)}</td><td>${esc(f.ac_type)}</td><td>${esc(f.ac_reg)}</td><td class="num">${hm(f.total_min)}</td><td>${ROLES[f.role]}</td><td class="num">${f.night_min ? hm(f.night_min) : ''}</td><td class="num">${f.ifr_min ? hm(f.ifr_min) : ''}</td><td class="num">${f.landings_day}/${f.landings_night}</td></tr>`).join('')}
+                </tbody></table></div>
+                ${fresh.length > 6 ? `<p class="text-xs text-slate-500 mt-2">…and ${fresh.length - 6} more.</p>` : ''}`;
+            $('imp-go').textContent = fresh.length ? `Import ${fresh.length} flight${fresh.length === 1 ? '' : 's'}` : 'Nothing new to import';
+            $('imp-go').disabled = !fresh.length;
+            $('imodal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+        }
+        function mapHeaders(hdr) {
+            const m = {}; const used = new Set();
+            const keys = hdr.map(h => { const full = norm(h); const parts = String(h || '').split(/\s[–-]\s/); return [full, norm(parts[parts.length - 1])]; });
+            const groupOf = h => norm(String(h || '').split(/\s[–-]\s/)[0]);
+            for (const field of Object.keys(SYN)) {
+                for (const syn of SYN[field]) {
+                    let i = keys.findIndex(([full, sub], j) => !used.has(j) && full === syn);
+                    if (i < 0) i = keys.findIndex(([full, sub], j) => !used.has(j) && sub === syn && fitsGroup(field, groupOf(hdr[j])));
+                    if (i >= 0) { m[field] = i; used.add(i); break; }
+                }
+                if (m[field] == null) m[field] = null;
+            }
+            return m;
+        }
+        // "Day"/"Night"/"Time"/"Place" only count inside the right group (e.g. "Landings – Night" is not night time)
+        function fitsGroup(field, g) {
+            if (field === 'ld' || field === 'ln') return /landing/.test(g);
+            if (field === 'night' || field === 'ifr') return !/landing/.test(g);
+            if (field === 'dep' || field === 'off_block') return /depart|from|route/.test(g);
+            if (field === 'arr' || field === 'on_block') return /arriv|to|route/.test(g);
+            if (field === 'date') return !/landing/.test(g);
+            return true;
+        }
+        function guessDayFirst(vals) {
+            let dayFirst = 0, monthFirst = 0;
+            for (const v of vals) {
+                const m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(String(v).trim());
+                if (!m) continue;
+                if (+m[1] > 12) dayFirst++; if (+m[2] > 12) monthFirst++;
+            }
+            if (dayFirst !== monthFirst) return dayFirst > monthFirst;
+            return $('fmt').value !== 'faa';
+        }
+        function toDate(v, dmy) {
+            if (v instanceof Date && !isNaN(v)) return new Date(v.getTime() - v.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+            v = String(v || '').trim();
+            let m = /^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})/.exec(v);
+            if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+            m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(v);
+            if (!m) return null;
+            let [d, mo] = dmy ? [m[1], m[2]] : [m[2], m[1]];
+            let y = m[3].length === 2 ? (+m[3] > 50 ? '19' : '20') + m[3] : m[3];
+            if (+mo < 1 || +mo > 12 || +d < 1 || +d > 31) return null;
+            return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+        function toMin(v) {
+            if (v === '' || v == null) return 0;
+            if (v instanceof Date) return v.getHours() * 60 + v.getMinutes();
+            if (typeof v === 'number') return v < 1 ? Math.round(v * 1440) : Math.round(v * 60);   // Excel time of day, or decimal hours
+            const n = parseDur(v);
+            return isNaN(n) ? 0 : n;
+        }
+        function toClock(v) {
+            if (v === '' || v == null) return '';
+            if (v instanceof Date) return String(v.getHours()).padStart(2, '0') + ':' + String(v.getMinutes()).padStart(2, '0');
+            if (typeof v === 'number' && v < 1) { const m = Math.round(v * 1440); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+            return clock(String(v).replace(/z$/i, ''));
+        }
+        function toFlight(r, m, dmy) {
+            const g = k => m[k] == null ? '' : r[m[k]];
+            const first = String(r[0] ?? '').trim().toLowerCase();
+            if (/^total|^from previous|^page/.test(first)) return null;
+            const date = toDate(g('date'), dmy);
+            const se = toMin(g('se')), meT = toMin(g('me')), mp = toMin(g('mp'));
+            let total = toMin(g('total')) || se + meT + mp;
+            if (!date && !total) return null;
+            if (!date) return { ok: false, why: 'no date' };
+            if (!total) return { ok: false, why: 'no time' };
+            const fn = { pic: toMin(g('pic')), copilot: toMin(g('copilot')), dual: toMin(g('dual')), instructor: toMin(g('instructor')) };
+            const role = Object.entries(fn).sort((a, b) => b[1] - a[1])[0][1] > 0 ? Object.entries(fn).sort((a, b) => b[1] - a[1])[0][0] : 'pic';
+            const int = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : Math.max(0, Math.min(100000, n)); };
+            const picName = String(g('pic_name') || '').trim();
+            return { ok: true, row: {
+                flight_date: date, ac_type: String(g('ac_type') || '').trim().slice(0, 60), ac_reg: String(g('ac_reg') || '').trim().toUpperCase().slice(0, 20),
+                dep: String(g('dep') || '').trim().toUpperCase().slice(0, 10), arr: String(g('arr') || '').trim().toUpperCase().slice(0, 10),
+                off_block: toClock(g('off_block')), on_block: toClock(g('on_block')),
+                total_min: total, role, multi_engine: meT > 0 || mp > 0, turbine: false, multi_pilot: mp > 0,
+                night_min: Math.min(toMin(g('night')), total), ifr_min: Math.min(toMin(g('ifr')), total),
+                landings_day: int(g('ld')), landings_night: int(g('ln')),
+                pic_name: /^self$/i.test(picName) ? '' : picName.slice(0, 80), remarks: String(g('remarks') || '').trim().slice(0, 300)
+            } };
+        }
+        function closeImport() { $('imodal').classList.add('hidden'); document.body.style.overflow = ''; imp = null; }
+        async function doImport() {
+            if (!imp || !imp.rows.length) return;
+            $('imp-go').disabled = true; $('imp-go').textContent = 'Importing…';
+            let done = 0;
+            for (let i = 0; i < imp.rows.length; i += 500) {
+                const { error } = await sb.from('logbook_flights').insert(imp.rows.slice(i, i + 500));
+                if (error) { closeImport(); await load(); return msg(`Imported ${done} flights, then stopped: ${error.message}`, false); }
+                done += Math.min(500, imp.rows.length - i);
+            }
+            closeImport(); msg(`Imported ${done} flight${done === 1 ? '' : 's'}.`); await load();
+        }
 
         async function signOut() { await sb.auth.signOut(); location.href = '/'; }
         init();
