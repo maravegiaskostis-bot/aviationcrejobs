@@ -26,13 +26,22 @@
         table.lb td{font-size:.82rem;padding:.55rem .6rem;border-top:1px solid #f1f5f9;white-space:nowrap}
         table.lb tr.sum td{font-weight:800;background:#f8fafc;color:#0f294a}
         .num{text-align:right;font-variant-numeric:tabular-nums}
+        #printbook{display:none}
+        .pb-page{page-break-after:always;break-after:page}
+        .pb-page:last-child{page-break-after:auto;break-after:auto}
+        .pb h1{font-size:13px;font-weight:800;margin:0 0 6px}
+        .pb table{width:100%;border-collapse:collapse;table-layout:fixed}
+        .pb th,.pb td{border:1px solid #64748b;font-size:8.5px;padding:2px 3px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+        .pb th{background:#e2e8f0;font-weight:700;white-space:normal;line-height:1.15}
+        .pb tbody td{height:6.4mm}
+        .pb td.l{text-align:left}
+        .pb tr.t td{font-weight:800;background:#f1f5f9}
+        .pb .foot{display:flex;justify-content:space-between;font-size:8.5px;margin-top:8px}
+        @page{size:A4 landscape;margin:9mm}
         @media print{
-            header,.noprint,#modal,#dmodal{display:none!important}
-            body{background:#fff}
-            main{max-width:none!important;padding:0!important}
-            .tot{border-color:#cbd5e1}
-            table.lb td,table.lb th{font-size:9px;padding:3px 4px}
-            .tablewrap{overflow:visible!important;border:none!important}
+            body{background:#fff!important}
+            header,main,#modal,#dmodal{display:none!important}
+            #printbook{display:block}
         }
     </style>
 </head>
@@ -75,8 +84,14 @@
                 </div>
                 <div class="flex flex-wrap gap-2 noprint">
                     <button onclick="openForm()" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl">+ Add flight</button>
-                    <button onclick="exportCsv()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Download (Excel / CSV)</button>
-                    <button onclick="window.print()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Print / PDF</button>
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl pl-3 pr-1 text-sm font-semibold text-slate-600">Format
+                        <select id="fmt" class="bg-transparent font-bold text-navy-900 py-2.5 pr-1 focus:outline-none" onchange="saveFmt()">
+                            <option value="easa">EASA</option>
+                            <option value="faa">FAA</option>
+                        </select>
+                    </label>
+                    <button onclick="exportCsv()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Download (Excel)</button>
+                    <button onclick="printBook()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Print / PDF</button>
                 </div>
             </div>
 
@@ -117,6 +132,8 @@
             <p class="text-xs text-slate-400 mt-3 noprint">Times are hours:minutes. Your flights are private: only you can see them. This logbook is a personal record and does not replace any logbook your authority or operator requires.</p>
         </section>
     </main>
+
+    <div id="printbook" class="pb"></div>
 
     <!-- Add / edit flight -->
     <div id="modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 overflow-y-auto">
@@ -461,24 +478,110 @@
             closeDoc(); msg('Deleted.'); await loadDocs();
         }
 
-        // ---------- Export ----------
+        // ---------- Export: EASA or FAA logbook format ----------
+        try { const f0 = localStorage.getItem('lb_fmt'); if (f0 === 'faa' || f0 === 'easa') $('fmt').value = f0; } catch (e) {}
+        function saveFmt() { try { localStorage.setItem('lb_fmt', $('fmt').value); } catch (e) {} }
+        const dec = m => m ? (m / 60).toFixed(1) : '';          // FAA style: decimal hours
+        const hmb = m => m ? hm(m) : '';                        // EASA style: hours:minutes
+        const sp = f => !f.multi_pilot;
+        // Each column: group heading, column heading, value, and how to total it ('t' = time, 'n' = number)
+        function columns(kind) {
+            if (kind === 'faa') {
+                const d = iso => { const [y, m, dd] = iso.split('-'); return `${m}/${dd}/${y.slice(2)}`; };
+                return { title: 'Pilot Logbook (FAA, 14 CFR 61.51)', time: dec, cols: [
+                    ['', 'Date', f => d(f.flight_date), null, 7],
+                    ['Aircraft', 'Make & model', f => f.ac_type, null, 9, 'l'],
+                    ['Aircraft', 'Ident', f => f.ac_reg, null, 8],
+                    ['Route of flight', 'From', f => f.dep, null, 6],
+                    ['Route of flight', 'To', f => f.arr, null, 6],
+                    ['Landings', 'Day', f => f.landings_day || '', 'n', 4],
+                    ['Landings', 'Night', f => f.landings_night || '', 'n', 4],
+                    ['Category & class', 'Airplane SEL', f => !f.multi_engine ? f.total_min : 0, 't', 6],
+                    ['Category & class', 'Airplane MEL', f => f.multi_engine ? f.total_min : 0, 't', 6],
+                    ['Conditions of flight', 'Night', f => f.night_min, 't', 5],
+                    ['Conditions of flight', 'Instrument (IFR)', f => f.ifr_min, 't', 6],
+                    ['Type of piloting time', 'Dual received', f => f.role === 'dual' ? f.total_min : 0, 't', 6],
+                    ['Type of piloting time', 'PIC', f => f.role === 'pic' ? f.total_min : 0, 't', 6],
+                    ['Type of piloting time', 'SIC', f => f.role === 'copilot' ? f.total_min : 0, 't', 6],
+                    ['Type of piloting time', 'Flight instructor', f => f.role === 'instructor' ? f.total_min : 0, 't', 6],
+                    ['', 'Total duration of flight', f => f.total_min, 't', 7],
+                    ['', 'Remarks', f => [f.pic_name ? 'PIC: ' + f.pic_name : '', f.remarks].filter(Boolean).join(' · '), null, 14, 'l']
+                ]};
+            }
+            const d = iso => { const [y, m, dd] = iso.split('-'); return `${dd}/${m}/${y.slice(2)}`; };
+            return { title: 'Pilot Logbook (EASA, AMC1 FCL.050)', time: hmb, cols: [
+                ['1', 'Date', f => d(f.flight_date), null, 6],
+                ['2 Departure', 'Place', f => f.dep, null, 5],
+                ['2 Departure', 'Time', f => f.off_block, null, 4.5],
+                ['3 Arrival', 'Place', f => f.arr, null, 5],
+                ['3 Arrival', 'Time', f => f.on_block, null, 4.5],
+                ['4 Aircraft', 'Make, model, variant', f => f.ac_type, null, 8, 'l'],
+                ['4 Aircraft', 'Registration', f => f.ac_reg, null, 7],
+                ['5 Single-pilot time', 'SE', f => sp(f) && !f.multi_engine ? f.total_min : 0, 't', 5],
+                ['5 Single-pilot time', 'ME', f => sp(f) && f.multi_engine ? f.total_min : 0, 't', 5],
+                ['6', 'Multi-pilot time', f => f.multi_pilot ? f.total_min : 0, 't', 5.5],
+                ['7', 'Total time of flight', f => f.total_min, 't', 5.5],
+                ['8', 'Name of PIC', f => f.role === 'pic' ? 'SELF' : f.pic_name, null, 8, 'l'],
+                ['9 Landings', 'Day', f => f.landings_day || '', 'n', 3.5],
+                ['9 Landings', 'Night', f => f.landings_night || '', 'n', 3.5],
+                ['10 Operational condition time', 'Night', f => f.night_min, 't', 5],
+                ['10 Operational condition time', 'IFR', f => f.ifr_min, 't', 5],
+                ['11 Pilot function time', 'PIC', f => f.role === 'pic' ? f.total_min : 0, 't', 5],
+                ['11 Pilot function time', 'Co-pilot', f => f.role === 'copilot' ? f.total_min : 0, 't', 5],
+                ['11 Pilot function time', 'Dual', f => f.role === 'dual' ? f.total_min : 0, 't', 5],
+                ['11 Pilot function time', 'Instructor', f => f.role === 'instructor' ? f.total_min : 0, 't', 6],
+                ['13', 'Remarks and endorsements', f => f.remarks, null, 12, 'l']
+            ]};
+        }
+        const cellVal = (c, v, time) => c[3] === 't' ? time(v) : v;
         function exportCsv() {
             const list = filtered().slice().reverse();
             if (!list.length) return msg('There are no flights to download yet.', false);
-            const head = ['Date', 'From', 'Off-block', 'To', 'On-block', 'Aircraft type', 'Registration', 'Single/Multi-engine', 'Multi-pilot', 'Turbine', 'Total time',
-                          'Name of PIC', 'Landings day', 'Landings night', 'Night', 'IFR', 'PIC', 'Co-pilot', 'Dual', 'Instructor', 'Remarks'];
+            const L = columns($('fmt').value);
+            const head = L.cols.map(c => (c[0] && !/^\d+$/.test(c[0]) ? c[0].replace(/^\d+ /, '') + ' – ' : '') + c[1]);
             const cell = v => { v = String(v ?? ''); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-            const t = m => m ? hm(m) : '';
-            const lines = [head, ...list.map(f => [f.flight_date, f.dep, f.off_block, f.arr, f.on_block, f.ac_type, f.ac_reg, f.multi_engine ? 'ME' : 'SE', f.multi_pilot ? 'Yes' : '', f.turbine ? 'Yes' : '',
-                hm(f.total_min), f.pic_name, f.landings_day, f.landings_night, t(f.night_min), t(f.ifr_min),
-                f.role === 'pic' ? hm(f.total_min) : '', f.role === 'copilot' ? hm(f.total_min) : '', f.role === 'dual' ? hm(f.total_min) : '', f.role === 'instructor' ? hm(f.total_min) : '', f.remarks])];
-            const blob = new Blob(['\ufeff' + lines.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const rows = list.map(f => L.cols.map(c => cellVal(c, c[2](f), L.time)));
+            const tot = L.cols.map((c, i) => i === 0 ? 'TOTAL' : c[3] === 't' ? L.time(list.reduce((a, f) => a + c[2](f), 0)) : c[3] === 'n' ? list.reduce((a, f) => a + (+c[2](f) || 0), 0) : '');
+            const blob = new Blob(['\ufeff' + [head, ...rows, tot].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'logbook-' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.download = 'logbook-' + $('fmt').value.toUpperCase() + '-' + new Date().toISOString().slice(0, 10) + '.csv';
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         }
+        // Printable logbook pages, like a paper logbook: 18 lines a page, with page totals carried forward
+        function buildPrint() {
+            const list = filtered().slice().reverse();
+            const L = columns($('fmt').value), per = 18, cols = L.cols;
+            const groups = []; cols.forEach(c => { const g = groups[groups.length - 1]; if (g && g.name === c[0] && c[0] && !/^\d+$/.test(c[0])) g.n++; else groups.push({ name: c[0], n: 1, single: !c[0] || /^\d+$/.test(c[0]), col: c }); });
+            const width = cols.reduce((a, c) => a + c[4], 0);
+            const colgroup = '<colgroup>' + cols.map(c => `<col style="width:${(c[4] / width * 100).toFixed(2)}%">`).join('') + '</colgroup>';
+            const thead = '<thead><tr>' + groups.map(g => g.single ? `<th rowspan="2">${g.name && /^\d+$/.test(g.name) ? g.name + '<br>' : ''}${esc(g.col[1])}</th>` : `<th colspan="${g.n}">${esc(g.name)}</th>`).join('') + '</tr><tr>' +
+                cols.filter(c => c[0] && !/^\d+$/.test(c[0])).map(c => `<th>${esc(c[1])}</th>`).join('') + '</tr></thead>';
+            const first = cols.findIndex(c => c[3]);
+            const sumRow = (label, arr) => '<tr class="t">' + `<td class="l" colspan="${first}">${label}</td>` + cols.map((c, i) => {
+                if (i < first) return '';
+                if (c[3] === 't') return `<td>${L.time(arr.reduce((a, f) => a + c[2](f), 0)) || '0' + (L.time === dec ? '.0' : ':00')}</td>`;
+                if (c[3] === 'n') return `<td>${arr.reduce((a, f) => a + (+c[2](f) || 0), 0)}</td>`;
+                return '<td></td>';
+            }).join('') + '</tr>';
+            const pages = [];
+            for (let i = 0; i < Math.max(list.length, 1); i += per) pages.push(list.slice(i, i + per));
+            const who = me ? me.email : '';
+            $('printbook').innerHTML = pages.map((pg, k) => {
+                const before = list.slice(0, k * per), upto = list.slice(0, k * per + pg.length);
+                const rows = pg.map(f => '<tr>' + cols.map(c => `<td class="${c[5] || ''}">${esc(cellVal(c, c[2](f), L.time))}</td>`).join('') + '</tr>').join('')
+                    + Array.from({ length: per - pg.length }, () => '<tr>' + cols.map(() => '<td>&nbsp;</td>').join('') + '</tr>').join('');
+                return `<div class="pb-page"><h1>${esc(L.title)} · ${esc(who)}</h1><table>${colgroup}${thead}<tbody>${rows}
+                    ${sumRow('Total this page', pg)}${sumRow('From previous pages', before)}${sumRow('Total time', upto)}</tbody></table>
+                    <div class="foot"><span>I certify that the entries in this log are true.  Signature: ____________________</span><span>Page ${k + 1} of ${pages.length} · aviationcrewjobs.com</span></div></div>`;
+            }).join('');
+        }
+        function printBook() {
+            if (!filtered().length) return msg('There are no flights to print yet.', false);
+            buildPrint(); window.print();
+        }
+        window.addEventListener('beforeprint', buildPrint);
 
         async function signOut() { await sb.auth.signOut(); location.href = '/'; }
         init();
