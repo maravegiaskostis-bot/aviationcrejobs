@@ -91,7 +91,7 @@ async function sendReminders(env) {
       + 'You can turn them off on your <a href="' + SITE + '/logbook.html" style="color:#0369a1">logbook page</a>. Always check dates against your official documents.</p></div></div>';
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ sender: { name: 'Aviation Crew Jobs', email: 'info@aviationcrewjobs.com' }, to: [{ email }], subject, htmlContent })
+      body: JSON.stringify({ sender: { name: 'Aviation Crew Jobs', email: 'no-reply@aviationcrewjobs.com' }, replyTo: { email: 'info@aviationcrewjobs.com' }, to: [{ email }], subject, htmlContent })
     });
     if (!r.ok) continue;
     sent++;
