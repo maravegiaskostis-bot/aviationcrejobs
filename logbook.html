@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>My logbook — Aviation Crew Jobs</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{navy:{800:'#163863',900:'#0f294a',950:'#091a30'}}}}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
+    <style>
+        .inp{width:100%;padding:.55rem .7rem;background:#fff;border:1px solid #cbd5e1;border-radius:.65rem;font-size:.875rem}
+        .inp:focus{outline:none;box-shadow:0 0 0 2px #0ea5e9}
+        .lbl{display:block;font-size:.75rem;font-weight:600;color:#334155;margin-bottom:.25rem}
+        .seg button{flex:1;padding:.5rem .25rem;font-size:.8rem;font-weight:700;border-radius:.55rem;color:#334155}
+        .seg button.on{background:#0f294a;color:#fff}
+        .tot{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:.8rem 1rem}
+        .tot b{display:block;font-size:1.35rem;font-weight:800;color:#0f294a;line-height:1.2}
+        .tot span{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+        table.lb th{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:700;text-align:left;padding:.55rem .6rem;white-space:nowrap;background:#f8fafc}
+        table.lb td{font-size:.82rem;padding:.55rem .6rem;border-top:1px solid #f1f5f9;white-space:nowrap}
+        table.lb tr.sum td{font-weight:800;background:#f8fafc;color:#0f294a}
+        .num{text-align:right;font-variant-numeric:tabular-nums}
+        @media print{
+            header,.noprint,#modal,#dmodal{display:none!important}
+            body{background:#fff}
+            main{max-width:none!important;padding:0!important}
+            .tot{border-color:#cbd5e1}
+            table.lb td,table.lb th{font-size:9px;padding:3px 4px}
+            .tablewrap{overflow:visible!important;border:none!important}
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center shadow-sm">
+                    <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </div>
+                <div>
+                    <span class="block text-base sm:text-lg font-extrabold tracking-tight text-navy-900 leading-tight whitespace-nowrap">Aviation Crew Jobs</span>
+                    <span class="block text-[11px] font-semibold uppercase tracking-widest text-sky-600">Pilot logbook</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2 text-sm">
+                <a href="/" class="hidden sm:inline text-navy-900 hover:bg-slate-100 font-semibold px-3 py-2 rounded-xl">Jobs</a>
+                <a href="/airline.html" class="text-navy-900 hover:bg-slate-100 font-semibold px-2 sm:px-3 py-2 rounded-xl whitespace-nowrap"><span class="hidden sm:inline">My </span>Account</a>
+                <button id="logout-btn" onclick="signOut()" class="hidden text-slate-600 hover:text-navy-900 font-semibold px-2 py-2 whitespace-nowrap">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div id="msg" class="hidden mb-6 rounded-xl p-4 text-sm font-medium noprint"></div>
+
+        <section id="view-setup" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <h1 class="text-xl font-bold text-navy-900 mb-2">The logbook is not connected yet</h1>
+            <p class="text-sm text-slate-600">Accounts are not switched on for this site.</p>
+        </section>
+
+        <section id="view-login" class="hidden max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-sky-50 flex items-center justify-center text-2xl">📘</div>
+            <h1 class="text-2xl font-extrabold text-navy-900 mb-2">Your free pilot logbook</h1>
+            <p class="text-sm text-slate-600 mb-6">Log every flight, see your totals (PIC, multi-engine, night, IFR) at a glance, and download it whenever you need it for an application.</p>
+            <a href="/airline.html?next=/logbook.html" class="inline-block bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-3 rounded-xl">Log in or create a free account</a>
+        </section>
+
+        <section id="view-book" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-extrabold text-navy-900">My logbook</h1>
+                    <p id="who" class="text-sm text-slate-500"></p>
+                </div>
+                <div class="flex flex-wrap gap-2 noprint">
+                    <button onclick="openForm()" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl">+ Add flight</button>
+                    <button onclick="exportCsv()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Download (Excel / CSV)</button>
+                    <button onclick="window.print()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Print / PDF</button>
+                </div>
+            </div>
+
+            <div id="due" class="hidden mb-4 rounded-xl p-3.5 text-sm font-semibold noprint"></div>
+            <div id="totals" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4"></div>
+            <div id="recency" class="mb-6 rounded-xl border p-3.5 text-sm noprint"></div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-8 noprint">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-navy-900">Licences, medical &amp; checks</h2>
+                        <p class="text-xs text-slate-500">Add expiry dates and we’ll flag anything due in the next 60 days.</p>
+                    </div>
+                    <button onclick="openDoc()" class="shrink-0 bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-3.5 py-2 rounded-xl">+ Add</button>
+                </div>
+                <div id="docs" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 mb-3 noprint">
+                <select id="f-year" class="inp sm:w-40" onchange="render()"></select>
+                <input id="f-q" class="inp" placeholder="Search aircraft, registration, airport or remarks…" oninput="render()">
+            </div>
+            <p id="period" class="hidden print:block text-sm font-semibold mb-2"></p>
+            <div class="tablewrap bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+                <table class="lb w-full">
+                    <thead><tr>
+                        <th>Date</th><th>From</th><th>Off</th><th>To</th><th>On</th><th>Aircraft</th><th>Reg</th>
+                        <th class="num">Total</th><th>Role</th><th class="num">Night</th><th class="num">IFR</th><th class="num">Ldg D/N</th><th>Remarks</th><th class="noprint"></th>
+                    </tr></thead>
+                    <tbody id="rows"></tbody>
+                </table>
+                <div id="empty" class="hidden p-10 text-center">
+                    <p class="font-bold text-navy-900 mb-1">No flights yet</p>
+                    <p class="text-sm text-slate-500 mb-4">Add your first flight, or your current totals as one “brought forward” entry.</p>
+                    <button onclick="openForm()" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl noprint">+ Add flight</button>
+                </div>
+            </div>
+            <p class="text-xs text-slate-400 mt-3 noprint">Times are hours:minutes. Your flights are private: only you can see them. This logbook is a personal record and does not replace any logbook your authority or operator requires.</p>
+        </section>
+    </main>
+
+    <!-- Add / edit flight -->
+    <div id="modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 overflow-y-auto">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-6">
+            <form id="ff" class="bg-white w-full max-w-2xl rounded-2xl shadow-xl p-5 sm:p-7" autocomplete="off">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 id="ff-title" class="text-lg font-extrabold text-navy-900">Add flight</h2>
+                    <button type="button" onclick="closeForm()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Close">×</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="col-span-2 sm:col-span-1"><label class="lbl">Date *</label><input name="flight_date" type="date" required class="inp"></div>
+                    <div><label class="lbl">Aircraft type *</label><input name="ac_type" required class="inp" list="types" placeholder="A320"></div>
+                    <div><label class="lbl">Registration</label><input name="ac_reg" class="inp" placeholder="SX-ABC" style="text-transform:uppercase"></div>
+                    <div class="hidden sm:block"></div>
+                    <div><label class="lbl">From</label><input name="dep" class="inp" placeholder="LGAV" style="text-transform:uppercase"></div>
+                    <div><label class="lbl">Off-block (UTC)</label><input name="off_block" class="inp" placeholder="08:30" inputmode="numeric"></div>
+                    <div><label class="lbl">To</label><input name="arr" class="inp" placeholder="LGTS" style="text-transform:uppercase"></div>
+                    <div><label class="lbl">On-block (UTC)</label><input name="on_block" class="inp" placeholder="09:25" inputmode="numeric"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+                    <div><label class="lbl">Total time *</label><input name="total" required class="inp font-bold" placeholder="0:55"></div>
+                    <div class="col-span-2 sm:col-span-3">
+                        <label class="lbl">Your role</label>
+                        <div id="role" class="seg flex gap-1 bg-slate-100 p-1 rounded-xl">
+                            <button type="button" data-v="pic">PIC</button>
+                            <button type="button" data-v="copilot">Co-pilot</button>
+                            <button type="button" data-v="dual">Dual</button>
+                            <button type="button" data-v="instructor">Instructor</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm">
+                    <label class="flex items-center gap-2"><input type="checkbox" name="multi_engine"> Multi-engine</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" name="turbine"> Turbine</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" name="multi_pilot"> Multi-pilot</label>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                    <div><label class="lbl">Night <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('night')">= total</button></label><input name="night" class="inp" placeholder="0:00"></div>
+                    <div><label class="lbl">IFR <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('ifr')">= total</button></label><input name="ifr" class="inp" placeholder="0:00"></div>
+                    <div><label class="lbl">Landings day</label><input name="landings_day" type="number" min="0" max="99" class="inp" value="1"></div>
+                    <div><label class="lbl">Landings night</label><input name="landings_night" type="number" min="0" max="99" class="inp" value="0"></div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3 mt-3">
+                    <div><label class="lbl">Name of PIC (if not you)</label><input name="pic_name" class="inp"></div>
+                    <div><label class="lbl">Remarks</label><input name="remarks" class="inp" placeholder="e.g. Line training, LPC, brought forward"></div>
+                </div>
+                <p id="ff-err" class="hidden mt-4 text-sm font-semibold text-rose-700"></p>
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 mt-6">
+                    <button type="button" id="ff-del" onclick="delFlight()" class="hidden text-sm font-semibold text-rose-700 hover:bg-rose-50 px-3 py-2 rounded-xl">Delete flight</button>
+                    <div class="flex gap-2 sm:ml-auto">
+                        <button type="button" onclick="closeForm()" class="flex-1 sm:flex-none bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 font-semibold px-5 py-2.5 rounded-xl">Cancel</button>
+                        <button id="ff-save" class="flex-1 sm:flex-none bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-2.5 rounded-xl">Save flight</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="dmodal" class="hidden fixed inset-0 z-50 bg-slate-900/50 overflow-y-auto">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-6">
+            <form id="df" class="bg-white w-full max-w-md rounded-2xl shadow-xl p-5 sm:p-7" autocomplete="off">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 id="df-title" class="text-lg font-extrabold text-navy-900">Add expiry date</h2>
+                    <button type="button" onclick="closeDoc()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Close">×</button>
+                </div>
+                <div class="space-y-3">
+                    <div><label class="lbl">What is it? *</label><select name="kind" class="inp" required></select></div>
+                    <div><label class="lbl">Details</label><input name="label" class="inp" placeholder="e.g. A320 type rating, EASA Class 1, Greek passport"></div>
+                    <div><label class="lbl">Expires on *</label><input name="expires_on" type="date" required class="inp"></div>
+                    <div><label class="lbl">Notes</label><input name="notes" class="inp" placeholder="Optional"></div>
+                </div>
+                <p id="df-err" class="hidden mt-4 text-sm font-semibold text-rose-700"></p>
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 mt-6">
+                    <button type="button" id="df-del" onclick="delDoc()" class="hidden text-sm font-semibold text-rose-700 hover:bg-rose-50 px-3 py-2 rounded-xl">Delete</button>
+                    <div class="flex gap-2 sm:ml-auto">
+                        <button type="button" onclick="closeDoc()" class="flex-1 sm:flex-none bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 font-semibold px-5 py-2.5 rounded-xl">Cancel</button>
+                        <button class="flex-1 sm:flex-none bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-2.5 rounded-xl">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <datalist id="types">
+        <option>A220</option><option>A319</option><option>A320</option><option>A321</option><option>A330</option><option>A350</option><option>A380</option>
+        <option>B737</option><option>B737 MAX</option><option>B747</option><option>B757</option><option>B767</option><option>B777</option><option>B787</option>
+        <option>ATR 42</option><option>ATR 72</option><option>DHC-8-400</option><option>E175</option><option>E190</option><option>E195-E2</option><option>CRJ900</option>
+        <option>C152</option><option>C172</option><option>PA-28</option><option>DA40</option><option>DA42</option><option>PA-34</option><option>BE76</option><option>FNPT II</option>
+    </datalist>
+
+    <script>
+        const sb = window.getSupabase();
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        const ROLES = { pic: 'PIC', copilot: 'Co-pilot', dual: 'Dual', instructor: 'Instructor' };
+        let flights = [], editing = null, role = 'pic', me = null;
+
+        function show(v) { ['setup','login','book'].forEach(x => $('view-' + x).classList.toggle('hidden', x !== v)); }
+        function msg(text, ok = true) {
+            const m = $('msg'); m.textContent = text;
+            m.className = 'mb-6 rounded-xl p-4 text-sm font-medium noprint ' + (ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200');
+            clearTimeout(msg.t); msg.t = setTimeout(() => m.classList.add('hidden'), ok ? 3500 : 9000);
+        }
+
+        // ---------- Time helpers (minutes <-> h:mm) ----------
+        function parseDur(v) {
+            v = String(v || '').trim().replace(',', '.');
+            if (!v) return 0;
+            let m = /^(\d{1,3}):(\d{1,2})$/.exec(v);
+            if (m) return +m[1] * 60 + +m[2];
+            if (/^\d+(\.\d+)?$/.test(v)) return Math.round(parseFloat(v) * 60);
+            return NaN;
+        }
+        const hm = min => Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0');
+        function parseClock(v) {
+            v = String(v || '').trim();
+            const m = /^(\d{1,2}):?(\d{2})$/.exec(v);
+            if (!m || +m[1] > 23 || +m[2] > 59) return null;
+            return +m[1] * 60 + +m[2];
+        }
+        const clock = v => { const c = parseClock(v); return c == null ? '' : String(Math.floor(c / 60)).padStart(2, '0') + ':' + String(c % 60).padStart(2, '0'); };
+
+        // ---------- Load ----------
+        async function init() {
+            if (!sb) return show('setup');
+            const { data: { user } } = await sb.auth.getUser();
+            if (!user) return show('login');
+            me = user;
+            $('who').textContent = user.email;
+            $('logout-btn').classList.remove('hidden');
+            show('book');
+            await Promise.all([load(), loadDocs()]);
+        }
+        async function load() {
+            const all = [];
+            for (let from = 0; ; from += 1000) {
+                const { data, error } = await sb.from('logbook_flights').select('*')
+                    .order('flight_date', { ascending: false }).order('created_at', { ascending: false }).range(from, from + 999);
+                if (error) {
+                    const missing = /logbook_flights|does not exist|schema cache/i.test(error.message || '');
+                    return msg(missing ? 'The logbook is not switched on yet (the site owner still needs to run its database setup).' : 'Could not load your flights: ' + error.message, false);
+                }
+                all.push(...(data || []));
+                if (!data || data.length < 1000) break;
+            }
+            flights = all;
+            fillYears();
+            render();
+        }
+        function fillYears() {
+            const ys = [...new Set(flights.map(f => f.flight_date.slice(0, 4)))].sort().reverse();
+            const cur = $('f-year').value || 'all';
+            $('f-year').innerHTML = '<option value="all">All years</option>' + ys.map(y => `<option value="${y}">${y}</option>`).join('');
+            $('f-year').value = ys.includes(cur) ? cur : 'all';
+        }
+
+        // ---------- Totals ----------
+        function sums(list) {
+            const s = { total: 0, pic: 0, copilot: 0, dual: 0, instructor: 0, me: 0, turbine: 0, mp: 0, night: 0, ifr: 0, ld: 0, ln: 0, n: list.length };
+            for (const f of list) {
+                s.total += f.total_min; s[f.role] += f.total_min;
+                if (f.multi_engine) s.me += f.total_min;
+                if (f.turbine) s.turbine += f.total_min;
+                if (f.multi_pilot) s.mp += f.total_min;
+                s.night += f.night_min; s.ifr += f.ifr_min; s.ld += f.landings_day; s.ln += f.landings_night;
+            }
+            return s;
+        }
+        function renderTotals() {
+            const s = sums(flights);
+            const cards = [['Total time', hm(s.total)], ['PIC', hm(s.pic)], ['Co-pilot', hm(s.copilot)], ['Multi-engine', hm(s.me)], ['Turbine', hm(s.turbine)], ['Multi-pilot', hm(s.mp)],
+                           ['Night', hm(s.night)], ['IFR', hm(s.ifr)], ['Dual received', hm(s.dual)], ['Instructor', hm(s.instructor)], ['Landings', s.ld + s.ln], ['Flights', s.n]];
+            $('totals').innerHTML = cards.map(([l, v], i) => `<div class="tot${i === 0 ? ' ring-2 ring-sky-200' : ''}"><span>${l}</span><b>${v}</b></div>`).join('');
+            const since = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+            const recent = flights.filter(f => f.flight_date >= since);
+            const ld = recent.reduce((a, f) => a + f.landings_day + f.landings_night, 0);
+            const ln = recent.reduce((a, f) => a + f.landings_night, 0);
+            const ok = ld >= 3;
+            const r = $('recency');
+            r.className = 'mb-6 rounded-xl border p-3.5 text-sm noprint ' + (ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900');
+            r.innerHTML = `<b>Last 90 days:</b> ${ld} landing${ld === 1 ? '' : 's'} (${ln} at night). ` +
+                (ok ? 'You have the 3 take-offs and landings usually needed to carry passengers.' : 'Most rules ask for 3 take-offs and landings in 90 days to carry passengers. Check your authority’s exact rules.');
+        }
+
+        // ---------- Table ----------
+        function filtered() {
+            const y = $('f-year').value, q = $('f-q').value.trim().toLowerCase();
+            return flights.filter(f => (y === 'all' || f.flight_date.startsWith(y)) &&
+                (!q || [f.ac_type, f.ac_reg, f.dep, f.arr, f.remarks, f.pic_name].join(' ').toLowerCase().includes(q)));
+        }
+        function render() {
+            renderTotals();
+            const list = filtered();
+            $('empty').classList.toggle('hidden', flights.length > 0);
+            const d = iso => { const [y, m, dd] = iso.split('-'); return `${dd}/${m}/${y}`; };
+            $('rows').innerHTML = list.map(f => `
+                <tr class="hover:bg-sky-50/40">
+                    <td class="font-semibold text-navy-900">${d(f.flight_date)}</td>
+                    <td>${esc(f.dep)}</td><td class="text-slate-500">${esc(f.off_block)}</td>
+                    <td>${esc(f.arr)}</td><td class="text-slate-500">${esc(f.on_block)}</td>
+                    <td>${esc(f.ac_type)}${f.multi_engine ? ' <span class="text-[10px] font-bold text-slate-500">ME</span>' : ''}</td><td>${esc(f.ac_reg)}</td>
+                    <td class="num font-bold">${hm(f.total_min)}</td><td>${ROLES[f.role]}</td>
+                    <td class="num">${f.night_min ? hm(f.night_min) : ''}</td><td class="num">${f.ifr_min ? hm(f.ifr_min) : ''}</td>
+                    <td class="num">${f.landings_day}/${f.landings_night}</td>
+                    <td class="text-slate-500 max-w-[14rem] truncate">${esc(f.remarks)}</td>
+                    <td class="noprint"><button onclick="openForm('${f.id}')" class="text-sky-700 font-semibold hover:underline">Edit</button></td>
+                </tr>`).join('');
+            if (list.length) {
+                const s = sums(list);
+                $('rows').insertAdjacentHTML('beforeend', `<tr class="sum"><td colspan="7">${list.length === flights.length ? 'Total' : 'Total shown'} (${list.length} flight${list.length === 1 ? '' : 's'})</td>
+                    <td class="num">${hm(s.total)}</td><td></td><td class="num">${hm(s.night)}</td><td class="num">${hm(s.ifr)}</td><td class="num">${s.ld}/${s.ln}</td><td colspan="2"></td></tr>`);
+            }
+            const y = $('f-year').value;
+            $('period').textContent = 'Pilot: ' + (me ? me.email : '') + (y === 'all' ? '' : ' · Year ' + y);
+        }
+
+        // ---------- Form ----------
+        const F = () => $('ff').elements;
+        function setRole(v) { role = v; document.querySelectorAll('#role button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+        document.querySelectorAll('#role button').forEach(b => b.addEventListener('click', () => setRole(b.dataset.v)));
+        function same(which) { F()[which].value = F().total.value; }
+        function autoTotal() {
+            const a = parseClock(F().off_block.value), b = parseClock(F().on_block.value);
+            if (a == null || b == null) return;
+            let m = b - a; if (m <= 0) m += 1440;
+            F().total.value = hm(m);
+        }
+        ['off_block', 'on_block'].forEach(n => document.querySelector(`#ff [name=${n}]`).addEventListener('change', autoTotal));
+
+        function openForm(id) {
+            const f = F(); $('ff').reset(); $('ff-err').classList.add('hidden');
+            editing = id ? flights.find(x => x.id === id) : null;
+            $('ff-title').textContent = editing ? 'Edit flight' : 'Add flight';
+            $('ff-del').classList.toggle('hidden', !editing);
+            const last = flights[0];
+            const src = editing || (last ? { ac_type: last.ac_type, ac_reg: last.ac_reg, role: last.role, multi_engine: last.multi_engine, turbine: last.turbine, multi_pilot: last.multi_pilot, dep: last.arr } : {});
+            f.flight_date.value = editing ? editing.flight_date : new Date().toISOString().slice(0, 10);
+            for (const k of ['ac_type', 'ac_reg', 'dep', 'arr', 'off_block', 'on_block', 'pic_name', 'remarks']) f[k].value = src[k] || '';
+            f.total.value = editing ? hm(editing.total_min) : '';
+            f.night.value = editing && editing.night_min ? hm(editing.night_min) : '';
+            f.ifr.value = editing && editing.ifr_min ? hm(editing.ifr_min) : '';
+            f.landings_day.value = editing ? editing.landings_day : 1;
+            f.landings_night.value = editing ? editing.landings_night : 0;
+            for (const k of ['multi_engine', 'turbine', 'multi_pilot']) f[k].checked = !!src[k];
+            setRole(src.role || 'pic');
+            $('modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeForm() { $('modal').classList.add('hidden'); document.body.style.overflow = ''; editing = null; }
+        $('modal').addEventListener('click', e => { if (e.target === $('modal').firstElementChild) closeForm(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeForm(); if (!$('dmodal').classList.contains('hidden')) closeDoc(); } });
+
+        $('ff').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = F(), err = t => { $('ff-err').textContent = t; $('ff-err').classList.remove('hidden'); };
+            const total = parseDur(f.total.value), night = parseDur(f.night.value), ifr = parseDur(f.ifr.value);
+            if (!(total > 0)) return err('Enter the total time, for example 1:25 or 1.4.');
+            if (total > 1440) return err('Total time can’t be more than 24 hours for one entry.');
+            if (isNaN(night) || isNaN(ifr)) return err('Night and IFR times must look like 0:45 or 0.75.');
+            if (night > total || ifr > total) return err('Night and IFR time can’t be more than the total time.');
+            for (const k of ['off_block', 'on_block']) if (f[k].value.trim() && parseClock(f[k].value) == null) return err('Block times must look like 08:30.');
+            const row = {
+                flight_date: f.flight_date.value, ac_type: f.ac_type.value.trim(), ac_reg: f.ac_reg.value.trim().toUpperCase(),
+                dep: f.dep.value.trim().toUpperCase(), arr: f.arr.value.trim().toUpperCase(),
+                off_block: clock(f.off_block.value), on_block: clock(f.on_block.value),
+                total_min: total, role, multi_engine: f.multi_engine.checked, turbine: f.turbine.checked, multi_pilot: f.multi_pilot.checked,
+                night_min: night, ifr_min: ifr,
+                landings_day: Math.max(0, Math.min(99, parseInt(f.landings_day.value || 0, 10))),
+                landings_night: Math.max(0, Math.min(99, parseInt(f.landings_night.value || 0, 10))),
+                pic_name: f.pic_name.value.trim(), remarks: f.remarks.value.trim(), updated_at: new Date().toISOString()
+            };
+            $('ff-save').disabled = true;
+            const q = editing ? sb.from('logbook_flights').update(row).eq('id', editing.id) : sb.from('logbook_flights').insert(row);
+            const { error } = await q;
+            $('ff-save').disabled = false;
+            if (error) return err('Could not save: ' + error.message);
+            const wasEdit = !!editing;
+            closeForm();
+            msg(wasEdit ? 'Flight updated.' : 'Flight added.');
+            await load();
+        });
+        async function delFlight() {
+            if (!editing || !confirm('Delete this flight? This can’t be undone.')) return;
+            const { error } = await sb.from('logbook_flights').delete().eq('id', editing.id);
+            if (error) return msg('Could not delete: ' + error.message, false);
+            closeForm(); msg('Flight deleted.'); await load();
+        }
+
+        // ---------- Licences, medical & checks ----------
+        const KINDS = [['medical1','Medical – Class 1'],['medical2','Medical – Class 2'],['licence','Licence (ATPL / CPL / MPL)'],['type','Type rating'],['ir','Instrument rating'],
+            ['class','Class rating (SEP / MEP)'],['lpc','LPC'],['opc','OPC'],['line','Line check'],['english','English proficiency (ICAO)'],['crm','CRM / recurrent training'],
+            ['dg','Dangerous goods'],['sep','Safety & emergency procedures (SEP)'],['passport','Passport'],['visa','Visa'],['id','Crew ID / airside pass'],['other','Other']];
+        const KIND = Object.fromEntries(KINDS);
+        let docs = [], editingDoc = null;
+        document.querySelector('#df [name=kind]').innerHTML = KINDS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        const daysLeft = iso => Math.round((new Date(iso + 'T00:00:00') - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00')) / 864e5);
+        async function loadDocs() {
+            const { data, error } = await sb.from('pilot_documents').select('*').order('expires_on', { ascending: true });
+            if (error) return;
+            docs = data || [];
+            renderDocs();
+        }
+        function renderDocs() {
+            const d = iso => { const [y, m, dd] = iso.split('-'); return `${dd}/${m}/${y}`; };
+            $('docs').innerHTML = docs.length ? docs.map(x => {
+                const n = x.expires_on ? daysLeft(x.expires_on) : null;
+                const tone = n == null ? 'slate' : n < 0 ? 'rose' : n <= 60 ? 'amber' : 'emerald';
+                const badge = n == null ? 'No date' : n < 0 ? 'Expired' : n === 0 ? 'Expires today' : n <= 60 ? n + ' day' + (n === 1 ? '' : 's') + ' left' : 'Valid';
+                return `<button onclick="openDoc('${x.id}')" class="text-left rounded-xl border border-slate-200 hover:border-sky-300 p-3 flex items-center justify-between gap-3">
+                    <span class="min-w-0"><span class="block text-sm font-bold text-navy-900 truncate">${esc(KIND[x.kind] || 'Other')}</span>
+                    <span class="block text-xs text-slate-500 truncate">${esc(x.label)}${x.label && x.expires_on ? ' · ' : ''}${x.expires_on ? 'until ' + d(x.expires_on) : ''}</span></span>
+                    <span class="shrink-0 text-[11px] font-bold px-2 py-1 rounded-full bg-${tone}-100 text-${tone}-800">${badge}</span></button>`;
+            }).join('') : '<p class="text-sm text-slate-500 sm:col-span-3">Nothing added yet. Start with your medical, licence and type rating.</p>';
+            const soon = docs.filter(x => x.expires_on && daysLeft(x.expires_on) <= 60);
+            const exp = soon.filter(x => daysLeft(x.expires_on) < 0);
+            const due = $('due');
+            due.classList.toggle('hidden', !soon.length);
+            due.className = (soon.length ? '' : 'hidden ') + 'mb-4 rounded-xl p-3.5 text-sm font-semibold noprint ' + (exp.length ? 'bg-rose-50 text-rose-800 border border-rose-200' : 'bg-amber-50 text-amber-900 border border-amber-200');
+            due.textContent = (exp.length ? `⚠ ${exp.length} expired` + (soon.length > exp.length ? ` and ${soon.length - exp.length} due in the next 60 days` : '') : `⏰ ${soon.length} item${soon.length === 1 ? '' : 's'} due in the next 60 days`) +
+                ': ' + soon.map(x => KIND[x.kind] + (x.label ? ' (' + x.label + ')' : '')).join(', ');
+        }
+        function openDoc(id) {
+            const f = $('df').elements; $('df').reset(); $('df-err').classList.add('hidden');
+            editingDoc = id ? docs.find(x => x.id === id) : null;
+            $('df-title').textContent = editingDoc ? 'Edit expiry date' : 'Add expiry date';
+            $('df-del').classList.toggle('hidden', !editingDoc);
+            if (editingDoc) { f.kind.value = editingDoc.kind; f.label.value = editingDoc.label; f.expires_on.value = editingDoc.expires_on || ''; f.notes.value = editingDoc.notes; }
+            $('dmodal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+        }
+        function closeDoc() { $('dmodal').classList.add('hidden'); document.body.style.overflow = ''; editingDoc = null; }
+        $('dmodal').addEventListener('click', e => { if (e.target === $('dmodal').firstElementChild) closeDoc(); });
+        $('df').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = $('df').elements;
+            const row = { kind: f.kind.value, label: f.label.value.trim(), expires_on: f.expires_on.value || null, notes: f.notes.value.trim() };
+            const { error } = editingDoc ? await sb.from('pilot_documents').update(row).eq('id', editingDoc.id) : await sb.from('pilot_documents').insert(row);
+            if (error) { $('df-err').textContent = 'Could not save: ' + error.message; return $('df-err').classList.remove('hidden'); }
+            closeDoc(); msg('Saved.'); await loadDocs();
+        });
+        async function delDoc() {
+            if (!editingDoc || !confirm('Delete this item?')) return;
+            const { error } = await sb.from('pilot_documents').delete().eq('id', editingDoc.id);
+            if (error) return msg('Could not delete: ' + error.message, false);
+            closeDoc(); msg('Deleted.'); await loadDocs();
+        }
+
+        // ---------- Export ----------
+        function exportCsv() {
+            const list = filtered().slice().reverse();
+            if (!list.length) return msg('There are no flights to download yet.', false);
+            const head = ['Date', 'From', 'Off-block', 'To', 'On-block', 'Aircraft type', 'Registration', 'Single/Multi-engine', 'Multi-pilot', 'Turbine', 'Total time',
+                          'Name of PIC', 'Landings day', 'Landings night', 'Night', 'IFR', 'PIC', 'Co-pilot', 'Dual', 'Instructor', 'Remarks'];
+            const cell = v => { v = String(v ?? ''); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+            const t = m => m ? hm(m) : '';
+            const lines = [head, ...list.map(f => [f.flight_date, f.dep, f.off_block, f.arr, f.on_block, f.ac_type, f.ac_reg, f.multi_engine ? 'ME' : 'SE', f.multi_pilot ? 'Yes' : '', f.turbine ? 'Yes' : '',
+                hm(f.total_min), f.pic_name, f.landings_day, f.landings_night, t(f.night_min), t(f.ifr_min),
+                f.role === 'pic' ? hm(f.total_min) : '', f.role === 'copilot' ? hm(f.total_min) : '', f.role === 'dual' ? hm(f.total_min) : '', f.role === 'instructor' ? hm(f.total_min) : '', f.remarks])];
+            const blob = new Blob(['\ufeff' + lines.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'logbook-' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+
+        async function signOut() { await sb.auth.signOut(); location.href = '/'; }
+        init();
+    </script>
+</body>
+</html>
