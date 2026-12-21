@@ -39,7 +39,7 @@
         table.lb th{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:700;text-align:left;padding:.55rem .6rem;white-space:nowrap;background:#f8fafc}
         table.lb td{font-size:.82rem;padding:.55rem .6rem;border-top:1px solid #f1f5f9;white-space:nowrap}
         table.lb tr.sum td{font-weight:800;background:#f8fafc;color:#0f294a}
-        .num{text-align:right;font-variant-numeric:tabular-nums}
+        .num,table.lb th.num{text-align:right;font-variant-numeric:tabular-nums}
         #printbook{display:none}
         .pb-page{page-break-after:always;break-after:page}
         .pb-page:last-child{page-break-after:auto;break-after:auto}
@@ -116,6 +116,21 @@
             <div id="due" class="hidden mb-4 rounded-xl p-3.5 text-sm font-semibold noprint"></div>
             <div id="totals" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4"></div>
             <div id="recency" class="mb-6 rounded-xl border p-3.5 text-sm noprint"></div>
+
+            <div id="bytype-box" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 noprint">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-navy-900">Totals by aircraft</h2>
+                        <p id="bytype-sub" class="text-xs text-slate-500"></p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="lb w-full">
+                        <thead><tr><th>Aircraft</th><th class="num">Flights</th><th class="num">Total</th><th class="num">PIC</th><th class="num">Co-pilot</th><th class="num">Dual</th><th class="num">Night</th><th class="num">IFR</th><th class="num">Landings</th><th>Last flown</th></tr></thead>
+                        <tbody id="bytype"></tbody>
+                    </table>
+                </div>
+            </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-8 noprint">
                 <div class="flex items-center justify-between gap-3 mb-3">
@@ -350,6 +365,31 @@
                 (ok ? 'You have the 3 take-offs and landings usually needed to carry passengers.' : 'Most rules ask for 3 take-offs and landings in 90 days to carry passengers. Check your authority’s exact rules.');
         }
 
+        // ---------- Totals by aircraft type ----------
+        function renderTypes() {
+            const y = $('f-year').value || 'all';
+            const list = flights.filter(f => y === 'all' || f.flight_date.startsWith(y));
+            const groups = new Map();
+            for (const f of list) {
+                const raw = (f.ac_type || '').trim().replace(/\s+/g, ' ');
+                const key = raw.toUpperCase() || '—';
+                if (!groups.has(key)) groups.set(key, { name: raw || '(no type)', list: [] });
+                groups.get(key).list.push(f);
+            }
+            $('bytype-box').classList.toggle('hidden', groups.size === 0);
+            if (!groups.size) return;
+            const d = iso => { const [yy, m, dd] = iso.split('-'); return `${dd}/${m}/${yy}`; };
+            const rows = [...groups.values()].map(g => ({ g, s: sums(g.list), last: g.list.reduce((a, f) => f.flight_date > a ? f.flight_date : a, '') }))
+                .sort((a, b) => b.s.total - a.s.total);
+            const z = v => v ? hm(v) : '<span class="text-slate-300">–</span>';
+            $('bytype').innerHTML = rows.map(({ g, s, last }) => `<tr>
+                    <td class="font-semibold text-navy-900">${esc(g.name)}</td><td class="num">${s.n}</td><td class="num font-bold">${hm(s.total)}</td>
+                    <td class="num">${z(s.pic)}</td><td class="num">${z(s.copilot)}</td><td class="num">${z(s.dual)}</td>
+                    <td class="num">${z(s.night)}</td><td class="num">${z(s.ifr)}</td><td class="num">${s.ld + s.ln}</td>
+                    <td class="text-slate-500">${last ? d(last) : ''}</td></tr>`).join('');
+            $('bytype-sub').textContent = (y === 'all' ? 'All years' : 'Year ' + y) + ' · ' + rows.length + ' type' + (rows.length === 1 ? '' : 's');
+        }
+
         // ---------- Table ----------
         function filtered() {
             const y = $('f-year').value, q = $('f-q').value.trim().toLowerCase();
@@ -358,6 +398,7 @@
         }
         function render() {
             renderTotals();
+            renderTypes();
             const list = filtered();
             $('empty').classList.toggle('hidden', flights.length > 0);
             const d = iso => { const [y, m, dd] = iso.split('-'); return `${dd}/${m}/${y}`; };
