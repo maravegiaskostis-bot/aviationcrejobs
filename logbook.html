@@ -196,17 +196,26 @@
                     <h2 id="ff-title" class="text-lg font-extrabold text-navy-900">Add flight</h2>
                     <button type="button" onclick="closeForm()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Close">×</button>
                 </div>
+                <div id="entry" class="seg flex gap-1 bg-slate-100 p-1 rounded-xl mb-4">
+                    <button type="button" data-v="flight">✈ Flight</button>
+                    <button type="button" data-v="sim">🖥 FSTD session (simulator)</button>
+                </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div class="col-span-2 sm:col-span-1"><label class="lbl">Date *</label><input name="flight_date" type="date" required class="inp"></div>
-                    <div><label class="lbl">Aircraft type *</label><input name="ac_type" required class="inp" list="types" placeholder="A320"></div>
-                    <div><label class="lbl">Registration</label><input name="ac_reg" class="inp" placeholder="SX-ABC" style="text-transform:uppercase"></div>
-                    <div class="hidden sm:block"></div>
-                    <div><label class="lbl">From</label><input name="dep" class="inp" placeholder="LGAV" style="text-transform:uppercase"></div>
-                    <div><label class="lbl">Off-block (UTC)</label><input name="off_block" class="inp" placeholder="08:30" inputmode="numeric"></div>
-                    <div><label class="lbl">To</label><input name="arr" class="inp" placeholder="LGTS" style="text-transform:uppercase"></div>
-                    <div><label class="lbl">On-block (UTC)</label><input name="on_block" class="inp" placeholder="09:25" inputmode="numeric"></div>
+                    <div data-fo><label class="lbl">Aircraft type *</label><input name="ac_type" required class="inp" list="types" placeholder="A320"></div>
+                    <div data-fo><label class="lbl">Registration</label><input name="ac_reg" class="inp" placeholder="SX-ABC" style="text-transform:uppercase"></div>
+                    <div data-fo class="hidden sm:block"></div>
+                    <div data-fo><label class="lbl">From</label><input name="dep" class="inp" placeholder="LGAV" style="text-transform:uppercase"></div>
+                    <div data-fo><label class="lbl">Off-block (UTC)</label><input name="off_block" class="inp" placeholder="08:30" inputmode="numeric"></div>
+                    <div data-fo><label class="lbl">To</label><input name="arr" class="inp" placeholder="LGTS" style="text-transform:uppercase"></div>
+                    <div data-fo><label class="lbl">On-block (UTC)</label><input name="on_block" class="inp" placeholder="09:25" inputmode="numeric"></div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+                <div data-so class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+                    <div class="col-span-2"><label class="lbl">FSTD type *</label><input name="fstd_type" class="inp" placeholder="e.g. A320 FFS, B737 FNPT II"></div>
+                    <div><label class="lbl">Session time *</label><input name="fstd_time" class="inp font-bold" placeholder="4:00"></div>
+                    <p class="col-span-2 sm:col-span-4 text-xs text-slate-500">Logged in column 12 (FSTD session). It is not added to your flight time. Put the exercise, e.g. LPC/OPC or type rating, in Remarks.</p>
+                </div>
+                <div data-fo class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
                     <div><label class="lbl">Total time *</label><input name="total" required class="inp font-bold" placeholder="0:55"></div>
                     <div class="col-span-2 sm:col-span-3">
                         <label class="lbl">Your role</label>
@@ -218,19 +227,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm">
+                <div data-fo class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm">
                     <label class="flex items-center gap-2"><input type="checkbox" name="multi_engine"> Multi-engine</label>
                     <label class="flex items-center gap-2"><input type="checkbox" name="turbine"> Turbine</label>
                     <label class="flex items-center gap-2"><input type="checkbox" name="multi_pilot"> Multi-pilot</label>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                <div data-fo class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
                     <div><label class="lbl">Night <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('night')">= total</button></label><input name="night" class="inp" placeholder="0:00"></div>
                     <div><label class="lbl">IFR <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('ifr')">= total</button></label><input name="ifr" class="inp" placeholder="0:00"></div>
                     <div><label class="lbl">Landings day</label><input name="landings_day" type="number" min="0" max="100000" class="inp" value="1"></div>
                     <div><label class="lbl">Landings night</label><input name="landings_night" type="number" min="0" max="100000" class="inp" value="0"></div>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3 mt-3">
-                    <div><label class="lbl">Name of PIC (if not you)</label><input name="pic_name" class="inp"></div>
+                    <div data-fo><label class="lbl">Name of PIC (if not you)</label><input name="pic_name" class="inp"></div>
                     <div><label class="lbl">Remarks</label><input name="remarks" class="inp" placeholder="e.g. Line training, LPC, brought forward"></div>
                 </div>
                 <p id="ff-err" class="hidden mt-4 text-sm font-semibold text-rose-700"></p>
@@ -280,7 +289,8 @@
         const $ = id => document.getElementById(id);
         const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         const ROLES = { pic: 'PIC', copilot: 'Co-pilot', dual: 'Dual', instructor: 'Instructor' };
-        let flights = [], editing = null, role = 'pic', me = null;
+        let flights = [], editing = null, role = 'pic', me = null, entry = 'flight';
+        const isSim = f => !f.total_min && f.fstd_min > 0;
 
         function show(v) { ['setup','login','book'].forEach(x => $('view-' + x).classList.toggle('hidden', x !== v)); }
         function msg(text, ok = true) {
@@ -343,8 +353,9 @@
 
         // ---------- Totals ----------
         function sums(list) {
-            const s = { total: 0, pic: 0, copilot: 0, dual: 0, instructor: 0, me: 0, turbine: 0, mp: 0, night: 0, ifr: 0, ld: 0, ln: 0, n: list.length };
+            const s = { total: 0, pic: 0, copilot: 0, dual: 0, instructor: 0, me: 0, turbine: 0, mp: 0, night: 0, ifr: 0, ld: 0, ln: 0, fstd: 0, sims: 0, n: 0 };
             for (const f of list) {
+                s.fstd += f.fstd_min || 0; if (isSim(f)) { s.sims++; continue; } s.n++;
                 s.total += f.total_min; s[f.role] += f.total_min;
                 if (f.multi_engine) s.me += f.total_min;
                 if (f.turbine) s.turbine += f.total_min;
@@ -356,7 +367,7 @@
         function renderTotals() {
             const s = sums(flights);
             const cards = [['Total time', hm(s.total)], ['PIC', hm(s.pic)], ['Co-pilot', hm(s.copilot)], ['Multi-engine', hm(s.me)], ['Turbine', hm(s.turbine)], ['Multi-pilot', hm(s.mp)],
-                           ['Night', hm(s.night)], ['IFR', hm(s.ifr)], ['Dual received', hm(s.dual)], ['Instructor', hm(s.instructor)], ['Landings', s.ld + s.ln], ['Flights', s.n]];
+                           ['Night', hm(s.night)], ['IFR', hm(s.ifr)], ['Dual received', hm(s.dual)], ['Instructor', hm(s.instructor)], ['Landings', s.ld + s.ln], ['Flights', s.n], ['FSTD (simulator)', hm(s.fstd)]];
             $('totals').innerHTML = cards.map(([l, v], i) => `<div class="tot${i === 0 ? ' ring-2 ring-sky-200' : ''}"><span>${l}</span><b>${v}</b></div>`).join('');
             const since = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
             const recent = flights.filter(f => f.flight_date >= since);
@@ -372,7 +383,7 @@
         // ---------- Totals by aircraft type ----------
         function renderTypes() {
             const y = $('f-year').value || 'all';
-            const list = flights.filter(f => y === 'all' || f.flight_date.startsWith(y));
+            const list = flights.filter(f => !isSim(f) && (y === 'all' || f.flight_date.startsWith(y)));
             const groups = new Map();
             for (const f of list) {
                 const raw = (f.ac_type || '').trim().replace(/\s+/g, ' ');
@@ -456,6 +467,8 @@
             f.landings_night.value = editing ? editing.landings_night : 0;
             for (const k of ['multi_engine', 'turbine', 'multi_pilot']) f[k].checked = !!src[k];
             setRole(src.role || 'pic');
+            f.fstd_type.value = editing ? (editing.fstd_type || '') : ''; f.fstd_time.value = editing && editing.fstd_min ? hm(editing.fstd_min) : '';
+            setEntry(editing && isSim(editing) ? 'sim' : 'flight');
             fillSuggestions();
             $('modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
@@ -480,6 +493,16 @@
             if (prev.ac_type) f.ac_type.value = prev.ac_type;
             for (const k of ['multi_engine', 'turbine', 'multi_pilot']) f[k].checked = !!prev[k];
         });
+        function setEntry(v) {
+            entry = v;
+            document.querySelectorAll('#entry button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+            document.querySelectorAll('#ff [data-fo]').forEach(el => el.classList.toggle('hidden', v === 'sim'));
+            document.querySelectorAll('#ff [data-so]').forEach(el => el.classList.toggle('hidden', v !== 'sim'));
+            const f = F(); f.ac_type.required = f.total.required = v !== 'sim';
+            $('ff-title').textContent = (editing ? 'Edit ' : 'Add ') + (v === 'sim' ? 'FSTD session' : 'flight');
+            $('ff-save').textContent = v === 'sim' ? 'Save session' : 'Save flight';
+        }
+        document.querySelectorAll('#entry button').forEach(b => b.addEventListener('click', () => setEntry(b.dataset.v)));
         function closeForm() { $('modal').classList.add('hidden'); document.body.style.overflow = ''; editing = null; }
         $('modal').addEventListener('click', e => { if (e.target === $('modal').firstElementChild) closeForm(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeForm(); if (!$('dmodal').classList.contains('hidden')) closeDoc(); if (!$('imodal').classList.contains('hidden')) closeImport(); } });
@@ -487,6 +510,19 @@
         $('ff').addEventListener('submit', async e => {
             e.preventDefault();
             const f = F(), err = t => { $('ff-err').textContent = t; $('ff-err').classList.remove('hidden'); };
+            if (entry === 'sim') {
+                const t = parseDur(f.fstd_time.value);
+                if (!f.fstd_type.value.trim()) return err('Enter the FSTD type, for example A320 FFS.');
+                if (!(t > 0)) return err('Enter the session time, for example 4:00.');
+                const simRow = { flight_date: f.flight_date.value, ac_type: '', ac_reg: '', dep: '', arr: '', off_block: '', on_block: '', total_min: 0, role: 'pic',
+                    multi_engine: false, turbine: false, multi_pilot: false, night_min: 0, ifr_min: 0, landings_day: 0, landings_night: 0, pic_name: '',
+                    remarks: f.remarks.value.trim(), fstd_type: f.fstd_type.value.trim().slice(0, 60), fstd_min: t, updated_at: new Date().toISOString() };
+                $('ff-save').disabled = true;
+                const { error } = editing ? await sb.from('logbook_flights').update(simRow).eq('id', editing.id) : await sb.from('logbook_flights').insert(simRow);
+                $('ff-save').disabled = false;
+                if (error) return err(/fstd/.test(error.message) ? 'FSTD sessions need a quick database update first (supabase-setup-9.sql).' : 'Could not save: ' + error.message);
+                closeForm(); msg('Saved.'); return load();
+            }
             const total = parseDur(f.total.value), night = parseDur(f.night.value), ifr = parseDur(f.ifr.value);
             if (!(total > 0)) return err('Enter the total time, for example 1:25 or 1.4.');
             if (isNaN(night) || isNaN(ifr)) return err('Night and IFR times must look like 0:45 or 0.75.');
@@ -598,7 +634,7 @@
                 const d = iso => { const [y, m, dd] = iso.split('-'); return `${m}/${dd}/${y.slice(2)}`; };
                 return { title: 'Pilot Logbook (FAA, 14 CFR 61.51)', time: dec, cols: [
                     ['', 'Date', f => d(f.flight_date), null, 7],
-                    ['Aircraft', 'Make & model', f => f.ac_type, null, 9, 'l'],
+                    ['Aircraft', 'Make & model', f => isSim(f) ? f.fstd_type : f.ac_type, null, 9, 'l'],
                     ['Aircraft', 'Ident', f => f.ac_reg, null, 8],
                     ['Route of flight', 'From', f => f.dep, null, 6],
                     ['Route of flight', 'To', f => f.arr, null, 6],
@@ -612,6 +648,7 @@
                     ['Type of piloting time', 'PIC', f => f.role === 'pic' ? f.total_min : 0, 't', 6],
                     ['Type of piloting time', 'SIC', f => f.role === 'copilot' ? f.total_min : 0, 't', 6],
                     ['Type of piloting time', 'Flight instructor', f => f.role === 'instructor' ? f.total_min : 0, 't', 6],
+                    ['', 'Flight simulator / FTD', f => f.fstd_min || 0, 't', 6],
                     ['', 'Total duration of flight', f => f.total_min, 't', 7],
                     ['', 'Remarks', f => [f.pic_name ? 'PIC: ' + f.pic_name : '', f.remarks].filter(Boolean).join(' · '), null, 14, 'l']
                 ]};
@@ -629,7 +666,7 @@
                 ['5 Single-pilot time', 'ME', f => sp(f) && f.multi_engine ? f.total_min : 0, 't', 5],
                 ['6', 'Multi-pilot time', f => f.multi_pilot ? f.total_min : 0, 't', 5.5],
                 ['7', 'Total time of flight', f => f.total_min, 't', 5.5],
-                ['8', 'Name of PIC', f => f.role === 'pic' ? 'SELF' : f.pic_name, null, 8, 'l'],
+                ['8', 'Name of PIC', f => isSim(f) ? '' : f.role === 'pic' ? 'SELF' : f.pic_name, null, 8, 'l'],
                 ['9 Landings', 'Day', f => f.landings_day || '', 'n', 3.5],
                 ['9 Landings', 'Night', f => f.landings_night || '', 'n', 3.5],
                 ['10 Operational condition time', 'Night', f => f.night_min, 't', 5],
@@ -638,6 +675,8 @@
                 ['11 Pilot function time', 'Co-pilot', f => f.role === 'copilot' ? f.total_min : 0, 't', 5],
                 ['11 Pilot function time', 'Dual', f => f.role === 'dual' ? f.total_min : 0, 't', 5],
                 ['11 Pilot function time', 'Instructor', f => f.role === 'instructor' ? f.total_min : 0, 't', 6],
+                ['12 FSTD session', 'Type', f => f.fstd_type || '', null, 6],
+                ['12 FSTD session', 'Total time of session', f => f.fstd_min || 0, 't', 5.5],
                 ['13', 'Remarks and endorsements', f => f.remarks, null, 12, 'l']
             ]};
         }
@@ -714,6 +753,8 @@
             ld: ['landingsday', 'day', 'daylandings', 'dayldg', 'ldgday', 'daylanding'],
             ln: ['landingsnight', 'nightlandings', 'nightldg', 'ldgnight', 'nightlanding'],
             pic_name: ['nameofpic', 'picname', 'captain', 'commander'],
+            fstd_type: ['fstdsessiontype', 'fstdtype', 'simulatortype', 'simtype', 'typeoffstd', 'fstd', 'syntheticdevicetype'],
+            fstd_time: ['fstdsessiontotaltimeofsession', 'totaltimeofsession', 'fstdtime', 'fstdsessiontime', 'simulatortime', 'simtime', 'flightsimulatorftd', 'flightsimulator', 'simulator'],
             remarks: ['remarksandendorsements', 'remarks', 'notes', 'comments', 'remark']
         };
         const norm = h => String(h || '').toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]/g, '');
@@ -801,6 +842,7 @@
             if (field === 'dep' || field === 'off_block') return /depart|from|route/.test(g);
             if (field === 'arr' || field === 'on_block') return /arriv|to|route/.test(g);
             if (field === 'date') return !/landing/.test(g);
+            if (field === 'ac_type' || field === 'total') return !/fstd|simulat|synthetic/.test(g);
             return true;
         }
         function guessDayFirst(vals) {
@@ -845,6 +887,10 @@
             const date = toDate(g('date'), dmy);
             const se = toMin(g('se')), meT = toMin(g('me')), mp = toMin(g('mp'));
             let total = toMin(g('total')) || se + meT + mp;
+            const fstd = toMin(g('fstd_time'));
+            if (!total && fstd > 0 && date) return { ok: true, row: { flight_date: date, ac_type: '', ac_reg: '', dep: '', arr: '', off_block: '', on_block: '', total_min: 0, role: 'pic',
+                multi_engine: false, turbine: false, multi_pilot: false, night_min: 0, ifr_min: 0, landings_day: 0, landings_night: 0, pic_name: '',
+                remarks: String(g('remarks') || '').trim().slice(0, 300), fstd_type: String(g('fstd_type') || g('ac_type') || '').trim().slice(0, 60), fstd_min: fstd } };
             if (!date && !total) return null;
             if (!date) return { ok: false, why: 'no date' };
             if (!total) return { ok: false, why: 'no time' };

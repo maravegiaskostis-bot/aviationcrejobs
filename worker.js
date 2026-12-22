@@ -109,9 +109,9 @@ async function sendReminders(env) {
 // ---------------------------------------------------------------------------------------------
 const SCAN_LIMIT_PER_DAY = 20;
 const SCAN_FIELDS = ['date', 'dep', 'off_block', 'arr', 'on_block', 'ac_type', 'ac_reg', 'se', 'me', 'multi_pilot', 'total', 'pic_name',
-  'landings_day', 'landings_night', 'night', 'ifr', 'pic', 'copilot', 'dual', 'instructor', 'remarks'];
+  'landings_day', 'landings_night', 'night', 'ifr', 'pic', 'copilot', 'dual', 'instructor', 'fstd_type', 'fstd_time', 'remarks'];
 const SCAN_HEADER = ['Date', 'From', 'Off-block', 'To', 'On-block', 'Aircraft type', 'Registration', 'SE', 'ME', 'Multi-pilot time', 'Total time',
-  'Name of PIC', 'Landings day', 'Landings night', 'Night', 'IFR', 'PIC', 'Co-pilot', 'Dual', 'Instructor', 'Remarks'];
+  'Name of PIC', 'Landings day', 'Landings night', 'Night', 'IFR', 'PIC', 'Co-pilot', 'Dual', 'Instructor', 'FSTD type', 'FSTD time', 'Remarks'];
 const SCAN_PROMPT = `This is a photo of a page from a pilot's flight logbook (usually EASA or FAA layout, printed or handwritten).
 Read every flight line on the page and return ONLY a JSON object, no other text:
 {"flights":[{${SCAN_FIELDS.map(f => '"' + f + '":""').join(',')}}],"notes":""}
@@ -121,6 +121,7 @@ Rules:
 - All times as h:mm (e.g. "1:35"). FAA decimal hours like 1.6 become "1:36". Clock times (off/on block) as HH:MM.
 - "pic","copilot","dual","instructor" are pilot-function times; "se"/"me" single-pilot single/multi-engine time; "multi_pilot" multi-pilot time.
 - "landings_day","landings_night" as whole numbers.
+- A simulator (FSTD) session line (column 12 in EASA logbooks): put the device type in "fstd_type" (e.g. "A320 FFS") and the session time in "fstd_time", and leave the flight time columns empty.
 - "pic_name": the name written in the PIC column ("SELF" if written).
 - If a value cannot be read with confidence, use "" for it. Never invent values.
 - "notes": one short sentence about anything unclear (or "").`;
