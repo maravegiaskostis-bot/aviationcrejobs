@@ -103,7 +103,7 @@
                     <button onclick="$('scanfile').click()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">📷 Scan paper pages (AI)</button>
                     <input id="scanfile" type="file" accept="image/*" multiple class="hidden" onchange="scanPages([...this.files]); this.value=''">
                     <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl pl-3 pr-1 text-sm font-semibold text-slate-600">Format
-                        <select id="fmt" class="bg-transparent font-bold text-navy-900 py-2.5 pr-1 focus:outline-none" onchange="saveFmt()">
+                        <select id="fmt" class="bg-transparent font-bold text-navy-900 py-2.5 pr-1 focus:outline-none" onchange="saveFmt(); render()">
                             <option value="easa">EASA</option>
                             <option value="faa">FAA</option>
                         </select>
@@ -151,10 +151,7 @@
             <p id="period" class="hidden print:block text-sm font-semibold mb-2"></p>
             <div class="tablewrap bg-white rounded-2xl border border-slate-200 overflow-x-auto">
                 <table class="lb w-full">
-                    <thead><tr>
-                        <th>Date</th><th>From</th><th>Off</th><th>To</th><th>On</th><th>Aircraft</th><th>Reg</th>
-                        <th class="num">Total</th><th>Role</th><th class="num">Night</th><th class="num">IFR</th><th class="num">Ldg D/N</th><th>Remarks</th><th class="noprint"></th>
-                    </tr></thead>
+                    <thead id="fhead"></thead>
                     <tbody id="rows"></tbody>
                 </table>
                 <div id="empty" class="hidden p-10 text-center">
@@ -165,6 +162,13 @@
             </div>
             <p class="text-xs text-slate-400 mt-3 noprint">Times are hours:minutes. Your flights are private: only you can see them. This logbook is a personal record and does not replace any logbook your authority or operator requires.</p>
         </section>
+        <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 noprint">
+            <div>
+                <h2 class="font-bold text-navy-900">Questions or ideas about the logbook?</h2>
+                <p class="text-sm text-slate-500">Something not working, a column you'd like, or help moving your old logbook? Send us a message.</p>
+            </div>
+            <button onclick="openContact()" class="shrink-0 bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl">✉ Contact us</button>
+        </div>
     </main>
 
     <div id="imodal" class="hidden fixed inset-0 z-50 bg-slate-900/50 overflow-y-auto">
@@ -401,23 +405,23 @@
             renderTypes();
             const list = filtered();
             $('empty').classList.toggle('hidden', flights.length > 0);
-            const d = iso => { const [y, m, dd] = iso.split('-'); return `${dd}/${m}/${y}`; };
-            $('rows').innerHTML = list.map(f => `
-                <tr class="hover:bg-sky-50/40">
-                    <td class="font-semibold text-navy-900">${d(f.flight_date)}</td>
-                    <td>${esc(f.dep)}</td><td class="text-slate-500">${esc(f.off_block)}</td>
-                    <td>${esc(f.arr)}</td><td class="text-slate-500">${esc(f.on_block)}</td>
-                    <td>${esc(f.ac_type)}${f.multi_engine ? ' <span class="text-[10px] font-bold text-slate-500">ME</span>' : ''}</td><td>${esc(f.ac_reg)}</td>
-                    <td class="num font-bold">${hm(f.total_min)}</td><td>${ROLES[f.role]}</td>
-                    <td class="num">${f.night_min ? hm(f.night_min) : ''}</td><td class="num">${f.ifr_min ? hm(f.ifr_min) : ''}</td>
-                    <td class="num">${f.landings_day}/${f.landings_night}</td>
-                    <td class="text-slate-500 max-w-[14rem] truncate">${esc(f.remarks)}</td>
-                    <td class="noprint"><button onclick="openForm('${f.id}')" class="text-sky-700 font-semibold hover:underline">Edit</button></td>
-                </tr>`).join('');
+            // Same columns, in the same order, as the logbook format chosen above (EASA AMC1 FCL.050 or FAA)
+            const L = columns($('fmt').value), cols = L.cols;
+            const grouped = c => c[0] && !/^\d+$/.test(c[0]);
+            const groups = []; cols.forEach(c => { const g = groups[groups.length - 1]; if (g && grouped(c) && g.name === c[0]) g.n++; else groups.push({ name: c[0], n: 1, single: !grouped(c), col: c }); });
+            const lab = t => esc(t).replace(/^(\d+) /, '<span class="text-slate-400">$1</span> ');
+            $('fhead').innerHTML = '<tr>' + groups.map(g => g.single
+                    ? `<th rowspan="2"${g.col[3] ? ' class="num"' : ''}>${/^\d+$/.test(g.name) ? `<span class="text-slate-400">${g.name}</span> ` : ''}${esc(g.col[1])}</th>`
+                    : `<th colspan="${g.n}" class="text-center border-b border-slate-200">${lab(g.name)}</th>`).join('') + '<th rowspan="2" class="noprint"></th></tr><tr>' +
+                cols.filter(grouped).map(c => `<th${c[3] ? ' class="num"' : ''}>${esc(c[1])}</th>`).join('') + '</tr>';
+            const show = (c, f) => { const v = c[2](f); if (c[3] === 't') return v ? L.time(v) : ''; if (c[3] === 'n') return v || ''; return esc(v || ''); };
+            $('rows').innerHTML = list.map(f => '<tr class="hover:bg-sky-50/40">' + cols.map((c, i) =>
+                    `<td class="${c[3] ? 'num' : ''}${i === 0 ? ' font-semibold text-navy-900 whitespace-nowrap' : ''}${c[1] === 'Total time of flight' || c[1] === 'Total duration of flight' ? ' font-bold' : ''}${c[5] === 'l' && /Remarks/.test(c[1]) ? ' text-slate-500 max-w-[14rem] truncate' : ''}">${show(c, f)}</td>`).join('') +
+                    `<td class="noprint"><button onclick="openForm('${f.id}')" class="text-sky-700 font-semibold hover:underline">Edit</button></td></tr>`).join('');
             if (list.length) {
-                const s = sums(list);
-                $('rows').insertAdjacentHTML('beforeend', `<tr class="sum"><td colspan="7">${list.length === flights.length ? 'Total' : 'Total shown'} (${list.length} flight${list.length === 1 ? '' : 's'})</td>
-                    <td class="num">${hm(s.total)}</td><td></td><td class="num">${hm(s.night)}</td><td class="num">${hm(s.ifr)}</td><td class="num">${s.ld}/${s.ln}</td><td colspan="2"></td></tr>`);
+                const first = cols.findIndex(c => c[3]);
+                $('rows').insertAdjacentHTML('beforeend', `<tr class="sum"><td colspan="${first}">${list.length === flights.length ? 'Total' : 'Total shown'} (${list.length} flight${list.length === 1 ? '' : 's'})</td>` +
+                    cols.slice(first).map(c => c[3] === 't' ? `<td class="num">${L.time(list.reduce((a, f) => a + c[2](f), 0))}</td>` : c[3] === 'n' ? `<td class="num">${list.reduce((a, f) => a + (+c[2](f) || 0), 0)}</td>` : '<td></td>').join('') + '<td class="noprint"></td></tr>');
             }
             const y = $('f-year').value;
             $('period').textContent = 'Pilot: ' + (me ? me.email : '') + (y === 'all' ? '' : ' · Year ' + y);
@@ -896,5 +900,46 @@
 if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { const l = document.querySelector('header a[href="/"]'); if (l) l.href = '/logbook.html'; }
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/logbook-sw.js', { scope: '/logbook.html' }).catch(() => {}));
 </script>
+    <div id="cmodal" class="hidden fixed inset-0 z-50 bg-slate-900/50 overflow-y-auto noprint" onclick="if (event.target === this) closeContact()">
+        <div class="bg-white rounded-2xl max-w-lg mx-auto my-10 p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold text-navy-900">Contact us</h2>
+                <button onclick="closeContact()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Close">&times;</button>
+            </div>
+            <div id="c-done" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-4 text-sm font-medium">Thank you, your message has been sent. We'll reply to your email.</div>
+            <form id="cform" class="space-y-3" onsubmit="sendContact(event)">
+                <input type="hidden" name="access_key" value="27a6d8ca-aa38-4001-9fa4-3c859173f575">
+                <input type="hidden" name="subject" value="Logbook message">
+                <input type="hidden" name="from_name" value="Aviation Crew Jobs – Logbook">
+                <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+                <div><label class="block text-sm font-semibold text-slate-700 mb-1">Name</label><input name="name" class="inp"></div>
+                <div><label class="block text-sm font-semibold text-slate-700 mb-1">Email *</label><input id="c-email" name="email" type="email" required class="inp"></div>
+                <div><label class="block text-sm font-semibold text-slate-700 mb-1">Message *</label><textarea name="message" rows="5" required class="inp"></textarea></div>
+                <p id="c-err" class="hidden text-sm text-red-600">Sorry, it didn't send. Please try again, or email info@aviationcrewjobs.com.</p>
+                <p class="text-xs text-slate-500">We use your details only to reply to you. Your logbook isn't sent.</p>
+                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl">Send message</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function openContact() {
+            $('cform').classList.remove('hidden'); $('c-done').classList.add('hidden'); $('c-err').classList.add('hidden');
+            if (typeof me !== 'undefined' && me && me.email && !$('c-email').value) $('c-email').value = me.email;
+            $('cmodal').classList.remove('hidden');
+        }
+        function closeContact() { $('cmodal').classList.add('hidden'); }
+        async function sendContact(e) {
+            e.preventDefault();
+            const form = e.target, btn = form.querySelector('[type="submit"]');
+            btn.disabled = true; btn.textContent = 'Sending…'; $('c-err').classList.add('hidden');
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message);
+                form.reset(); form.classList.add('hidden'); $('c-done').classList.remove('hidden');
+            } catch (err) { $('c-err').classList.remove('hidden'); }
+            finally { btn.disabled = false; btn.textContent = 'Send message'; }
+        }
+    </script>
 </body>
 </html>
