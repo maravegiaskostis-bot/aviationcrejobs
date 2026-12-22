@@ -39,6 +39,14 @@
         table.lb th{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:700;text-align:left;padding:.55rem .6rem;white-space:nowrap;background:#f8fafc}
         table.lb td{font-size:.82rem;padding:.55rem .6rem;border-top:1px solid #f1f5f9;white-space:nowrap}
         table.lb tr.sum td{font-weight:800;background:#f8fafc;color:#0f294a}
+        /* Flights list drawn with ruled lines, like a paper logbook page */
+        table.book{border-collapse:collapse}
+        table.book th,table.book td{border:1px solid #94a3b8}
+        table.book thead th{background:#e8eef6;color:#0f294a;text-align:center;vertical-align:middle;white-space:normal;line-height:1.15}
+        table.book thead tr:first-child th{border-top:2px solid #0f294a}
+        table.book tbody tr:nth-child(even):not(.sum) td{background:#fafcff}
+        table.book tr.sum td{border-top:2px solid #0f294a}
+        table.book td.noprint,table.book th.noprint{border-left:2px solid #94a3b8}
         .num,table.lb th.num{text-align:right;font-variant-numeric:tabular-nums}
         #printbook{display:none}
         .pb-page{page-break-after:always;break-after:page}
@@ -150,7 +158,7 @@
             </div>
             <p id="period" class="hidden print:block text-sm font-semibold mb-2"></p>
             <div class="tablewrap bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-                <table class="lb w-full">
+                <table class="lb book w-full">
                     <thead id="fhead"></thead>
                     <tbody id="rows"></tbody>
                 </table>
@@ -237,6 +245,9 @@
                     <div><label class="lbl">IFR <button type="button" class="text-sky-700 font-bold ml-1" onclick="same('ifr')">= total</button></label><input name="ifr" class="inp" placeholder="0:00"></div>
                     <div><label class="lbl">Landings day</label><input name="landings_day" type="number" min="0" max="100000" class="inp" value="1"></div>
                     <div><label class="lbl">Landings night</label><input name="landings_night" type="number" min="0" max="100000" class="inp" value="0"></div>
+                    <div><label class="lbl">Takeoffs day</label><input name="takeoffs_day" type="number" min="0" max="100000" class="inp" placeholder="= landings"></div>
+                    <div><label class="lbl">Takeoffs night</label><input name="takeoffs_night" type="number" min="0" max="100000" class="inp" placeholder="= landings"></div>
+                    <p class="col-span-2 self-center text-xs text-slate-500">Leave takeoffs empty if they match your landings.</p>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3 mt-3">
                     <div data-fo><label class="lbl">Name of PIC (if not you)</label><input name="pic_name" class="inp"></div>
@@ -366,7 +377,7 @@
         }
         function renderTotals() {
             const s = sums(flights);
-            const cards = [['Total time', hm(s.total)], ['PIC', hm(s.pic)], ['Co-pilot', hm(s.copilot)], ['Multi-engine', hm(s.me)], ['Turbine', hm(s.turbine)], ['Multi-pilot', hm(s.mp)],
+            const cards = [['Total time', hm(s.total)], ['PIC (incl. instructor)', hm(s.pic + s.instructor)], ['Co-pilot', hm(s.copilot)], ['Multi-engine', hm(s.me)], ['Turbine', hm(s.turbine)], ['Multi-pilot', hm(s.mp)],
                            ['Night', hm(s.night)], ['IFR', hm(s.ifr)], ['Dual received', hm(s.dual)], ['Instructor', hm(s.instructor)], ['Landings', s.ld + s.ln], ['Flights', s.n], ['FSTD (simulator)', hm(s.fstd)]];
             $('totals').innerHTML = cards.map(([l, v], i) => `<div class="tot${i === 0 ? ' ring-2 ring-sky-200' : ''}"><span>${l}</span><b>${v}</b></div>`).join('');
             const since = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
@@ -431,7 +442,7 @@
                     `<td class="noprint"><button onclick="openForm('${f.id}')" class="text-sky-700 font-semibold hover:underline">Edit</button></td></tr>`).join('');
             if (list.length) {
                 const first = cols.findIndex(c => c[3]);
-                $('rows').insertAdjacentHTML('beforeend', `<tr class="sum"><td colspan="${first}">${list.length === flights.length ? 'Total' : 'Total shown'} (${list.length} flight${list.length === 1 ? '' : 's'})</td>` +
+                $('rows').insertAdjacentHTML('beforeend', `<tr class="sum"><td colspan="${first}">${list.length === flights.length ? 'Total' : 'Total shown'} (${(n => n + ' flight' + (n === 1 ? '' : 's'))(list.filter(f => !isSim(f)).length)}${(k => k ? ', ' + k + ' FSTD' : '')(list.filter(isSim).length)})</td>` +
                     cols.slice(first).map(c => c[3] === 't' ? `<td class="num">${L.time(list.reduce((a, f) => a + c[2](f), 0))}</td>` : c[3] === 'n' ? `<td class="num">${list.reduce((a, f) => a + (+c[2](f) || 0), 0)}</td>` : '<td></td>').join('') + '<td class="noprint"></td></tr>');
             }
             const y = $('f-year').value;
@@ -465,6 +476,8 @@
             f.ifr.value = editing && editing.ifr_min ? hm(editing.ifr_min) : '';
             f.landings_day.value = editing ? editing.landings_day : 1;
             f.landings_night.value = editing ? editing.landings_night : 0;
+            f.takeoffs_day.value = editing && editing.takeoffs_day != null ? editing.takeoffs_day : '';
+            f.takeoffs_night.value = editing && editing.takeoffs_night != null ? editing.takeoffs_night : '';
             for (const k of ['multi_engine', 'turbine', 'multi_pilot']) f[k].checked = !!src[k];
             setRole(src.role || 'pic');
             f.fstd_type.value = editing ? (editing.fstd_type || '') : ''; f.fstd_time.value = editing && editing.fstd_min ? hm(editing.fstd_min) : '';
@@ -538,11 +551,14 @@
                 landings_night: Math.max(0, Math.min(100000, parseInt(f.landings_night.value || 0, 10))),
                 pic_name: f.pic_name.value.trim(), remarks: f.remarks.value.trim() || (total > 1440 ? 'Brought forward' : ''), updated_at: new Date().toISOString()
             };
+            const toN = v => v === '' ? null : Math.max(0, Math.min(100000, parseInt(v, 10) || 0));
+            const tod = toN(f.takeoffs_day.value.trim()), ton = toN(f.takeoffs_night.value.trim());
+            if (tod != null || ton != null || (editing && (editing.takeoffs_day != null || editing.takeoffs_night != null))) { row.takeoffs_day = tod; row.takeoffs_night = ton; }
             $('ff-save').disabled = true;
             const q = editing ? sb.from('logbook_flights').update(row).eq('id', editing.id) : sb.from('logbook_flights').insert(row);
             const { error } = await q;
             $('ff-save').disabled = false;
-            if (error) return err('Could not save: ' + error.message);
+            if (error) return err(/takeoffs/.test(error.message) ? 'Takeoffs need a quick database update first (supabase-setup-10.sql). Leave them empty for now.' : 'Could not save: ' + error.message);
             const wasEdit = !!editing;
             closeForm();
             msg(wasEdit ? 'Flight updated.' : 'Flight added.');
@@ -654,30 +670,33 @@
                 ]};
             }
             const d = iso => { const [y, m, dd] = iso.split('-'); return `${dd}/${m}/${y.slice(2)}`; };
-            return { title: 'Pilot Logbook (EASA, AMC1 FCL.050)', time: hmb, cols: [
-                ['1', 'Date', f => d(f.flight_date), null, 6],
-                ['2 Departure', 'Place', f => f.dep, null, 5],
-                ['2 Departure', 'Time', f => f.off_block, null, 4.5],
-                ['3 Arrival', 'Place', f => f.arr, null, 5],
-                ['3 Arrival', 'Time', f => f.on_block, null, 4.5],
-                ['4 Aircraft', 'Make, model, variant', f => f.ac_type, null, 8, 'l'],
+            return { title: 'Pilot Logbook (EASA, FCL.050)', time: hmb, cols: [
+                ['1', 'Date', f => isSim(f) ? '' : d(f.flight_date), null, 5.5],
+                ['2 Departure', 'Place', f => f.dep, null, 4.5],
+                ['2 Departure', 'Time', f => f.off_block, null, 4],
+                ['3 Arrival', 'Place', f => f.arr, null, 4.5],
+                ['3 Arrival', 'Time', f => f.on_block, null, 4],
+                ['4 Aircraft', 'Make, model, variant', f => f.ac_type, null, 7, 'l'],
                 ['4 Aircraft', 'Registration', f => f.ac_reg, null, 7],
-                ['5 Single-pilot time', 'SE', f => sp(f) && !f.multi_engine ? f.total_min : 0, 't', 5],
-                ['5 Single-pilot time', 'ME', f => sp(f) && f.multi_engine ? f.total_min : 0, 't', 5],
-                ['6', 'Multi-pilot time', f => f.multi_pilot ? f.total_min : 0, 't', 5.5],
-                ['7', 'Total time of flight', f => f.total_min, 't', 5.5],
-                ['8', 'Name of PIC', f => isSim(f) ? '' : f.role === 'pic' ? 'SELF' : f.pic_name, null, 8, 'l'],
-                ['9 Landings', 'Day', f => f.landings_day || '', 'n', 3.5],
-                ['9 Landings', 'Night', f => f.landings_night || '', 'n', 3.5],
-                ['10 Operational condition time', 'Night', f => f.night_min, 't', 5],
-                ['10 Operational condition time', 'IFR', f => f.ifr_min, 't', 5],
-                ['11 Pilot function time', 'PIC', f => f.role === 'pic' ? f.total_min : 0, 't', 5],
-                ['11 Pilot function time', 'Co-pilot', f => f.role === 'copilot' ? f.total_min : 0, 't', 5],
-                ['11 Pilot function time', 'Dual', f => f.role === 'dual' ? f.total_min : 0, 't', 5],
-                ['11 Pilot function time', 'Instructor', f => f.role === 'instructor' ? f.total_min : 0, 't', 6],
-                ['12 FSTD session', 'Type', f => f.fstd_type || '', null, 6],
-                ['12 FSTD session', 'Total time of session', f => f.fstd_min || 0, 't', 5.5],
-                ['13', 'Remarks and endorsements', f => f.remarks, null, 12, 'l']
+                ['5 Single-pilot / multi-pilot time', 'SE', f => sp(f) && !f.multi_engine ? f.total_min : 0, 't', 4.5],
+                ['5 Single-pilot / multi-pilot time', 'ME', f => sp(f) && f.multi_engine ? f.total_min : 0, 't', 4.5],
+                ['5 Single-pilot / multi-pilot time', 'Multi-pilot time', f => f.multi_pilot ? f.total_min : 0, 't', 5],
+                ['6', 'Total time of flight', f => f.total_min, 't', 5],
+                ['7', 'Name PIC', f => isSim(f) ? '' : f.role === 'pic' || f.role === 'instructor' ? 'SELF' : f.pic_name, null, 7, 'l'],
+                ['8 Takeoffs (T/O) & landings (Ldg)', 'T/O day', f => isSim(f) ? '' : (f.takeoffs_day ?? f.landings_day) || '', 'n', 3.3],
+                ['8 Takeoffs (T/O) & landings (Ldg)', 'T/O night', f => isSim(f) ? '' : (f.takeoffs_night ?? f.landings_night) || '', 'n', 3.3],
+                ['8 Takeoffs (T/O) & landings (Ldg)', 'Ldg day', f => f.landings_day || '', 'n', 3.3],
+                ['8 Takeoffs (T/O) & landings (Ldg)', 'Ldg night', f => f.landings_night || '', 'n', 3.3],
+                ['9 Operational condition time', 'Night', f => f.night_min, 't', 4.5],
+                ['9 Operational condition time', 'IFR', f => f.ifr_min, 't', 4.5],
+                ['10 Pilot function time', 'PIC', f => f.role === 'pic' || f.role === 'instructor' ? f.total_min : 0, 't', 4.5],
+                ['10 Pilot function time', 'Co-pilot', f => f.role === 'copilot' ? f.total_min : 0, 't', 4.5],
+                ['10 Pilot function time', 'Dual', f => f.role === 'dual' ? f.total_min : 0, 't', 4.5],
+                ['10 Pilot function time', 'Instructor', f => f.role === 'instructor' ? f.total_min : 0, 't', 5.5],
+                ['11 Synthetic training devices session', 'Date', f => isSim(f) ? d(f.flight_date) : '', null, 5],
+                ['11 Synthetic training devices session', 'Type', f => f.fstd_type || '', null, 7],
+                ['11 Synthetic training devices session', 'Total time of session', f => f.fstd_min || 0, 't', 5.5],
+                ['12', 'Remarks and endorsements', f => f.remarks, null, 11, 'l']
             ]};
         }
         const cellVal = (c, v, time) => c[3] === 't' ? time(v) : v;
@@ -750,11 +769,14 @@
             copilot: ['copilot', 'sic', 'copilottime', 'sictime', 'secondincommand'],
             dual: ['dual', 'dualreceived', 'dualtime'],
             instructor: ['instructor', 'flightinstructor', 'cfi', 'instructortime', 'fi'],
-            ld: ['landingsday', 'day', 'daylandings', 'dayldg', 'ldgday', 'daylanding'],
-            ln: ['landingsnight', 'nightlandings', 'nightldg', 'ldgnight', 'nightlanding'],
-            pic_name: ['nameofpic', 'picname', 'captain', 'commander'],
-            fstd_type: ['fstdsessiontype', 'fstdtype', 'simulatortype', 'simtype', 'typeoffstd', 'fstd', 'syntheticdevicetype'],
-            fstd_time: ['fstdsessiontotaltimeofsession', 'totaltimeofsession', 'fstdtime', 'fstdsessiontime', 'simulatortime', 'simtime', 'flightsimulatorftd', 'flightsimulator', 'simulator'],
+            ld: ['ldgday', 'landingsday', 'day', 'daylandings', 'dayldg', 'ldgday', 'daylanding'],
+            ln: ['ldgnight', 'landingsnight', 'nightlandings', 'nightldg', 'ldgnight', 'nightlanding'],
+            pic_name: ['nameofpic', 'namepic', 'picname', 'captain', 'commander'],
+            to_day: ['today', 'takeoffsday', 'takeoffday', 'daytakeoffs', 'todday', 'dayto'],
+            to_night: ['tonight', 'takeoffsnight', 'takeoffnight', 'nighttakeoffs', 'nightto'],
+            fstd_date: ['synthetictrainingdevicessessiondate', 'fstdsessiondate', 'fstddate', 'simdate', 'simulatordate'],
+            fstd_type: ['synthetictrainingdevicessessiontype', 'fstdsessiontype', 'fstdtype', 'simulatortype', 'simtype', 'typeoffstd', 'fstd', 'syntheticdevicetype'],
+            fstd_time: ['synthetictrainingdevicessessiontotaltimeofsession', 'fstdsessiontotaltimeofsession', 'totaltimeofsession', 'fstdtime', 'fstdsessiontime', 'simulatortime', 'simtime', 'flightsimulatorftd', 'flightsimulator', 'simulator'],
             remarks: ['remarksandendorsements', 'remarks', 'notes', 'comments', 'remark']
         };
         const norm = h => String(h || '').toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]/g, '');
@@ -841,7 +863,7 @@
             if (field === 'night' || field === 'ifr') return !/landing/.test(g);
             if (field === 'dep' || field === 'off_block') return /depart|from|route/.test(g);
             if (field === 'arr' || field === 'on_block') return /arriv|to|route/.test(g);
-            if (field === 'date') return !/landing/.test(g);
+            if (field === 'date') return !/landing|synthetic|fstd|simulat/.test(g);
             if (field === 'ac_type' || field === 'total') return !/fstd|simulat|synthetic/.test(g);
             return true;
         }
@@ -884,7 +906,8 @@
             const g = k => m[k] == null ? '' : r[m[k]];
             const first = String(r[0] ?? '').trim().toLowerCase();
             if (/^total|^from previous|^page/.test(first)) return null;
-            const date = toDate(g('date'), dmy);
+            const date = toDate(g('date'), dmy) || toDate(g('fstd_date'), dmy);
+            const tick = v => /^\s*(✓|✔|x|yes|y|1)\s*$/i.test(String(v ?? ''));
             const se = toMin(g('se')), meT = toMin(g('me')), mp = toMin(g('mp'));
             let total = toMin(g('total')) || se + meT + mp;
             const fstd = toMin(g('fstd_time'));
@@ -896,15 +919,17 @@
             if (!total) return { ok: false, why: 'no time' };
             const fn = { pic: toMin(g('pic')), copilot: toMin(g('copilot')), dual: toMin(g('dual')), instructor: toMin(g('instructor')) };
             const role = Object.entries(fn).sort((a, b) => b[1] - a[1])[0][1] > 0 ? Object.entries(fn).sort((a, b) => b[1] - a[1])[0][0] : 'pic';
+            const role2 = fn.instructor > 0 && fn.instructor >= fn.pic ? 'instructor' : role;
             const int = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : Math.max(0, Math.min(100000, n)); };
             const picName = String(g('pic_name') || '').trim();
             return { ok: true, row: {
                 flight_date: date, ac_type: String(g('ac_type') || '').trim().slice(0, 60), ac_reg: String(g('ac_reg') || '').trim().toUpperCase().slice(0, 20),
                 dep: String(g('dep') || '').trim().toUpperCase().slice(0, 10), arr: String(g('arr') || '').trim().toUpperCase().slice(0, 10),
                 off_block: toClock(g('off_block')), on_block: toClock(g('on_block')),
-                total_min: total, role, multi_engine: meT > 0 || mp > 0, turbine: false, multi_pilot: mp > 0,
+                total_min: total, role: role2, multi_engine: meT > 0 || tick(g('me')) || mp > 0, turbine: false, multi_pilot: mp > 0,
                 night_min: Math.min(toMin(g('night')), total), ifr_min: Math.min(toMin(g('ifr')), total),
                 landings_day: int(g('ld')), landings_night: int(g('ln')),
+                ...(m.to_day != null || m.to_night != null ? { takeoffs_day: m.to_day != null && String(g('to_day')).trim() !== '' ? int(g('to_day')) : null, takeoffs_night: m.to_night != null && String(g('to_night')).trim() !== '' ? int(g('to_night')) : null } : {}),
                 pic_name: /^self$/i.test(picName) ? '' : picName.slice(0, 80), remarks: String(g('remarks') || '').trim().slice(0, 300)
             } };
         }
