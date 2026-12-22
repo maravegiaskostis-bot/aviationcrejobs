@@ -32,7 +32,7 @@
                     <span class="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-sky-600">Account</span>
                 </div>
             </a>
-            <div class="flex items-center gap-1 sm:gap-2"><a href="/" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">💼 </span>Jobs</a><a href="/training.html" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">🎓 </span><span class="hidden sm:inline">Training &amp; Medical</span><span class="sm:hidden">Training</span></a><a href="/logbook.html" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">📘 </span>Logbook</a>
+            <div class="flex items-center gap-1 sm:gap-2"><a href="/" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">💼 </span>Jobs</a><a href="/training.html" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">🎓 </span><span class="hidden sm:inline">Training &amp; Medical</span><span class="sm:hidden">Training</span></a><a id="nav-logbook" href="/logbook.html" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">📘 </span>Logbook</a>
             <div id="whoami" class="hidden items-center gap-3 text-sm">
                 <span id="who-name" class="font-semibold text-navy-900 hidden sm:inline"></span>
                 <button onclick="signOut()" class="text-slate-600 hover:text-navy-900 font-semibold whitespace-nowrap">Log out</button>
@@ -228,6 +228,7 @@
             ['setup','login','newpass','nolink','dash'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
             $('whoami').classList.toggle('hidden', view !== 'dash' && view !== 'nolink');
             $('whoami').classList.toggle('flex', view === 'dash' || view === 'nolink');
+            $('nav-logbook').classList.toggle('hidden', view === 'dash');   // airline accounts don't need the logbook
         }
         function msg(text, ok = true) {
             const m = $('msg');
