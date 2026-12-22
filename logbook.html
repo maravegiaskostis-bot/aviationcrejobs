@@ -456,9 +456,30 @@
             f.landings_night.value = editing ? editing.landings_night : 0;
             for (const k of ['multi_engine', 'turbine', 'multi_pilot']) f[k].checked = !!src[k];
             setRole(src.role || 'pic');
+            fillSuggestions();
             $('modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
+        // Suggestions from the pilot's own earlier flights: registrations, aircraft types, airports and PIC names
+        const SUGG = { ac_reg: 'dl-reg', ac_type: 'dl-type', dep: 'dl-apt', arr: 'dl-apt', pic_name: 'dl-pic' };
+        function fillSuggestions() {
+            const f = F(), uniq = key => [...new Set(flights.map(key).map(v => (v || '').trim()).filter(v => v && v !== 'Various'))];
+            const lists = { 'dl-reg': uniq(x => x.ac_reg), 'dl-type': uniq(x => x.ac_type), 'dl-apt': uniq(x => x.dep).concat(uniq(x => x.arr)), 'dl-pic': uniq(x => x.pic_name).filter(v => v.toUpperCase() !== 'SELF') };
+            for (const [id, vals] of Object.entries(lists)) {
+                let dl = $(id); if (!dl) { dl = document.createElement('datalist'); dl.id = id; document.body.appendChild(dl); }
+                dl.innerHTML = [...new Set(vals)].slice(0, 300).map(v => `<option value="${esc(v)}">`).join('');
+            }
+            for (const [name, id] of Object.entries(SUGG)) { f[name].setAttribute('list', id); f[name].setAttribute('autocomplete', 'off'); }
+        }
+        // Picking a registration flown before fills in its aircraft type and engine / crew settings
+        $('ff').addEventListener('change', e => {
+            if (e.target.name !== 'ac_reg') return;
+            const f = F(), reg = e.target.value.trim().toUpperCase();
+            const prev = reg && flights.find(x => (x.ac_reg || '').toUpperCase() === reg);
+            if (!prev) return;
+            if (prev.ac_type) f.ac_type.value = prev.ac_type;
+            for (const k of ['multi_engine', 'turbine', 'multi_pilot']) f[k].checked = !!prev[k];
+        });
         function closeForm() { $('modal').classList.add('hidden'); document.body.style.overflow = ''; editing = null; }
         $('modal').addEventListener('click', e => { if (e.target === $('modal').firstElementChild) closeForm(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeForm(); if (!$('dmodal').classList.contains('hidden')) closeDoc(); if (!$('imodal').classList.contains('hidden')) closeImport(); } });
