@@ -487,6 +487,7 @@
 
         // ---------- World map of jobs (Leaflet + OpenStreetMap) ----------
         const AIRPORTS = {
+            LUX:[49.63,6.21],RIX:[56.92,23.97],ADD:[8.98,38.8],BWN:[4.94,114.93],PQC:[10.17,103.99],SLC:[40.79,-111.98],DFW:[32.9,-97.04],ORD:[41.98,-87.9],MIA:[25.79,-80.29],PHX:[33.43,-112.01],PHL:[39.87,-75.24],CLT:[35.21,-80.94],CGK:[-6.13,106.66],
             ATH:[37.94,23.94],AUH:[24.43,54.65],ALA:[43.35,77.04],AMS:[52.31,4.76],BEG:[44.82,20.29],CPH:[55.62,12.65],
             DXB:[25.25,55.36],FLR:[43.81,11.2],VCE:[45.5,12.35],HKG:[22.31,113.92],KIX:[34.43,135.24],NRT:[35.77,140.39],
             HND:[35.55,139.78],KUN:[54.96,24.08],LCA:[34.88,33.62],LCY:[51.5,0.05],LGW:[51.15,-0.19],LHR:[51.47,-0.45],
@@ -510,6 +511,7 @@
             YVR:[49.19,-123.18],AEP:[-34.56,-58.42],ATL:[33.64,-84.43],LPA:[27.93,-15.39],LGG:[50.64,5.44],TAS:[41.26,69.28],JNB:[-26.14,28.24],WDH:[-22.48,17.47],IND:[39.72,-86.29],PTY:[9.07,-79.38],BAH:[26.27,50.63],YEG:[53.31,-113.58],YZF:[62.46,-114.44],YFB:[63.76,-68.56],CVG:[39.05,-84.67],DTW:[42.21,-83.35],MSP:[44.88,-93.22],LGA:[40.78,-73.87],RDU:[35.88,-78.79],HGH:[30.23,120.43],SCL:[-33.39,-70.79]
         };
         const PLACES = [
+            [/indonesia|jakarta|papua/i,'CGK'],[/vietnam/i,'PQC'],[/brunei/i,'BWN'],[/ethiopia|addis/i,'ADD'],[/luxembourg/i,'LUX'],[/sweden/i,'ARN'],[/belgium/i,'BRU'],[/united states|usa\b/i,[39.5,-98.35]],[/emea|remote – europe|uk & eu/i,[50.1,8.7]],
             [/glyfada|athens/i,'ATH'],[/greece/i,'ATH'],[/barcelona|viladecans/i,'BCN'],[/rostock/i,[53.92,12.28]],
             [/copenhagen/i,'CPH'],[/oslo/i,'OSL'],[/bergen/i,'BGO'],[/stockholm/i,'ARN'],[/sydney/i,'SYD'],[/melbourne/i,'MEL'],
             [/brisbane/i,'BNE'],[/adelaide/i,'ADL'],[/perth/i,'PER'],[/narita/i,'NRT'],[/kansai|osaka/i,'KIX'],[/tokyo/i,'HND'],

@@ -312,7 +312,8 @@ function jobPosting(j, desc) {
   const parts = (j.base || '').split(/,(?![^(]*\))/).map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
   const countryName = (parts[parts.length - 1] || '').split(/[–-]/)[0].trim();
   const EXTRA = { 'türkiye': 'TR', turkey: 'TR', belgium: 'BE', jordan: 'JO', bulgaria: 'BG', romania: 'RO', latvia: 'LV', italy: 'IT', italian: 'IT', fiumicino: 'IT', rome: 'IT',
-    'gdańsk': 'PL', gdansk: 'PL', warsaw: 'PL', bergen: 'NO', stockholm: 'SE', zagreb: 'HR', zadar: 'HR', uk: 'GB', german: 'DE', germany: 'DE', argentina: 'AR', chile: 'CL' };
+    'gdańsk': 'PL', gdansk: 'PL', warsaw: 'PL', bergen: 'NO', stockholm: 'SE', zagreb: 'HR', zadar: 'HR', uk: 'GB', german: 'DE', germany: 'DE', argentina: 'AR', chile: 'CL',
+    luxembourg: 'LU', ethiopia: 'ET', brunei: 'BN', vietnam: 'VN', indonesia: 'ID', 'salt lake city': 'US', auckland: 'NZ' };
   const lowBase = (j.base || '').toLowerCase();
   const code = COUNTRY[countryName.toLowerCase()] || EXTRA[countryName.toLowerCase()] ||
     Object.entries({ ...COUNTRY, ...EXTRA }).find(([k]) => k.length > 2 && new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(lowBase))?.[1];
