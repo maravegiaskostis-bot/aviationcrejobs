@@ -775,9 +775,16 @@
             renderJobs();
         }
 
+        // When a job is opened, the address bar shows that job's own page (/jobs/...). The Cloudflare
+        // analytics counts it as a visit to that job, so you can see which jobs people open.
+        let jobUrlPushed = false;
         function openJobModal(i) {
             const job = JOBS_DATA[i];
             if (!job) return;
+            if (job.slug && history.pushState && location.pathname !== '/jobs/' + job.slug) {
+                if (jobUrlPushed) history.replaceState({ job: i }, '', '/jobs/' + job.slug);
+                else { history.pushState({ job: i }, '', '/jobs/' + job.slug); jobUrlPushed = true; }
+            }
             document.getElementById('job-modal-body').innerHTML = `
                 <div class="flex items-center gap-2 mb-2">
                     ${job.featured ? '<span class="bg-amber-400 text-navy-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded">★ Featured</span>' : ''}
@@ -807,7 +814,14 @@
                 </div>`;
             document.getElementById('job-modal').classList.remove('hidden');
         }
-        function closeJobModal() { document.getElementById('job-modal').classList.add('hidden'); }
+        function closeJobModal() {
+            document.getElementById('job-modal').classList.add('hidden');
+            if (jobUrlPushed) { jobUrlPushed = false; history.back(); }
+        }
+        // Phone "back" button closes the job instead of leaving the site
+        window.addEventListener('popstate', () => {
+            if (jobUrlPushed) { jobUrlPushed = false; document.getElementById('job-modal').classList.add('hidden'); }
+        });
         function openPostJobModal() { document.getElementById('postjob-modal').classList.remove('hidden'); }
         function closePostJobModal() { document.getElementById('postjob-modal').classList.add('hidden'); }
 
