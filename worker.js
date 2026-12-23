@@ -246,6 +246,7 @@ async function jobPage(request, env, slug) {
       <a class="btn big" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">Apply on ${esc(j.company)}'s site ↗</a>
       <p class="muted small">You apply directly with the employer. Aviation Crew Jobs never charges candidates.</p>
     </article>
+    ${promo()}
     ${related.length ? `<h2>Similar jobs</h2>${list(related)}` : ''}
     <p><a class="btn ghost" href="/">← Back to all ${jobs.length} jobs</a></p>`;
   return html(page(title, body, { desc, canonical: `${SITE}/jobs/${j.slug}`, jsonld: jobPosting(j, desc) }));
@@ -257,6 +258,7 @@ async function categoryPage(request, env, key, cat) {
   const body = `<nav class="crumbs"><a href="/">All jobs</a></nav>
     <h1>${esc(cat.h1)} <span class="count">${jobs.length}</span></h1>
     <p class="lead">${esc(cat.intro)}${byCompany ? ' Currently hiring: ' + esc(byCompany) + '.' : ''}</p>
+    ${promo()}
     ${list(jobs)}
     <p><a class="btn ghost" href="/">Filter by aircraft, licence and rank on the homepage →</a></p>`;
   return html(page(cat.title, body, { desc: cat.intro, canonical: `${SITE}/${key}` }));
@@ -340,6 +342,15 @@ function jobPosting(j, desc) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+// Small "also on Aviation Crew Jobs" strip, so visitors who land on a job page from Google find the rest of the site
+function promo() {
+  return `<div class="promo"><p class="ptitle">Also free on Aviation Crew Jobs</p><div class="pgrid">
+    <a href="/logbook.html"><b>📘 Pilot logbook</b><span>EASA or FAA format. Print it, upload it, or scan your paper pages.</span></a>
+    <a href="/logbook.html"><b>⏰ Expiry reminders</b><span>An email before your licence, medical or checks run out.</span></a>
+    <a href="/training.html"><b>🏫 Training &amp; medical</b><span>Flight schools, type ratings and aviation medical centres.</span></a>
+  </div></div>`;
+}
+
 function list(jobs) {
   if (!jobs.length) return '<p class="muted">No open jobs here right now. New jobs are added every week.</p>';
   return `<ul class="list">${jobs.map(j => `<li><a href="/jobs/${esc(j.slug)}"><strong>${esc(j.title)}</strong>
@@ -370,6 +381,11 @@ ul{padding-left:20px}li{margin:4px 0}.count{font-size:13px;background:#e2e8f0;bo
 .btn.big{font-size:16px;padding:14px 22px;margin-top:20px}.btn.ghost{background:#fff;color:#0f294a;border:1px solid #cbd5e1}
 .list{list-style:none;padding:0;display:grid;gap:10px}.list a{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;text-decoration:none;color:#0f172a}
 .list a:hover{border-color:#38bdf8}.list span{display:block;color:#64748b;font-size:13px;margin-top:2px}
+.promo{margin:22px 0 6px;background:linear-gradient(90deg,#0b1f3a,#0f294a 55%,#0c4a6e);border-radius:16px;padding:14px}
+.ptitle{margin:0 0 10px;color:#7dd3fc;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pgrid a{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px;text-decoration:none;color:#fff}
+.pgrid a:hover{background:rgba(255,255,255,.16)}.pgrid b{font-size:14px}.pgrid span{display:block;color:#cbd5e1;font-size:12px;margin-top:3px;line-height:1.35}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}.pgrid span{display:none}}
 footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
