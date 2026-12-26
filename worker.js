@@ -275,12 +275,13 @@ async function jobsIndex(request, env) {
     { desc: `${jobs.length} open pilot, cabin crew, aircraft engineer and airline operations jobs.`, canonical: `${SITE}/jobs` }));
 }
 
+const GUIDES = ['how-to-become-cabin-crew', 'non-type-rated-first-officer-jobs', 'airline-pilot-assessment', 'pilot-cadet-programmes', 'easa-vs-faa-pilot-licence', 'pilot-logbook-easa-fcl-050'];
 async function sitemap(request, env) {
   const jobs = await loadJobs(request, env);
   const today = new Date().toISOString().slice(0, 10);
   const iso = s => { const d = parseDate(s); return d ? d.toISOString().slice(0, 10) : today; };
   const urls = [['/', today, '1.0'], ['/jobs', today, '0.8'], ...Object.keys(CATEGORY_PAGES).map(k => ['/' + k, today, '0.8']),
-    ['/training.html', today, '0.7'], ['/about.html', null, '0.3'], ['/contact.html', null, '0.3'], ['/privacy.html', null, '0.2'],
+    ['/training.html', today, '0.7'], ['/logbook.html', null, '0.6'], ['/guides/', today, '0.7'], ...GUIDES.map(g => ['/guides/' + g, today, '0.6']), ['/about.html', null, '0.3'], ['/contact.html', null, '0.3'], ['/privacy.html', null, '0.2'],
     ...jobs.map(j => ['/jobs/' + j.slug, iso(j.posted), '0.6'])];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(([u, d, p]) => `  <url><loc>${SITE}${encodeURI(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n';
@@ -390,7 +391,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
 <main>${body}</main>
-<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
+<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24543fe7fa394bf89953540a20150945"}'></script><!-- End Cloudflare Web Analytics --></body></html>`;
 }
 
