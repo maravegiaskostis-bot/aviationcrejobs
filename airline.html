@@ -620,6 +620,7 @@
             sb.auth.onAuthStateChange(evt => { if (evt === 'PASSWORD_RECOVERY') show('newpass'); });
             authTab(new URLSearchParams(location.search).get('mode') === 'signup' ? 'up' : 'in');
             if (new URLSearchParams(location.search).get('msg') === 'save') msg('Log in or create a free account to save jobs.', true);
+            if (new URLSearchParams(location.search).get('msg') === 'alerts') msg('Log in or create a free account to get job alerts by email.', true);
             if (/type=(recovery|invite)/.test(location.hash)) { show('newpass'); return; }
             await loadAccount();
         })();

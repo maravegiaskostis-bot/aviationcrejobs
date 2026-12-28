@@ -56,6 +56,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     if (path === '/api/scan-logbook') return scanLogbook(request, env);
+    if (path === '/api/alerts/unsubscribe') return unsubscribeAlert(request, env, url);
     try {
       if (path === '/sitemap.xml') return await sitemap(request, env);
       if (path === '/jobs') return await jobsIndex(request, env);
@@ -70,6 +71,8 @@ export default {
   // Runs once a day (see "triggers" in wrangler.jsonc): emails pilots before a licence, medical or check expires
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendReminders(env));
+    // Job alerts go out once a week, on Mondays
+    if (new Date(event.scheduledTime || Date.now()).getUTCDay() === 1) ctx.waitUntil(sendJobAlerts(env));
   }
 };
 
@@ -125,6 +128,91 @@ async function sendReminders(env) {
     }
   }
   return { due: due.length, sent };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Weekly job alerts (needs SUPABASE_SERVICE_KEY and BREVO_API_KEY). People create alerts on the
+// homepage while logged in; every Monday each active alert gets the new matching jobs by email.
+// ---------------------------------------------------------------------------------------------
+const DAY = 86400000;
+function alertMatches(a, j) {
+  if ((a.categories || []).length && !a.categories.includes(j.category || 'other')) return false;
+  if ((a.aircraft || []).length && !(j.aircraft || []).some(x => a.aircraft.includes(x))) return false;
+  if ((a.regions || []).length && !a.regions.includes(j.region)) return false;
+  const k = String(a.keyword || '').trim().toLowerCase();
+  if (k && ![j.title, j.company, j.base, j.license].join(' ').toLowerCase().includes(k)) return false;
+  return true;
+}
+// Jobs posted after the day of the last email (or in the last 7 days for a new alert)
+function newJobsFor(a, jobs, now) {
+  const last = a.last_sent_at ? new Date(a.last_sent_at) : null;
+  const lastDay = last ? Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate()) : now - 7 * DAY;
+  return jobs.filter(j => { const p = parseDate(j.posted); return p && (last ? p.getTime() > lastDay : p.getTime() >= lastDay) && alertMatches(a, j); });
+}
+function alertSummary(a) {
+  const parts = [];
+  if ((a.categories || []).length) parts.push(a.categories.map(c => CAT_LABEL[c] || c).join(', '));
+  if ((a.aircraft || []).length) parts.push(a.aircraft.map(x => AIRCRAFT[x] || x).join(', '));
+  parts.push((a.regions || []).length ? a.regions.join(', ') : 'worldwide');
+  if (a.keyword) parts.push('"' + a.keyword + '"');
+  return parts.join(' · ');
+}
+function alertEmail(a, list) {
+  const unsub = SITE + '/api/alerts/unsubscribe?t=' + encodeURIComponent(a.unsub_token);
+  const show = list.slice(0, 20);
+  const rows = show.map(j => '<tr><td style="padding:12px 0;border-bottom:1px solid #e2e8f0">'
+    + '<a href="' + SITE + '/jobs/' + encodeURIComponent(j.slug) + '" style="color:#0f294a;font-weight:bold;font-size:15px;text-decoration:none">' + escH(j.title) + '</a>'
+    + '<div style="color:#475569;font-size:13px;margin-top:3px">' + escH(j.company) + ' · ' + escH(j.base) + (j.closes ? ' · <span style="color:#be123c">closes ' + escH(j.closes) + '</span>' : '') + '</div></td></tr>').join('');
+  const more = list.length > show.length ? '<p style="margin:14px 0 0;font-size:14px">+ ' + (list.length - show.length) + ' more on the website.</p>' : '';
+  return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:580px;margin:auto;color:#0f294a">'
+    + '<div style="background:#0f294a;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0;font-weight:bold;font-size:18px">Aviation Crew Jobs · Your job alert</div>'
+    + '<div style="background:#ffffff;padding:22px;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px">'
+    + '<p style="margin:0 0 4px">' + list.length + ' new job' + (list.length === 1 ? '' : 's') + ' this week for your alert' + (a.name ? ' <b>' + escH(a.name) + '</b>' : '') + ':</p>'
+    + '<p style="margin:0 0 10px;color:#64748b;font-size:13px">' + escH(alertSummary(a)) + '</p>'
+    + '<table style="width:100%;border-collapse:collapse">' + rows + '</table>' + more
+    + '<p style="margin:20px 0"><a href="' + SITE + '/" style="background:#fbbf24;color:#0b1f3a;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:bold;display:inline-block">See all jobs</a></p>'
+    + '<p style="font-size:12px;color:#64748b;margin:0">You get this email because you set up a job alert on aviationcrewjobs.com. Always apply on the employer\'s own website; real airlines never ask you to pay to be considered. '
+    + '<a href="' + SITE + '/?alerts=1" style="color:#0369a1">Manage your alerts</a> · <a href="' + unsub + '" style="color:#0369a1">Unsubscribe from this alert</a></p></div></div>';
+}
+async function sendJobAlerts(env, opts = {}) {
+  if (!env.SUPABASE_SERVICE_KEY || !env.BREVO_API_KEY) return { skipped: 'missing secrets' };
+  const now = opts.now || Date.now();
+  const res = await fetch(SUPABASE_URL + '/rest/v1/job_alerts?select=*&active=eq.true', { headers: svc(env) });
+  if (!res.ok) return { error: 'job_alerts ' + res.status };
+  const alerts = await res.json();
+  const jobs = await loadJobs(new Request(SITE + '/'), env);
+  let sent = 0, empty = 0;
+  for (const a of alerts) {
+    if (a.last_sent_at && now - new Date(a.last_sent_at).getTime() < 6 * DAY) continue;   // never more than once a week
+    const list = newJobsFor(a, jobs, now);
+    if (!list.length) { empty++; continue; }   // nothing new: no email this week
+    const unsub = SITE + '/api/alerts/unsubscribe?t=' + encodeURIComponent(a.unsub_token);
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ sender: { name: 'Aviation Crew Jobs', email: 'no-reply@aviationcrewjobs.com' }, replyTo: { email: 'info@aviationcrewjobs.com' },
+        to: [{ email: a.email }], subject: list.length + ' new job' + (list.length === 1 ? '' : 's') + (a.name ? ' for "' + a.name + '"' : ' for your alert') + ' – Aviation Crew Jobs',
+        htmlContent: alertEmail(a, list), headers: { 'List-Unsubscribe': '<' + unsub + '>' } })
+    });
+    if (!r.ok) continue;
+    sent++;
+    await fetch(SUPABASE_URL + '/rest/v1/job_alerts?id=eq.' + encodeURIComponent(a.id), {
+      method: 'PATCH', headers: { ...svc(env), Prefer: 'return=minimal' }, body: JSON.stringify({ last_sent_at: new Date(now).toISOString() })
+    });
+  }
+  return { alerts: alerts.length, sent, empty };
+}
+async function unsubscribeAlert(request, env, url) {
+  const t = url.searchParams.get('t') || '';
+  let ok = false;
+  if (/^[0-9a-f-]{36}$/i.test(t) && env.SUPABASE_SERVICE_KEY) {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/job_alerts?unsub_token=eq.' + t, {
+      method: 'PATCH', headers: { ...svc(env), Prefer: 'return=representation' }, body: JSON.stringify({ active: false })
+    });
+    ok = r.ok && (await r.json()).length > 0;
+  }
+  const body = ok ? '<h1>You are unsubscribed</h1><p class="lead">You will not get emails for this job alert any more.</p><p><a class="btn" href="/?alerts=1">Manage my alerts</a> <a class="btn ghost" href="/">See all jobs</a></p>'
+    : '<h1>Link not valid</h1><p class="lead">This unsubscribe link is not valid or has already been used. You can manage your alerts after logging in.</p><p><a class="btn" href="/?alerts=1">Manage my alerts</a></p>';
+  return html(page(ok ? 'Unsubscribed from job alert' : 'Unsubscribe', body, { robots: 'noindex' }));
 }
 
 // ---------------------------------------------------------------------------------------------

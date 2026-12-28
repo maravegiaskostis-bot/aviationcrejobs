@@ -73,6 +73,7 @@
                     <span class="hidden min-[480px]:inline text-base sm:text-xl font-extrabold tracking-tight text-navy-900 leading-tight">Aviation Crew Jobs</span>
                 </a>
                 <div class="flex items-center gap-1 sm:gap-2">
+                    <button id="alerts-btn" onclick="openAlerts()" class="text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-2.5 sm:px-3.5 py-2.5 rounded-xl transition whitespace-nowrap">🔔<span class="hidden sm:inline"> Job alerts</span></button>
                     <button id="saved-btn" onclick="toggleSavedView()" class="hidden text-navy-900 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition">★ Saved jobs <span id="saved-n" class="ml-1 text-[11px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">0</span></button>
                     <a href="/" aria-current="page" class="bg-sky-50 text-sky-800 border border-sky-200 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 rounded-xl whitespace-nowrap"><span class="hidden sm:inline">💼 </span>Jobs</a>
                     <a href="/training.html" class="text-navy-900 hover:bg-slate-100 border border-transparent text-xs sm:text-sm font-semibold px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-xl transition"><span class="hidden sm:inline">🎓 </span><span class="hidden sm:inline">Training &amp; Medical</span><span class="sm:hidden">Training</span></a>
@@ -223,6 +224,10 @@
 
             <!-- Job feed -->
             <section class="lg:col-span-6 space-y-4">
+                <div id="alert-cta" class="flex items-center justify-between gap-3 bg-gradient-to-r from-sky-50 to-amber-50 border border-sky-200 rounded-2xl px-4 py-3">
+                    <div class="text-sm text-navy-900"><strong>🔔 Get new jobs by email</strong><span class="block text-xs text-slate-600">Free weekly alert for the jobs you choose, e.g. A320 first officer or cabin crew in Europe.</span></div>
+                    <button onclick="openAlerts(true)" class="shrink-0 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">Create alert</button>
+                </div>
                 <div class="flex items-center justify-between px-1">
                     <h2 id="vacancies-heading" class="text-base font-bold text-navy-900">Active Vacancies <span id="job-count-badge" class="ml-1.5 text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
                     </h2>
@@ -264,6 +269,12 @@
     </main>
 
     <!-- Job detail modal -->
+    <div id="alerts-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeAlerts()">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
+            <button onclick="closeAlerts()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            <div id="alerts-body"></div>
+        </div>
+    </div>
     <div id="job-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeJobModal()">
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
             <button onclick="closeJobModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
@@ -488,6 +499,86 @@
             }
             updateSavedBtn(); renderJobs();
             if (!document.getElementById('job-modal').classList.contains('hidden')) openJobModal(i);
+        }
+
+        // ---------- Job alerts (weekly email, account required) ----------
+        let ALERTS = [];
+        const ALERT_CATS = [['pilot','Pilot'],['cabin','Cabin crew'],['mechanic','Engineer / mechanic'],['occ','Operations (OCC)'],['ground','Ground handling'],['atc','Air traffic control']];
+        const ALERT_REGIONS = ['Europe','Middle East','North America','Latin America','Central Asia','Asia-Pacific','Africa'];
+        const acLabel = c => { for (const [, t] of AIRCRAFT_GROUPS) { const f = t.find(([x]) => x === c); if (f) return f[1]; } return c; };
+        function alertText(a) {
+            const p = [];
+            p.push(a.categories && a.categories.length ? a.categories.map(c => (ALERT_CATS.find(x => x[0] === c) || [c, c])[1]).join(', ') : 'All jobs');
+            if (a.aircraft && a.aircraft.length) p.push(a.aircraft.map(acLabel).join(', '));
+            p.push(a.regions && a.regions.length ? a.regions.join(', ') : 'Worldwide');
+            if (a.keyword) p.push('"' + a.keyword + '"');
+            return p.join(' · ');
+        }
+        function closeAlerts() { document.getElementById('alerts-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+        async function openAlerts(fromFilters) {
+            document.getElementById('alerts-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+            const body = document.getElementById('alerts-body');
+            if (!SESSION) {
+                body.innerHTML = `<h3 class="text-xl font-extrabold text-navy-900 mb-2">🔔 Job alerts</h3>
+                    <p class="text-sm text-slate-600 mb-4">Get the new jobs you care about by email once a week, free. Job alerts are for members, so log in or create a free account first.</p>
+                    <a href="/airline.html?next=${encodeURIComponent('/?alerts=1')}&msg=alerts" class="block text-center bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm py-3 rounded-xl">Log in or create a free account</a>
+                    <p class="text-xs text-slate-500 mt-3">You can stop any alert with one click from the email.</p>`;
+                return;
+            }
+            body.innerHTML = '<p class="text-sm text-slate-500">Loading your alerts…</p>';
+            const { data, error } = await window.getSupabase().from('job_alerts').select('*').order('created_at');
+            ALERTS = error ? [] : (data || []);
+            renderAlerts(error, fromFilters);
+        }
+        function renderAlerts(err, fromFilters) {
+            const f = id => document.getElementById(id).value;
+            const pre = fromFilters ? { cat: f('filter-category'), ac: f('filter-aircraft'), reg: f('filter-region') } : {};
+            const preAc = pre.ac && pre.ac !== 'all' ? (pre.ac.startsWith('group:') ? ((AIRCRAFT_GROUPS.find(([g]) => g === pre.ac.slice(6)) || [0, []])[1].map(([c]) => c)) : [pre.ac]) : [];
+            const list = ALERTS.length ? ALERTS.map(a => `<div class="flex items-start justify-between gap-3 border border-slate-200 rounded-xl p-3 mb-2">
+                    <div class="min-w-0"><div class="font-bold text-navy-900 text-sm">${esc(a.name || 'Job alert')}${a.active ? '' : ' <span class="text-xs font-semibold text-slate-500">(paused)</span>'}</div>
+                    <div class="text-xs text-slate-600 mt-0.5">${esc(alertText(a))}</div></div>
+                    <div class="flex gap-1.5 shrink-0"><button onclick="toggleAlert('${a.id}', ${!a.active})" class="text-xs border border-slate-200 rounded-lg px-2 py-1 hover:bg-slate-50">${a.active ? 'Pause' : 'Resume'}</button>
+                    <button onclick="deleteAlert('${a.id}')" class="text-xs border border-rose-200 text-rose-700 rounded-lg px-2 py-1 hover:bg-rose-50">Delete</button></div></div>`).join('')
+                : '<p class="text-sm text-slate-500 mb-2">You have no alerts yet.</p>';
+            const chk = (name, val, label, on) => `<label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm cursor-pointer"><input type="checkbox" name="${name}" value="${esc(val)}" ${on ? 'checked' : ''} class="accent-sky-600">${esc(label)}</label>`;
+            const acOptions = AIRCRAFT_GROUPS.map(([g, t]) => `<optgroup label="${esc(g)}">${t.map(([c, l]) => `<option value="${c}">${esc(l)}</option>`).join('')}</optgroup>`).join('');
+            document.getElementById('alerts-body').innerHTML = `<h3 class="text-xl font-extrabold text-navy-900 mb-1">🔔 Job alerts</h3>
+                <p class="text-xs text-slate-500 mb-4">Every Monday we email <b>${esc(SESSION.user.email)}</b> the new jobs that match. Up to 5 alerts.</p>
+                ${err ? '<p class="text-sm text-rose-700 mb-3">Could not load your alerts. Please try again later.</p>' : ''}
+                ${list}
+                ${ALERTS.length >= 5 ? '' : `<form id="alert-form" onsubmit="saveAlert(event)" class="mt-4 pt-4 border-t border-slate-100 space-y-3">
+                    <div class="font-bold text-navy-900 text-sm">New alert</div>
+                    <input id="al-name" maxlength="60" placeholder="Name, e.g. A320 jobs in Europe" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    <div><div class="text-xs font-semibold text-slate-600 mb-1.5">Job type <span class="font-normal text-slate-400">(none = all)</span></div>
+                        <div class="flex flex-wrap gap-1.5">${ALERT_CATS.map(([v, l]) => chk('al-cat', v, l, pre.cat === v)).join('')}</div></div>
+                    <div><div class="text-xs font-semibold text-slate-600 mb-1.5">Aircraft <span class="font-normal text-slate-400">(optional, hold Ctrl/⌘ to pick several)</span></div>
+                        <select id="al-ac" multiple size="5" class="w-full py-1.5 px-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">${acOptions}</select></div>
+                    <div><div class="text-xs font-semibold text-slate-600 mb-1.5">Region <span class="font-normal text-slate-400">(none = worldwide)</span></div>
+                        <div class="flex flex-wrap gap-1.5">${ALERT_REGIONS.map(r => chk('al-reg', r, r, pre.reg === r)).join('')}</div></div>
+                    <input id="al-kw" maxlength="40" placeholder="Keyword (optional), e.g. Athens or non-type rated" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    <button class="w-full bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm py-3 rounded-xl">Create alert</button>
+                </form>`}`;
+            const sel = document.getElementById('al-ac');
+            if (sel) [...sel.options].forEach(o => { if (preAc.includes(o.value)) o.selected = true; });
+        }
+        async function saveAlert(e) {
+            e.preventDefault();
+            const vals = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value);
+            const row = { name: document.getElementById('al-name').value.trim().slice(0, 60), categories: vals('al-cat'), regions: vals('al-reg'),
+                aircraft: [...document.getElementById('al-ac').selectedOptions].map(o => o.value), keyword: document.getElementById('al-kw').value.trim().slice(0, 40),
+                email: SESSION.user.email };
+            const { error } = await window.getSupabase().from('job_alerts').insert(row);
+            if (error) { showToast(/5 job alerts/.test(error.message) ? 'You can have up to 5 job alerts.' : 'Could not create the alert. Please try again.'); return; }
+            showToast('Alert created — new jobs arrive every Monday.');
+            openAlerts();
+        }
+        async function toggleAlert(id, active) {
+            const { error } = await window.getSupabase().from('job_alerts').update({ active }).eq('id', id);
+            showToast(error ? 'Could not change the alert.' : active ? 'Alert resumed.' : 'Alert paused.'); openAlerts();
+        }
+        async function deleteAlert(id) {
+            const { error } = await window.getSupabase().from('job_alerts').delete().eq('id', id);
+            showToast(error ? 'Could not delete the alert.' : 'Alert deleted.'); openAlerts();
         }
 
         function applyLink(job, big) {
@@ -882,7 +973,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             buildAircraftFilter();
-            loadJobs().then(initAccount);
+            loadJobs().then(initAccount).then(() => { if (new URLSearchParams(location.search).get('alerts')) openAlerts(); });
             const q = new URLSearchParams(location.search);
             if (q.has('posted')) showToast('Thanks! Your job was submitted and will be reviewed shortly.');
             if (q.has('subscribed')) showToast("You're subscribed to the weekly job digest.");
