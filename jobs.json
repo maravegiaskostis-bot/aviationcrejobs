@@ -2,6 +2,168 @@
  "jobs": [
   {
    "featured": false,
+   "category": "pilot",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "contract": "Seasonal contract",
+   "extraInfo": "Utility, wildfire and powerline flying in mountain terrain. Two-and-two rotations where possible, with flight pay and a path to full-time roles.",
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ],
+   "rank": [
+    "captain"
+   ],
+   "company": "Summit Helicopters (Ledcor)",
+   "logoCode": "SH",
+   "title": "Seasonal Helicopter Pilot – H125 / AS350",
+   "base": "Squamish (YSE), BC, Canada",
+   "region": "North America",
+   "aircraft": [
+    "H125"
+   ],
+   "license": "Transport Canada",
+   "requirements": [
+    "Current CPL(H) and at least 1,000 hours total time",
+    "Mountain course (BC Wildfire requirement)",
+    "Vertical reference experience: long-line, drill moves, seismic",
+    "H125/AS350 endorsement preferred (200+ hours on type)"
+   ],
+   "applyUrl": "https://jobs.ledcor.com/jobs/18600636-seasonal-helicopter-pilot-h125-as350"
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "contract": "Seasonal (May–September)",
+   "extraInfo": "Multi-season project running each year from May to early September, with twice-yearly training in the US.",
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ],
+   "rank": [
+    "captain"
+   ],
+   "company": "Blackcomb Helicopters (Summit)",
+   "logoCode": "BH",
+   "title": "Seasonal Helicopter Pilot – EC135 (Arctic project)",
+   "base": "Inuvik (YEV), NWT, Canada",
+   "region": "North America",
+   "aircraft": [
+    "H135"
+   ],
+   "license": "Transport Canada",
+   "requirements": [
+    "Canadian CPL(H) and medical",
+    "At least 2,000 hours rotary time",
+    "Group IV instrument rating",
+    "No accidents or incidents in the last 5 years",
+    "500+ multi-engine and 100+ EC135 hours an asset"
+   ],
+   "applyUrl": "https://www.jobillico.com/en/job-offer/ledcorcFytDp/seasonal-helicopter-pilot-ec135/16942441"
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "salary": "Sign-on bonus up to $100,000",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "Air medical captain on a 7-on/7-off schedule with paid travel days, shift bonuses and annual safety bonuses.",
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ],
+   "rank": [
+    "captain"
+   ],
+   "company": "PHI Health",
+   "logoCode": "PH",
+   "title": "HAA Pilot – EC135 / EC145 SPIFR NVG",
+   "base": "Phoenix (PHX), Arizona, United States",
+   "region": "North America",
+   "aircraft": [
+    "H135",
+    "H145"
+   ],
+   "license": "FAA",
+   "requirements": [
+    "FAA commercial and instrument helicopter ratings, first-class medical",
+    "2,000 total hours, 1,500 helicopter, 1,000 PIC helicopter, 500 turbine",
+    "75 instrument hours, plus night/NVG minimums",
+    "Weight 235 lbs or less"
+   ],
+   "applyUrl": "https://helijobs.net/2026/12/phi-health-ec135-145-spifr-nvg-haa-pilot-arizona/"
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "Charter and tour flying, away from home up to 15 days a month. Apply by email with CV, flying summary, licence details and referees.",
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ],
+   "rank": [
+    "captain"
+   ],
+   "company": "Corsaire Aviation",
+   "logoCode": "CA",
+   "title": "Charter / Tour Pilot – EC130",
+   "base": "Western Australia, Australia",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "H125"
+   ],
+   "license": "CASA",
+   "requirements": [
+    "Australian CPL(H) and CASA Class 1 medical",
+    "At least 2,000 hours PIC",
+    "EC130 experience (AS355 / Bell 206 desirable)",
+    "Low-level rating, ASIC, valid flight review"
+   ],
+   "applyUrl": "https://helijobs.net/2026/12/ec130-charter-tour-pilot-australia-2/"
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "31 Jan 2027",
+   "contract": "Full-time",
+   "extraInfo": "Offshore oil and gas flying in Nigeria. OAS is also hiring B1/B2 engineers on the same types.",
+   "typeRating": [
+    "rated"
+   ],
+   "rank": [
+    "captain"
+   ],
+   "company": "OAS Helicopters",
+   "logoCode": "OA",
+   "title": "Offshore Captain – AW139 / AW169",
+   "base": "Lagos (LOS), Nigeria",
+   "region": "Africa",
+   "aircraft": [
+    "AW139",
+    "AW169"
+   ],
+   "license": "NCAA",
+   "requirements": [
+    "ATPL(H) with instrument rating",
+    "AW139 or AW169 type rating",
+    "3,000 total hours, 1,500 in command (1,200 multi-engine)",
+    "Class 1 medical"
+   ],
+   "applyUrl": "https://helijobs.net/2026/12/aw139-169-offshore-captains-b1-b2-engineers-nigeria/"
+  },
+  {
+   "featured": false,
    "category": "atc",
    "company": "NATS",
    "logoCode": "NA",
