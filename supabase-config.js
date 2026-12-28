@@ -22,9 +22,10 @@ window.ACJ = {
         ['Turboprops', [['ATR','ATR 42 / 72'], ['Dash8','Dash 8 / Q400'], ['PC12','Pilatus PC-12'], ['KingAir','Beechcraft King Air']]],
         ['Bombardier', [['CRJ','CRJ Series']]],
         ['Business Jets', [['Global','Bombardier Global'], ['Challenger','Bombardier Challenger'], ['Gulfstream','Gulfstream'], ['Falcon','Dassault Falcon'], ['Citation','Cessna Citation'], ['Phenom','Embraer Phenom'], ['Praetor','Embraer Praetor / Legacy'], ['PC24','Pilatus PC-24'], ['HondaJet','HondaJet'], ['Learjet','Learjet'], ['ACJ','ACJ / BBJ (VIP airliners)'], ['BizJet','Other Business Jet']]],
-        ['Other', [['Widebody','Other Widebody'], ['Helicopter','Helicopter']]]
+        ['Helicopters', [['H125','Airbus H125 / AS350'], ['H135','Airbus H135 / EC135'], ['H145','Airbus H145 / EC145'], ['H160','Airbus H160 / H175'], ['AW109','Leonardo AW109'], ['AW139','Leonardo AW139'], ['AW169','Leonardo AW169'], ['AW189','Leonardo AW189'], ['S76','Sikorsky S-76'], ['S92','Sikorsky S-92'], ['S61','Sikorsky S-61'], ['Bell','Bell 206 / 407 / 412'], ['Robinson','Robinson R22 / R44 / R66'], ['Helicopter','Other Helicopter']]],
+        ['Other', [['Widebody','Other Widebody']]]
     ],
-    CATEGORIES: [['pilot','Pilot / Flight Crew'], ['cabin','Cabin Crew'], ['mechanic','Maintenance & Engineering'], ['occ','Operations Control (OCC)'], ['ground','Ground Handling'], ['administrative','Administrative & Office'], ['other','Other']],
+    CATEGORIES: [['pilot','Pilot / Flight Crew'], ['cabin','Cabin Crew'], ['mechanic','Maintenance & Engineering'], ['occ','Operations Control (OCC)'], ['ground','Ground Handling'], ['atc','Air Traffic Control'], ['administrative','Administrative & Office'], ['other','Other']],
     REGIONS: ['Europe', 'Middle East', 'North America', 'Central Asia', 'Asia-Pacific', 'Africa'],
     LICENSES: ['EASA', 'FAA', 'UK CAA', 'GCAA', 'CASA', 'CAA NZ', 'JCAB', 'CAAT', 'CAAM', 'CAAS', 'CAD HK', 'DGCA', 'ICAO'],
     MONTHS: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],

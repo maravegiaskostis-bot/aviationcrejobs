@@ -17,15 +17,23 @@ const CATEGORY_PAGES = {
   'airline-operations-jobs': { cats: ['occ'], h1: 'Airline Operations Jobs', title: 'Airline Operations Jobs – OCC, Dispatch & Crew Control',
     intro: 'Operations control, flight dispatch, crew control and maintenance control jobs at airlines worldwide.' },
   'ground-handling-jobs': { cats: ['ground'], h1: 'Ground Handling Jobs', title: 'Ground Handling Jobs – Ramp, Check-in & Airport Jobs',
-    intro: 'Airport ground handling jobs: ramp agents, check-in agents, aircraft loaders, GSE operators and drivers, many with full training and no experience needed.' }
+    intro: 'Airport ground handling jobs: ramp agents, check-in agents, aircraft loaders, GSE operators and drivers, many with full training and no experience needed.' },
+  'air-traffic-controller-jobs': { cats: ['atc'], h1: 'Air Traffic Controller Jobs', title: 'Air Traffic Controller Jobs – Trainee ATC Programmes',
+    intro: 'Trainee air traffic controller programmes and ATC jobs worldwide. Most need no aviation experience – training is paid.' },
+  'helicopter-pilot-jobs': { cats: ['pilot'], ac: ['H125','H135','H145','H160','AW109','AW139','AW169','AW189','S76','S92','S61','Bell','Robinson','Helicopter'], h1: 'Helicopter Pilot Jobs', title: 'Helicopter Pilot Jobs – HEMS, Offshore, SAR & Utility',
+    intro: 'Helicopter pilot jobs: HEMS air ambulance, offshore, search and rescue, firefighting and instructor roles on the H135, H145, AW139, AW169, S-92 and more.' },
+  'business-jet-jobs': { cats: ['pilot','cabin'], ac: ['Global','Challenger','Gulfstream','Falcon','Citation','Phenom','Praetor','PC24','HondaJet','Learjet','ACJ','BizJet'], h1: 'Business Jet Jobs', title: 'Business Jet Pilot & Cabin Host Jobs',
+    intro: 'Business aviation jobs: corporate and charter pilots on the Global, Challenger, Gulfstream, Falcon, Citation and Phenom, plus VIP cabin hosts.' }
 };
-const CAT_LABEL = { pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance & Engineering', occ: 'Operations Control', ground: 'Ground Handling', administrative: 'Administrative', other: 'Other' };
-const CAT_PAGE = { pilot: 'pilot-jobs', cabin: 'cabin-crew-jobs', mechanic: 'aircraft-engineer-jobs', occ: 'airline-operations-jobs', ground: 'ground-handling-jobs' };
+const CAT_LABEL = { pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance & Engineering', occ: 'Operations Control', ground: 'Ground Handling', atc: 'Air Traffic Control', administrative: 'Administrative', other: 'Other' };
+const CAT_PAGE = { pilot: 'pilot-jobs', cabin: 'cabin-crew-jobs', mechanic: 'aircraft-engineer-jobs', occ: 'airline-operations-jobs', ground: 'ground-handling-jobs', atc: 'air-traffic-controller-jobs' };
 const AIRCRAFT = { A320: 'Airbus A320 Family', B737: 'Boeing 737', B787: 'Boeing 787', B777: 'Boeing 777', B747: 'Boeing 747', B767: 'Boeing 757/767',
   Embraer: 'Embraer E-Jets', E2: 'Embraer E2', ATR: 'ATR 42/72', Dash8: 'Dash 8 / Q400', CRJ: 'CRJ', Widebody: 'Widebody', Helicopter: 'Helicopter',
   A220: 'Airbus A220', A330: 'Airbus A330', A350: 'Airbus A350', A380: 'Airbus A380', PC12: 'Pilatus PC-12', KingAir: 'Beechcraft King Air',
   Global: 'Bombardier Global', Challenger: 'Bombardier Challenger', Gulfstream: 'Gulfstream', Falcon: 'Dassault Falcon', Citation: 'Cessna Citation',
-  Phenom: 'Embraer Phenom', Praetor: 'Embraer Praetor / Legacy', PC24: 'Pilatus PC-24', HondaJet: 'HondaJet', Learjet: 'Learjet', ACJ: 'ACJ / BBJ', BizJet: 'Business Jet' };
+  Phenom: 'Embraer Phenom', Praetor: 'Embraer Praetor / Legacy', PC24: 'Pilatus PC-24', HondaJet: 'HondaJet', Learjet: 'Learjet', ACJ: 'ACJ / BBJ', BizJet: 'Business Jet',
+  H125: 'Airbus H125 / AS350', H135: 'Airbus H135', H145: 'Airbus H145', H160: 'Airbus H160 / H175', AW109: 'Leonardo AW109', AW139: 'Leonardo AW139',
+  AW169: 'Leonardo AW169', AW189: 'Leonardo AW189', S76: 'Sikorsky S-76', S92: 'Sikorsky S-92', S61: 'Sikorsky S-61', Bell: 'Bell helicopter', Robinson: 'Robinson helicopter' };
 const COUNTRY = { greece: 'GR', cyprus: 'CY', uae: 'AE', 'united arab emirates': 'AE', uk: 'GB', 'united kingdom': 'GB', 'channel islands': 'GB',
   germany: 'DE', france: 'FR', spain: 'ES', portugal: 'PT', italy: 'IT', netherlands: 'NL', ireland: 'IE', poland: 'PL', lithuania: 'LT', latvia: 'LV',
   estonia: 'EE', bulgaria: 'BG', romania: 'RO', hungary: 'HU', austria: 'AT', switzerland: 'CH', denmark: 'DK', norway: 'NO', sweden: 'SE', finland: 'FI',
@@ -258,7 +266,7 @@ async function jobPage(request, env, slug) {
 }
 
 async function categoryPage(request, env, key, cat) {
-  const jobs = (await loadJobs(request, env)).filter(j => cat.cats.includes(j.category));
+  const jobs = (await loadJobs(request, env)).filter(j => cat.cats.includes(j.category) && (!cat.ac || (j.aircraft || []).some(a => cat.ac.includes(a))));
   const byCompany = [...new Set(jobs.map(j => j.company))].slice(0, 20).join(', ');
   const body = `<nav class="crumbs"><a href="/">All jobs</a></nav>
     <h1>${esc(cat.h1)} <span class="count">${jobs.length}</span></h1>
@@ -323,7 +331,7 @@ function jobPosting(j, desc) {
   const EXTRA = { 'türkiye': 'TR', turkey: 'TR', belgium: 'BE', jordan: 'JO', bulgaria: 'BG', romania: 'RO', latvia: 'LV', italy: 'IT', italian: 'IT', fiumicino: 'IT', rome: 'IT',
     'gdańsk': 'PL', gdansk: 'PL', warsaw: 'PL', bergen: 'NO', stockholm: 'SE', zagreb: 'HR', zadar: 'HR', uk: 'GB', german: 'DE', germany: 'DE', argentina: 'AR', chile: 'CL',
     luxembourg: 'LU', ethiopia: 'ET', brunei: 'BN', vietnam: 'VN', indonesia: 'ID', 'salt lake city': 'US', auckland: 'NZ',
-    armenia: 'AM', philippines: 'PH', georgia: 'GE', moldova: 'MD', "côte d'ivoire": 'CI', "cote d'ivoire": 'CI' };
+    armenia: 'AM', philippines: 'PH', kuwait: 'KW', georgia: 'GE', moldova: 'MD', "côte d'ivoire": 'CI', "cote d'ivoire": 'CI' };
   const lowBase = (j.base || '').toLowerCase();
   const code = COUNTRY[countryName.toLowerCase()] || EXTRA[countryName.toLowerCase()] ||
     Object.entries({ ...COUNTRY, ...EXTRA }).find(([k]) => k.length > 2 && new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(lowBase))?.[1];
@@ -397,7 +405,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
 <main>${body}</main>
-<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
+<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/air-traffic-controller-jobs">Air traffic controller jobs</a> · <a href="/helicopter-pilot-jobs">Helicopter jobs</a> · <a href="/business-jet-jobs">Business jet jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24543fe7fa394bf89953540a20150945"}'></script><!-- End Cloudflare Web Analytics --></body></html>`;
 }
 

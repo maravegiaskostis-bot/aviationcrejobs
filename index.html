@@ -135,6 +135,7 @@
                         <option value="mechanic">Maintenance &amp; Engineering</option>
                         <option value="occ">Operations Control (OCC)</option>
                         <option value="ground">Ground Handling</option>
+                        <option value="atc">Air Traffic Control</option>
                         <option value="administrative">Administrative &amp; Office</option>
                         <option value="other">Other</option>
                     </select>
@@ -352,7 +353,8 @@
             ['Turboprops', [['ATR','ATR 42 / 72'], ['Dash8','De Havilland Dash 8 / Q400'], ['PC12','Pilatus PC-12'], ['KingAir','Beechcraft King Air']]],
             ['Bombardier', [['CRJ','CRJ Series']]],
             ['Business Jets', [['Global','Bombardier Global'], ['Challenger','Bombardier Challenger'], ['Gulfstream','Gulfstream'], ['Falcon','Dassault Falcon'], ['Citation','Cessna Citation'], ['Phenom','Embraer Phenom'], ['Praetor','Embraer Praetor / Legacy'], ['PC24','Pilatus PC-24'], ['HondaJet','HondaJet'], ['Learjet','Learjet'], ['ACJ','ACJ / BBJ (VIP airliners)'], ['BizJet','Other Business Jet']]],
-            ['Other', [['Widebody','Other Widebody'], ['Helicopter','Helicopter']]]
+            ['Helicopters', [['H125','Airbus H125 / AS350'], ['H135','Airbus H135 / EC135'], ['H145','Airbus H145 / EC145'], ['H160','Airbus H160 / H175'], ['AW109','Leonardo AW109'], ['AW139','Leonardo AW139'], ['AW169','Leonardo AW169'], ['AW189','Leonardo AW189'], ['S76','Sikorsky S-76'], ['S92','Sikorsky S-92'], ['S61','Sikorsky S-61'], ['Bell','Bell 206 / 407 / 412'], ['Robinson','Robinson R22 / R44 / R66'], ['Helicopter','Other Helicopter']]],
+            ['Other', [['Widebody','Other Widebody']]]
         ];
         const AIRCRAFT_LABEL = {};
         AIRCRAFT_GROUPS.forEach(([g, types]) => types.forEach(([code, label]) => {
@@ -437,7 +439,7 @@
             const url = location.origin + '/jobs/' + JOBS_DATA[i].slug;
             (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => showToast('Link copied: share it anywhere'), () => prompt('Copy this link:', url));
         }
-        const catLabelOf = c => ({ pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance', occ: 'Operations Control (OCC)', ground: 'Ground Handling', administrative: 'Administrative', other: 'Other' })[c] || 'Other';
+        const catLabelOf = c => ({ pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance', occ: 'Operations Control (OCC)', ground: 'Ground Handling', atc: 'Air Traffic Control', administrative: 'Administrative', other: 'Other' })[c] || 'Other';
         const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
         // ---------- Saved jobs (job seeker accounts) ----------
@@ -513,6 +515,7 @@
 
         // ---------- World map of jobs (Leaflet + OpenStreetMap) ----------
         const AIRPORTS = {
+            KRH:[51.21,-0.14],QSA:[41.52,2.1],EBJ:[55.53,8.55],DHR:[52.92,4.78],TSV:[-19.25,146.77],KWI:[29.24,47.97],TOA:[33.8,-118.34],MST:[50.91,5.77],
             BRN:[46.91,7.5],TRN:[45.2,7.65],MNL:[14.51,121.02],OPF:[25.91,-80.28],YYT:[47.62,-52.75],HKG:[22.31,113.92],GVA:[46.24,6.11],BGY:[45.67,9.7],
             BNN:[65.46,12.22],JED:[21.68,39.16],LAS:[36.08,-115.15],IAH:[29.98,-95.34],CVG:[39.05,-84.66],JMK:[37.44,25.35],JSI:[39.18,23.5],KVA:[40.91,24.62],WAW:[52.17,20.97],GLA:[55.87,-4.43],BLQ:[44.53,11.29],EVN:[40.15,44.4],KUT:[42.18,42.48],KIV:[46.93,28.93],TRS:[45.83,13.47],ABJ:[5.26,-3.93],CNS:[-16.88,145.75],
             LUX:[49.63,6.21],RIX:[56.92,23.97],ADD:[8.98,38.8],BWN:[4.94,114.93],PQC:[10.17,103.99],SLC:[40.79,-111.98],DFW:[32.9,-97.04],ORD:[41.98,-87.9],MIA:[25.79,-80.29],PHX:[33.43,-112.01],PHL:[39.87,-75.24],CLT:[35.21,-80.94],CGK:[-6.13,106.66],

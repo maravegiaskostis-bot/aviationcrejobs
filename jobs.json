@@ -2,6 +2,633 @@
  "jobs": [
   {
    "featured": false,
+   "category": "atc",
+   "company": "NATS",
+   "logoCode": "NA",
+   "title": "Trainee Air Traffic Controller (2027 intake)",
+   "base": "Hampshire / Gloucester, United Kingdom",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "UK CAA",
+   "contract": "Full-time",
+   "salary": "£25,500 + accommodation",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Aged 18+ when applying",
+    "Indefinite, unrestricted right to work in the UK",
+    "No aviation experience needed",
+    "Pass online tests, assessment centre and Class 3 medical"
+   ],
+   "extraInfo": "Paid Level 5 apprenticeship: £25,500 basic plus £9,111.60 a year accommodation allowance. Training starts from late 2027.",
+   "applyUrl": "https://krb-sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&partnerid=30041&siteid=5722&Areq=6048BR"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "DFS Deutsche Flugsicherung",
+   "logoCode": "DF",
+   "title": "Trainee Air Traffic Controller (Ausbildung Fluglotse)",
+   "base": "Langen (Frankfurt), Germany",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "€1,450–1,500/month + housing",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Abitur (German university entrance qualification) or equivalent",
+    "Good German and English",
+    "No age limit",
+    "Pass DLR aptitude tests"
+   ],
+   "extraInfo": "Courses start several times a year; apply any time, ideally a year before. About €1,450–1,500 a month plus €400 housing during training, job guaranteed after.",
+   "applyUrl": "https://karriere.dfs.de/de/fluglotse-werden"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "DFS Deutsche Flugsicherung",
+   "logoCode": "DF",
+   "title": "Dual Study ATC – B.Sc. Air Traffic Management",
+   "base": "Langen (Frankfurt), Germany",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "31 Jan 2027",
+   "requirements": [
+    "Abitur with above-average grades",
+    "No other completed first vocational training",
+    "Confident English"
+   ],
+   "extraInfo": "Air traffic controller licence plus a Bachelor of Science degree (about 4.5 years).",
+   "applyUrl": "https://karriere.dfs.de/de/fluglotse-werden"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "LVNL – Air Traffic Control the Netherlands",
+   "logoCode": "LV",
+   "title": "Trainee Air Traffic Controller",
+   "base": "Amsterdam Schiphol (AMS), Netherlands",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "€2,552/month in training",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Aged 17–30 when applying",
+    "Dutch (B2) and English",
+    "Pass NeurOlympics, FEAST and simulator tests"
+   ],
+   "extraInfo": "Apply all year. Paid during training: about €2,552 gross a month.",
+   "applyUrl": "https://www.komwerkenbijlvnl.nl/word-luchtverkeersleider/veelgestelde-vragen"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "AirNav Ireland",
+   "logoCode": "AI",
+   "title": "Trainee Air Traffic Controller",
+   "base": "Dublin / Shannon, Ireland",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "€515/week in training",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Aged 19–35 when applying",
+    "Fluent English",
+    "Pass aptitude tests and simulator assessment"
+   ],
+   "extraInfo": "Apply any time; up to two selections a year. Trainees are paid €515 a week.",
+   "applyUrl": "https://www.airnav.ie/careers/frequently-asked-questions"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "Skyguide",
+   "logoCode": "SG",
+   "title": "Air Traffic Controller Trainee – 2027 course",
+   "base": "Zurich / Geneva, Switzerland",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Maximum age 28 at course start",
+    "English B2 plus German or French",
+    "Pass FEAST I + II, interview and selection camp"
+   ],
+   "extraInfo": "Selection running for the 2027 course (starts each September). About CHF 5,000 a month in the 2nd year.",
+   "applyUrl": "https://www.skyguide.ch/jobs/air-traffic-controllers/guardian-of-the-sky"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "EUROCONTROL MUAC",
+   "logoCode": "EU",
+   "title": "Student Air Traffic Controller",
+   "base": "Maastricht (MST), Netherlands",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Under 27 at training start",
+    "Fluent English",
+    "Pass NeurOlympics, FEAST, group exercise and interview"
+   ],
+   "extraInfo": "Upper-airspace centre for Belgium, Netherlands, Luxembourg and NW Germany. Two campaigns a year; about €1,700 a month to start plus housing for the first 12 months.",
+   "applyUrl": "https://atco.eurocontrol.int/"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "Avinor Air Navigation Services",
+   "logoCode": "AV",
+   "title": "Air Traffic Controller Training (Bli flygeleder 2027)",
+   "base": "Oslo, Norway",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "15 Feb 2027",
+   "requirements": [
+    "Aged 19+",
+    "Fluent Norwegian and English",
+    "Attach upper-secondary school diploma",
+    "Pass entrance tests, interview, medical and security clearance"
+   ],
+   "extraInfo": "About 2 years of training incl. ~9 months at CANI in Prague; tuition paid by Avinor and salary during the second half. Deadline is 15 February each year.",
+   "applyUrl": "https://om.avinor.no/en/career/Air-traffic-controller/"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "Airservices Australia",
+   "logoCode": "AS",
+   "title": "Trainee Air Traffic Controller",
+   "base": "Various locations, Australia",
+   "region": "Asia-Pacific",
+   "aircraft": [],
+   "license": "CASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Right to work in Australia",
+    "Calm under pressure, strong problem solving",
+    "Pass Airservices testing"
+   ],
+   "extraInfo": "Paid training with a Diploma of Aviation (Air Traffic Control). Full-time permanent. Job no. 502474.",
+   "applyUrl": "https://careers.airservicesaustralia.com/mob/en/job/502474/trainee-air-traffic-controller"
+  },
+  {
+   "featured": false,
+   "category": "atc",
+   "company": "NAV CANADA",
+   "logoCode": "NC",
+   "title": "Air Traffic Controller / Flight Service Specialist Trainee",
+   "base": "Various locations, Canada",
+   "region": "North America",
+   "aircraft": [],
+   "license": "TCCA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Right to work in Canada",
+    "Full-time attendance in basic training (37.5 h a week)",
+    "Apply through NAV CANADA's Workday portal"
+   ],
+   "extraInfo": "Paid training; location incentives for some postings.",
+   "applyUrl": "https://www.navcanada.ca/en/careers-in-aviation"
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Air Ambulance Kent Surrey Sussex",
+   "logoCode": "KS",
+   "title": "HEMS Commander – AW169",
+   "base": "Redhill (KRH), United Kingdom",
+   "region": "Europe",
+   "aircraft": [
+    "AW169"
+   ],
+   "license": "UK CAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "31 Jan 2027",
+   "requirements": [
+    "Experienced HEMS / IFR commander",
+    "UK CAA licence and Class 1 medical",
+    "See full requirements on the vacancy page"
+   ],
+   "extraInfo": "Permanent post with Air Ambulance Aviation Ltd, flying the AW169 with NVIS. Competitive pay scheme.",
+   "applyUrl": "https://aakss.livevacancies.co.uk/#/job/details/115",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Air Ambulance Kent Surrey Sussex",
+   "logoCode": "KS",
+   "title": "HEMS First Officer – AW169",
+   "base": "Redhill (KRH), United Kingdom",
+   "region": "Europe",
+   "aircraft": [
+    "AW169"
+   ],
+   "license": "UK CAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "31 Jan 2027",
+   "requirements": [
+    "UK CAA helicopter licence and Class 1 medical",
+    "Multi-crew IFR helicopter experience",
+    "See full requirements on the vacancy page"
+   ],
+   "extraInfo": "Permanent post assisting the HEMS Commander on night (NVIS) operations.",
+   "applyUrl": "https://aakss.livevacancies.co.uk/#/job/details/116",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "SAF Hélicoptères",
+   "logoCode": "SF",
+   "title": "Captain – H135 (Hoist / SAR)",
+   "base": "Sabadell (QSA), Spain",
+   "region": "Europe",
+   "aircraft": [
+    "H135"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "3,000+ hrs PIC, 20+ hrs night",
+    "Valid EASA H135 type rating and hoist rating",
+    "Catalan and Spanish mandatory, ICAO English level 4",
+    "SAR experience an advantage"
+   ],
+   "extraInfo": "Helicopter emergency and rescue operations in Catalonia.",
+   "applyUrl": "https://www.careers-page.com/aviationrecruitment/job/5W779VYR",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Avincis",
+   "logoCode": "AV",
+   "title": "Offshore Helicopter Pilots – H135 / H145 (pool)",
+   "base": "Esbjerg (EBJ), Denmark",
+   "region": "Europe",
+   "aircraft": [
+    "H135",
+    "H145"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "31 Dec 2026",
+   "requirements": [
+    "EASA ATPL(H) or CPL(H)/IR, Class 1 medical, English level 6",
+    "2,000 hrs helicopter incl. 1,000 PIC, 500 PIC multi-engine",
+    "500 hrs offshore",
+    "HHO, IFR and multi-pilot experience desirable"
+   ],
+   "extraInfo": "Expression of interest for offshore wind work from Danish bases (Esbjerg, Roskilde, Grenaa, Thorsminde).",
+   "applyUrl": "https://helicopter-jobs.com/jobs/789263848-expression-of-interest-offshore-helicopter-pilots",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Alcaline Aviation",
+   "logoCode": "AL",
+   "title": "Helicopter Captain – AS355 NP",
+   "base": "Redhill (KRH), United Kingdom",
+   "region": "Europe",
+   "aircraft": [
+    "Helicopter"
+   ],
+   "license": "UK CAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "2,000 hrs helicopter, 100 hrs IFR, 200 hrs twin-turbine",
+    "UK CAA CPL(H) IR or ATPL(H), current AS355 rating",
+    "Class 1 medical, CAT command experience",
+    "Live within 30 min of Redhill"
+   ],
+   "extraInfo": "Charter flying, immediate start. Email CV and hours to charter@alcaline-aviation.com.",
+   "applyUrl": "https://helicopter-jobs.com/jobs/845321454-full-time-as355-np-helicopter-pilot-captain",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "NHV Group",
+   "logoCode": "NH",
+   "title": "Type Rating Examiner (TRE) – AW139 Offshore",
+   "base": "Den Helder (DHR), Netherlands",
+   "region": "Europe",
+   "aircraft": [
+    "AW139"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "UK and EASA ATPL(H) – UK licence essential",
+    "Current offshore PIC on the AW139",
+    "Current AW139 TRI/E",
+    "TRE B4 an advantage"
+   ],
+   "extraInfo": "Training and checking role with travel to other NHV bases and the Helsinki simulator.",
+   "applyUrl": "https://helicopter-jobs.com/jobs/884309188-type-rating-examiner-tre-aw139",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Toll Helicopters",
+   "logoCode": "TH",
+   "title": "Pilot – Crash Response Helicopter (SAR)",
+   "base": "Townsville (TSV), Australia",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "AW139"
+   ],
+   "license": "CASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "CASA CPL(H) with SAR PIC ratings, Class 1 medical",
+    "2,000 hrs total, 1,500 PIC turbine, 500 PIC multi-engine",
+    "100 hrs NVIS, Grade 1 NVG, multi-engine command IR",
+    "AW139 type rating highly desirable"
+   ],
+   "extraInfo": "Start Q1 2027. Must obtain NV1 security clearance and ASIC.",
+   "applyUrl": "https://helicopter-jobs.com/jobs/856325039-crash-response-helicopter",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Sayap Garuda Indah (SGI)",
+   "logoCode": "SG",
+   "title": "Helicopter Pilot – H135",
+   "base": "Rote, Indonesia",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "H135"
+   ],
+   "license": "ICAO",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "CPL(H) or ATPL(H), Class 1 medical",
+    "H135 rating with 100+ hrs on type in the last 12 months",
+    "2,000 hrs helicopter, 500 multi-engine",
+    "Remote-area experience"
+   ],
+   "extraInfo": "6/6 touring roster. Also email talent.hub@sgi-aero.com.",
+   "applyUrl": "https://helicopter-jobs.com/jobs/853809420-h135-helicopter-pilot",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "PHI Health",
+   "logoCode": "PH",
+   "title": "HAA Pilot – EC145 SPIFR NVG",
+   "base": "Cleveland, Ohio, United States",
+   "region": "North America",
+   "aircraft": [
+    "H145"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "FAA commercial + instrument helicopter, first-class medical",
+    "2,000 hrs total, 1,500 helicopter, 1,000 PIC, 500 turbine",
+    "75 instrument hrs and NVG time per CAMTS",
+    "Weight limit 235 lbs"
+   ],
+   "extraInfo": "Sign-on bonus up to $75,000. 7 on / 7 off with paid travel.",
+   "applyUrl": "https://helijobs.net/2026/12/phi-health-ec145-spifr-nvg-haa-pilot-ohio/",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Coulson Aviation",
+   "logoCode": "CA",
+   "title": "Pilot in Command – S-61 (Wildfire)",
+   "base": "United States (live anywhere)",
+   "region": "North America",
+   "aircraft": [
+    "S61"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "FAA commercial rotorcraft + instrument helicopter",
+    "PIC on S-61 or similar",
+    "2,500 hrs PIC helicopter preferred",
+    "Meet USFS PIC requirements"
+   ],
+   "extraInfo": "Day and night firefighting. Travel to assignments provided.",
+   "applyUrl": "https://helicopter-jobs.com/jobs/828735885-s-61-pilot-in-command",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Falcon Aviation",
+   "logoCode": "FA",
+   "title": "Captain – AW169 (Touring)",
+   "base": "Kuwait City (KWI), Kuwait",
+   "region": "Middle East",
+   "aircraft": [
+    "AW169"
+   ],
+   "license": "GCAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "GCAA / EASA / FAA ATPL or CPL with IR",
+    "AW169 type rating on licence",
+    "5,000+ hrs total, 500+ hrs PIC",
+    "Good English"
+   ],
+   "extraInfo": "8/4 touring roster. Middle East experience and GCAA licence desirable.",
+   "applyUrl": "https://www.falconaviation.ae/careers",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "HeliService USA",
+   "logoCode": "HS",
+   "title": "Captain – AW169 Offshore Hoist & NVG SAR",
+   "base": "North Kingstown, Rhode Island, United States",
+   "region": "North America",
+   "aircraft": [
+    "AW169"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "$120,000–130,000",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "FAA licence with first-class medical",
+    "Offshore IFR, hoist and NVG experience",
+    "500 hrs multi-engine helicopter"
+   ],
+   "extraInfo": "Hoisting to ships, platforms and wind turbines, day and night. $120,000–130,000 a year.",
+   "applyUrl": "https://www.glassdoor.com/job-listing/jv?jl=1010295581398",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Robinson Helicopter Company",
+   "logoCode": "RH",
+   "title": "Flight Instructor Pilot",
+   "base": "Torrance (TOA), California, United States",
+   "region": "North America",
+   "aircraft": [
+    "Robinson"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "$130,000–165,000",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "FAA CFI (helicopter)",
+    "Robinson R22/R44/R66 experience"
+   ],
+   "extraInfo": "Factory flight instructor role. $130,000–165,000 a year.",
+   "applyUrl": "https://helicopter-jobs.com/jobs/831737782-flight-instructor-pilot",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
    "category": "pilot",
    "company": "GainJet",
    "logoCode": "GJ",
@@ -559,32 +1186,6 @@
    ],
    "extraInfo": "Integrated Operations Control Centre for a widebody A330/A340 wet-lease airline: aircraft movement control, dispatch, maintenance control and crew tracking.",
    "applyUrl": "https://hifly.factorialhr.pt/job_posting/operations-controller-34485"
-  },
-  {
-   "featured": false,
-   "category": "occ",
-   "company": "Ryanair",
-   "logoCode": "FR",
-   "title": "Crew Controller – Operations Control Centre",
-   "base": "Warsaw (WAW), Poland",
-   "region": "Europe",
-   "aircraft": [
-    "B737"
-   ],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "28 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Track crew flight duties and flight time limits",
-    "Work and communicate well under pressure",
-    "Good problem-solving and telephone manner",
-    "Computer literate (MS Word, Excel)",
-    "Flexible to work shifts"
-   ],
-   "extraInfo": "Shift role in Ryanair's Operations Control Centre, solving day-to-day crewing problems and disruptions.",
-   "applyUrl": "https://careers.ryanair.com/jobs/crew-controller-3/"
   },
   {
    "featured": false,
@@ -2006,37 +2607,6 @@
   {
    "featured": false,
    "category": "pilot",
-   "company": "Breeze Airways",
-   "logoCode": "MX",
-   "title": "Airbus A220 Direct Entry Captain",
-   "base": "United States – Breeze crew bases",
-   "region": "North America",
-   "aircraft": [
-    "A220"
-   ],
-   "license": "FAA",
-   "contract": "Permanent",
-   "salary": "≈ $215–$280 / hour",
-   "posted": "22 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "FAA ATP with multi-engine rating, First-Class medical, FCC permit",
-    "3,000 hours total incl. 2,000 in Group II turbojets",
-    "500+ PIC in Group II and 500+ Part 121 PIC in the last 3 years"
-   ],
-   "extraInfo": "Captain pay about $215–$280 an hour by seniority, plus 401k match and travel benefits.",
-   "applyUrl": "https://job-boards.greenhouse.io/breezeairways/jobs/7791946003",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "non-rated",
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
    "company": "Royal Brunei Airlines",
    "logoCode": "BI",
    "title": "Airbus A320 Captain",
@@ -2343,37 +2913,6 @@
   {
    "featured": false,
    "category": "pilot",
-   "company": "Breeze Airways",
-   "logoCode": "MX",
-   "title": "Airbus A220 First Officer",
-   "base": "United States – Breeze crew bases",
-   "region": "North America",
-   "aircraft": [
-    "A220"
-   ],
-   "license": "FAA",
-   "contract": "Full-time",
-   "salary": "≈ $105–$158 / hour",
-   "posted": "22 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Age 23+, Commercial with multi-engine & instrument (ATP written if no ATP)",
-    "1,500+ total incl. 500+ turbine hours",
-    "First-Class medical, FCC permit, US work authorisation",
-    "Able to join a class within six months"
-   ],
-   "extraInfo": "FO pay about $105 an hour in year 1, rising to $158.",
-   "applyUrl": "https://job-boards.greenhouse.io/breezeairways/jobs/7686655003",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
    "company": "Airfast Indonesia",
    "logoCode": "FS",
    "title": "First Officer B737-8",
@@ -2398,129 +2937,6 @@
     "first-officer"
    ],
    "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Jetstar Airways",
-   "logoCode": "JQ",
-   "title": "Direct Entry First Officer A320/A321 – Australia",
-   "base": "Sydney (SYD) and other Jetstar ports, Australia",
-   "region": "Asia-Pacific",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "CASA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "22 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Australian CPL/ATPL with multi-engine instrument rating",
-    "CASA Class 1 medical, ELP level 6",
-    "Right to work in Australia"
-   ],
-   "extraInfo": "Expression of interest with no closing date. Bases across Jetstar's narrow-body ports.",
-   "applyUrl": "https://careers.jetstar.com/job/jetstar-australia-a320-1-first-officer-in-sydney-jid-1396",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated",
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "QantasLink",
-   "logoCode": "QF",
-   "title": "Direct Entry First Officer",
-   "base": "Cairns, Brisbane (BNE), Sydney (SYD), Melbourne (MEL) or Adelaide (ADL), Australia",
-   "region": "Asia-Pacific",
-   "aircraft": [
-    "Dash8"
-   ],
-   "license": "CASA",
-   "contract": "Permanent, full-time",
-   "salary": "AUD 79,252–94,383 + super",
-   "posted": "22 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "500+ hours total in aeroplanes",
-    "Australian ATPL(A) or CPL(A) with all ATPL theory",
-    "ME IR with 2D/3D approaches, ELP level 6, CASA Class 1",
-    "Right to work in Australia without sponsorship"
-   ],
-   "extraInfo": "AUD 79,252–94,383 plus super and allowances.",
-   "applyUrl": "https://careers.qantas.com/job/qantaslink-direct-entry-first-officer-in-melbourne-jid-559",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "National Jet Systems (QantasLink)",
-   "logoCode": "QF",
-   "title": "First Officer Airbus A220",
-   "base": "Melbourne (MEL), Australia",
-   "region": "Asia-Pacific",
-   "aircraft": [
-    "A220"
-   ],
-   "license": "CASA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "22 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "500+ fixed-wing hours plus 200 multi-engine command, turbine command or multi-crew",
-    "Australian CPL(A), full ATPL theory, ME IR with 2D/3D",
-    "CASA Class 1, ELP level 6, right to work in Australia"
-   ],
-   "extraInfo": "Melbourne first; Hobart, Canberra, Sydney and Brisbane bases planned later.",
-   "applyUrl": "https://careers.qantas.com/job/a220-aircraft-first-officer-national-jet-systems-in-melbourne-jid-1121",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Jetstar New Zealand",
-   "logoCode": "JQ",
-   "title": "First Officer A320/A321 – New Zealand",
-   "base": "Auckland (AKL) and other NZ ports",
-   "region": "Asia-Pacific",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "CAA NZ",
-   "contract": "Permanent",
-   "salary": "≈ NZD 121,796 / year",
-   "posted": "22 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "NZ CPL/ATPL with multi-engine instrument rating",
-    "Class 1 medical",
-    "Right to work in New Zealand"
-   ],
-   "extraInfo": "Starting salary about NZD 121,796. No closing date for this expression of interest.",
-   "applyUrl": "https://careers.jetstar.com/job/jetstar-new-zealand-a320-1-first-officer-in-auckland-jid-753",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated",
     "rated"
    ]
   },
@@ -3490,70 +3906,6 @@
   },
   {
    "featured": false,
-   "category": "pilot",
-   "company": "Porter Airlines",
-   "logoCode": "PD",
-   "title": "First Officer – Dash 8-400",
-   "base": "Toronto City (YTZ) or Ottawa (YOW), Canada",
-   "region": "North America",
-   "aircraft": [
-    "Dash8"
-   ],
-   "license": "TCCA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "17 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Transport Canada ATPL or IATRA",
-    "Minimum 1,000 hours total time",
-    "Legal right to work in Canada",
-    "Valid Canadian passport, or international passport with a valid US crew visa (C-1/D)",
-    "Aviation college or university degree is an asset"
-   ],
-   "extraInfo": "Existing years of service on the Dash 8-400 at other carriers are recognised for pay. Candidates below the minimums may still be considered.",
-   "applyUrl": "https://careers.flyporter.com/jobs/5320",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Porter Airlines",
-   "logoCode": "PD",
-   "title": "First Officer – Embraer E195-E2",
-   "base": "Toronto Pearson (YYZ), Canada",
-   "region": "North America",
-   "aircraft": [
-    "E2"
-   ],
-   "license": "TCCA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "17 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Transport Canada ATPL, or SAMRA and SARON exams completed",
-    "Minimum 1,500 hours total time",
-    "Legal right to work in Canada",
-    "Valid Canadian passport, or international passport with a valid US crew visa (C-1/D)",
-    "E170-family time, CARs 705 experience and jet time in busy airspace are assets"
-   ],
-   "extraInfo": "Porter plans to hire over 1,200 pilots in the next four years, with a fast upgrade to jet Captain. Candidates below the minimums may still be considered.",
-   "applyUrl": "https://careers.flyporter.com/jobs/5312",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated"
-   ]
-  },
-  {
-   "featured": false,
    "category": "mechanic",
    "company": "Air Atlanta Icelandic (via Airborne Personnel)",
    "logoCode": "CC",
@@ -3707,68 +4059,6 @@
    "typeRating": [
     "non-rated"
    ]
-  },
-  {
-   "featured": false,
-   "category": "mechanic",
-   "company": "Finnair Technical Operations",
-   "logoCode": "AY",
-   "title": "Component Mechanic – Electrical Repair Shop",
-   "base": "Helsinki-Vantaa (HEL), Finland",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "A330",
-    "A350",
-    "ATR"
-   ],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "17 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Technical or vocational qualification (e.g. electrical or similar)",
-    "Experience in a similar maintenance environment with electronics or electrical work",
-    "Good teamwork skills",
-    "Fluent spoken and written Finnish and English",
-    "Clean background (security check)"
-   ],
-   "extraInfo": "Maintains and repairs aircraft batteries and other electronic components. Mainly weekday day shifts. Ad is in Finnish.",
-   "applyUrl": "https://finnair.wd103.myworkdayjobs.com/finnair/job/Vantaa/Component-Mechanic--Shklaitekorjaamo_R266341",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
-   "category": "occ",
-   "company": "Finnair",
-   "logoCode": "AY",
-   "title": "OCC Crew Controller",
-   "base": "Helsinki-Vantaa (HEL), Finland",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "A330",
-    "A350",
-    "ATR"
-   ],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "17 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "At least 5 years experience in airline operations",
-    "CLA and EASA FTL knowledge",
-    "Jeppesen CMS crew system experience is an asset",
-    "Bachelor's degree or equivalent experience",
-    "Good written and spoken Finnish and English"
-   ],
-   "extraInfo": "24/7 shifts in the Operations Control Center at Finnair HQ near Helsinki Airport, managing daily crew roster changes and disruptions.",
-   "applyUrl": "https://finnair.wd103.myworkdayjobs.com/finnair/job/Vantaa/OCC-Crew-Controller_R266339",
-   "rank": [],
-   "typeRating": []
   },
   {
    "featured": false,
@@ -3980,39 +4270,6 @@
    "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/267",
    "rank": [],
    "typeRating": []
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Etihad Airways",
-   "logoCode": "EY",
-   "title": "Freighter First Officer (Cargo)",
-   "base": "Abu Dhabi (AUH), UAE",
-   "region": "Middle East",
-   "aircraft": [
-    "Widebody"
-   ],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "salary": "Up to AED 232,500 / year tax-free",
-   "posted": "11 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Option A: 2,500+ total hrs, 1,500+ hrs multi-crew glass cockpit and 1,000+ hrs on Boeing or Airbus FBW widebody",
-    "Option B: 3,000+ total hrs incl. 2,000+ hrs on any widebody",
-    "Currently flying Boeing or Airbus (or within the last 12 months), type rating valid at least 2 months at joining",
-    "Unrestricted or frozen ICAO ATPL and current Class 1 Medical",
-    "Under 50 years old on joining",
-    "English Level 4 or above"
-   ],
-   "extraInfo": "175-day working pattern. Package combines basic salary, productivity and variable pay and an annual incentive. Benefits include medical and life insurance, staff travel and end-of-service benefits.",
-   "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000164478102-freighter-first-officer",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
-   ]
   },
   {
    "featured": false,
@@ -4583,32 +4840,6 @@
   {
    "featured": false,
    "aircraft": [],
-   "license": "",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "11 Dec 2026",
-   "closes": "18 Dec 2026",
-   "requirements": [
-    "Bachelor's degree in Business, Data Science, Mathematics, Engineering or related field",
-    "Familiarity with GA4, Excel and data visualisation tools",
-    "Fluent Greek and English",
-    "Digital analytics or tracking experience is an advantage",
-    "Military service completed, where applicable"
-   ],
-   "extraInfo": "Digital & eCommerce team: website and app reporting (GA4, Data Studio), tracking with Google Tag Manager, dashboards, A/B test and SEO analysis. Benefits listed by Aegean include flight tickets and private health insurance. Apply with a CV in English.",
-   "category": "administrative",
-   "company": "Aegean Airlines",
-   "logoCode": "AEG",
-   "title": "Digital Data Analyst",
-   "base": "Athens (ATH), Greece",
-   "region": "Europe",
-   "applyUrl": "https://jobs.aegeanair.com/job/Digital-Data-Analyst/1379667055/",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
-   "aircraft": [],
    "license": "GCAA",
    "contract": "Full-time",
    "salary": "Up to AED 10,000 / month tax-free",
@@ -4683,39 +4914,6 @@
    "applyUrl": "https://flymarathon.aero/careers/flight-operations-officer/",
    "rank": [],
    "typeRating": []
-  },
-  {
-   "featured": false,
-   "aircraft": [
-    "Embraer"
-   ],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "11 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "EASA ATPL(A)",
-    "Minimum 5,000 airline flight hours",
-    "Minimum 1,500 hours as Captain in airline operations",
-    "ICAO English Level 4",
-    "Valid Class 1 Medical",
-    "EU citizenship or unlimited residence and work permit"
-   ],
-   "extraInfo": "Entry bonus for selected candidates. Benefits include a 13th salary, company pension plan and flight privileges.",
-   "category": "pilot",
-   "company": "Air Dolomiti (Lufthansa Group)",
-   "logoCode": "EN",
-   "title": "Direct Entry Captain",
-   "base": "Florence (FLR) or Venice (VCE), Italy",
-   "region": "Europe",
-   "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=132950",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "non-rated"
-   ]
   },
   {
    "featured": false,
@@ -5079,35 +5277,6 @@
   },
   {
    "featured": false,
-   "category": "cabin",
-   "company": "Lauda Europe (Ryanair Group)",
-   "logoCode": "LDA",
-   "title": "Cabin Crew – Palma de Mallorca",
-   "base": "Palma de Mallorca (PMI), Spain",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "",
-   "contract": "Full-time, Fixed-term",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "No previous cabin crew experience needed",
-    "Unrestricted right to live and work in the EU",
-    "Height 157–188 cm",
-    "Able to swim 25 m unaided",
-    "Comfortable speaking and writing English",
-    "Flexible for early starts (from 05:00) and late finishes"
-   ],
-   "extraInfo": "Recruitment event run by Crewlink. Free cabin crew training with a €28/day per diem, 5 on / 3 off roster, uncapped sales bonus and staff travel. Candidates must complete an English assessment and a situational judgement test.",
-   "applyUrl": "https://careers.ryanair.com/jobs/lauda-cabin-crew-palma-de-mallorca/",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
    "category": "pilot",
    "company": "Wizz Air",
    "logoCode": "W6",
@@ -5258,39 +5427,6 @@
   },
   {
    "featured": false,
-   "category": "pilot",
-   "company": "easyJet",
-   "logoCode": "EZY",
-   "title": "A320 Rated Captains (2027) – London Gatwick",
-   "base": "London Gatwick (LGW), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "UK CAA",
-   "contract": "Full-time, Permanent",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "13 Dec 2026",
-   "requirements": [
-    "Valid A320 type rating at time of joining",
-    "4,000 total flying hours, incl. 500 hrs on the A320 family",
-    "500 PIC hours on jets over 30 t MTOW by induction date",
-    "UK CAA licence with a valid A320 LPC at induction",
-    "UK CAA Class 1 medical, ICAO English Level 4",
-    "Right to live and work in the UK"
-   ],
-   "extraInfo": "Permanent contract, Gatwick base only. Selection: online assessments, then an assessment centre with a simulator check. Upload passport, CV with hours breakdown, licence, medical and the last 3 logbook pages.",
-   "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17123",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
    "category": "mechanic",
    "company": "easyJet",
    "logoCode": "EZY",
@@ -5372,71 +5508,6 @@
    "typeRating": [
     "rated",
     "non-rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "British Airways",
-   "logoCode": "BA",
-   "title": "First Officer – Direct Entry, Long-haul (UK CAA)",
-   "base": "London Heathrow (LHR), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "Widebody"
-   ],
-   "license": "UK CAA",
-   "contract": "Full-time, Permanent",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "20 Jun 2027",
-   "requirements": [
-    "Current type rating and 1,500 hrs total (max 100 sim), 500 on multi-pilot turbojet/turboprop",
-    "Flying on a relevant type within the last 12 months",
-    "UK Part-FCL ATPL(A) or the hours to obtain one",
-    "UK CAA Class 1 medical, ICAO English Level 6",
-    "Height 1.57 m – 1.91 m"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://careers.ba.com/job/heathrow/first-officer-direct-entry-pilot-long-haul-uk-caa-licence-holder/22348/99148699824",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "British Airways",
-   "logoCode": "BA",
-   "title": "Senior First Officer – Direct Entry, Long & Short-haul (UK CAA)",
-   "base": "London Heathrow (LHR), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "Widebody",
-    "A320"
-   ],
-   "license": "UK CAA",
-   "contract": "Full-time, Permanent",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "20 Jun 2027",
-   "requirements": [
-    "Current type rating with 3,000 hrs on a relevant type (excl. sim)",
-    "Flying on a relevant type within the last 12 months",
-    "UK Part-FCL ATPL(A) or the hours to obtain one",
-    "UK CAA Class 1 medical, ICAO English Level 6",
-    "Right to work in the UK (BA can sponsor a Skilled Worker visa for this campaign)"
-   ],
-   "extraInfo": "Pension with up to 15% employer contribution.",
-   "applyUrl": "https://careers.ba.com/job/heathrow/senior-first-officer-direct-entry-pilot-long-haul-and-short-haul-uk-caa-licence-holder/22348/101080647488",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
    ]
   },
   {
@@ -5548,224 +5619,6 @@
   },
   {
    "featured": false,
-   "category": "pilot",
-   "company": "Jet2.com",
-   "logoCode": "LS",
-   "title": "A320/A321 Type Rated Captain – London Luton",
-   "base": "London Luton (LTN), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "UK CAA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Valid A320/A321 type rating",
-    "3,000 factorised hrs with 1,000 hrs PIC on type",
-    "Valid UK-issued pilot licence, Class 1 medical",
-    "English Language Proficiency Level 5 or above"
-   ],
-   "extraInfo": "High basic salary (not hours dependent), stable basing confirmed at offer.",
-   "applyUrl": "https://jet2careers.com/vacancy/7727",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Jet2.com",
-   "logoCode": "LS",
-   "title": "A320/A321 Type Rated Captain – London Gatwick",
-   "base": "London Gatwick (LGW), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "UK CAA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Valid A320/A321 type rating",
-    "3,000 factorised hrs with 1,000 hrs PIC on type",
-    "Valid UK-issued pilot licence, Class 1 medical",
-    "English Language Proficiency Level 5 or above"
-   ],
-   "extraInfo": "High basic salary (not hours dependent), stable basing confirmed at offer.",
-   "applyUrl": "https://jet2careers.com/vacancy/7728",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Jet2.com",
-   "logoCode": "LS",
-   "title": "B737 Type Rated Captain – London Stansted",
-   "base": "London Stansted (STN), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "B737"
-   ],
-   "license": "UK CAA",
-   "contract": "Permanent",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Valid B737 type rating",
-    "3,000 factorised hrs with 1,000 hrs PIC on type",
-    "Valid UK-issued pilot licence, Class 1 medical",
-    "English Language Proficiency Level 5 or above"
-   ],
-   "extraInfo": "High basic salary (not hours dependent), stable basing confirmed at offer.",
-   "applyUrl": "https://jet2careers.com/vacancy/7729",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "KLM Royal Dutch Airlines",
-   "logoCode": "KLM",
-   "title": "Experienced Pilot",
-   "base": "Amsterdam Schiphol (AMS), Netherlands",
-   "region": "Europe",
-   "aircraft": [
-    "B737",
-    "Embraer",
-    "Widebody"
-   ],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "€3,300–€5,500/month, then €5,500–€8,300 after type rating (gross, indicative)",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "EASA (frozen) ATPL(A) with valid multi-pilot type rating",
-    "ME IR with PBN, English LPE 6, EASA Class 1 medical",
-    "500 hrs on multi-engine aircraft over 5,700 kg (or active military pilot)",
-    "150 of those hrs in commercial aviation in the last 12 months"
-   ],
-   "extraInfo": "Start as First Officer on the European fleet or Second Officer on widebody. Open until filled.",
-   "applyUrl": "https://careers.klm.com/en/jobs/experienced-pilot/20882",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "Martinair Cargo (KLM)",
-   "logoCode": "MP",
-   "title": "First Officer B747-400F Full Freighter",
-   "base": "Amsterdam Schiphol (AMS), Netherlands",
-   "region": "Europe",
-   "aircraft": [
-    "B747",
-    "Widebody"
-   ],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "€5,600–€7,000/month gross (indicative)",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "EASA ATPL or frozen ATPL, Class 1 medical, English LPE 6",
-    "IR(A)-ME, MCC, multi-pilot type rating, PBN and UPRT",
-    "1,000 hrs multi-engine over 5,700 kg incl. 100 hrs PIC",
-    "150 commercial hrs in the last 12 months",
-    "European passport and Dutch language (or willingness to learn)"
-   ],
-   "extraInfo": "Employed by KLM and assigned to the Martinair cargo operation.",
-   "applyUrl": "https://careers.klm.com/en/jobs/first-officer-b747-full-freighter/19502",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
-   ]
-  },
-  {
-   "featured": false,
-   "category": "mechanic",
-   "company": "Virgin Atlantic",
-   "logoCode": "VS",
-   "title": "B1 Certifying Engineer",
-   "base": "London Heathrow (LHR), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "A330",
-    "A350",
-    "B787"
-   ],
-   "license": "UK CAA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "20 Dec 2026",
-   "requirements": [
-    "UK CAA Part-66 B1 licence",
-    "Certifying engineer experience incl. supervising small teams",
-    "Recent hands-on line and/or base maintenance",
-    "Full UK driving licence"
-   ],
-   "extraInfo": "A330/A350/B787 experience desirable. Applications reviewed on a rolling basis. Competitive salary plus shift allowance.",
-   "applyUrl": "https://careers.virginatlantic.com/search-and-apply/b1-certifying-engineer",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
-   "category": "mechanic",
-   "company": "Virgin Atlantic",
-   "logoCode": "VS",
-   "title": "B2 Certifying Engineer",
-   "base": "London Heathrow (LHR), United Kingdom",
-   "region": "Europe",
-   "aircraft": [
-    "A330",
-    "A350",
-    "B787"
-   ],
-   "license": "UK CAA",
-   "contract": "Full-time, Permanent (37.5 hrs/week, shifts)",
-   "salary": "Competitive + shift allowance",
-   "posted": "12 Dec 2026",
-   "closes": "20 Dec 2026",
-   "requirements": [
-    "UK CAA Part-66 B2 licence",
-    "Company approvals on one or more widebody types (A330, A350 or B787, RR Trent)",
-    "Proven certifying engineer experience, incl. supervising small teams",
-    "Recent hands-on line and/or base maintenance experience",
-    "Full UK driving licence"
-   ],
-   "extraInfo": "Heathrow hangar. Applications reviewed on a rolling basis and the advert may close early.",
-   "applyUrl": "https://careers.virginatlantic.com/search-and-apply/b2-certifying-engineer",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
    "category": "cabin",
    "company": "Norwegian",
    "logoCode": "NAX",
@@ -5789,32 +5642,6 @@
    ],
    "extraInfo": "",
    "applyUrl": "https://careers.norwegian.com/job/Stockholm-Arlanda-Join-our-crew-as-a-Summerbird-in-Stockholm-190-60/1373943357/",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
-   "category": "occ",
-   "company": "Vueling",
-   "logoCode": "VY",
-   "title": "Dispatch & Ops Engineering Safety and Compliance Officer",
-   "base": "Viladecans – Barcelona, Spain",
-   "region": "Europe",
-   "aircraft": [],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "Degree in Aerospace Engineering or Aeronautical Management, or extensive flight dispatch / iOCC experience",
-    "2 years in iOCC and/or Operations Engineering roles",
-    "Good knowledge of EASA regulations and Safety Management Systems",
-    "Experience with compliance audits and non-conformity management",
-    "English C1 and fluent Spanish"
-   ],
-   "extraInfo": "Oversees safety risks in the iOCC and Operations Engineering and runs compliance audits of the AOC and contracted providers. Benefits: flight benefits, variable pay, flexible benefits and health programme.",
-   "applyUrl": "https://careers.vueling.com/jobs/8784165-dispatch-and-ops-engineering-safety-compliance-officer",
    "rank": [],
    "typeRating": []
   },
@@ -5879,72 +5706,6 @@
   },
   {
    "featured": false,
-   "category": "pilot",
-   "company": "easyJet",
-   "logoCode": "EZY",
-   "region": "Europe",
-   "license": "UK CAA",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "extraInfo": "Permanent contract, Manchester base only. Selection: online assessments, then an assessment centre with a simulator check.",
-   "title": "A320 Rated Captains (2027) – Manchester",
-   "base": "Manchester (MAN), United Kingdom",
-   "aircraft": [
-    "A320"
-   ],
-   "contract": "Full-time, Permanent",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "rated"
-   ],
-   "requirements": [
-    "Valid A320 type rating at time of joining",
-    "4,000 total flying hours, incl. 500 hrs on the A320 family",
-    "500 PIC hours on jets over 30 t MTOW by induction date",
-    "UK CAA licence with a valid A320 LPC at induction",
-    "UK CAA Class 1 medical, ICAO English Level 4",
-    "Right to live and work in the UK"
-   ],
-   "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17417"
-  },
-  {
-   "featured": false,
-   "category": "pilot",
-   "company": "easyJet",
-   "logoCode": "EZY",
-   "region": "Europe",
-   "license": "UK CAA",
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "13 Dec 2026",
-   "extraInfo": "easyJet pays for the A320 type rating (with a contractual bond), followed by the operator conversion course. Gatwick base only.",
-   "title": "Non-Type Rated Captains (2027) – London Gatwick",
-   "base": "London Gatwick (LGW), United Kingdom",
-   "aircraft": [
-    "A320"
-   ],
-   "contract": "Full-time, Permanent",
-   "rank": [
-    "captain"
-   ],
-   "typeRating": [
-    "non-rated"
-   ],
-   "requirements": [
-    "Commercial passenger Captain on jets over 30 t MTOW within the last 12 months",
-    "4,000 total flying hours",
-    "1,000 PIC hours on jets over 30 t MTOW by induction date",
-    "UK CAA licence and Class 1 medical, ICAO English Level 4",
-    "Right to live and work in the UK",
-    "Available to start an A320 type rating course in February 2027"
-   ],
-   "applyUrl": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17124"
-  },
-  {
-   "featured": false,
    "salary": "",
    "posted": "12 Dec 2026",
    "closes": "",
@@ -5969,33 +5730,6 @@
    ],
    "extraInfo": "Separate listings for each base; this link opens the Sydney one. Customer service, hospitality, retail, nursing or hotel backgrounds are welcome.",
    "applyUrl": "https://careers.virginaustralia.com/jobs/cabin-crew-sydney-nsw-australia",
-   "rank": [],
-   "typeRating": []
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "12 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Virgin Australia",
-   "logoCode": "VA",
-   "title": "Aircraft Maintenance Engineer",
-   "base": "Australia-wide (incl. Sydney)",
-   "region": "Asia-Pacific",
-   "aircraft": [
-    "B737"
-   ],
-   "license": "CASA",
-   "contract": "Full-time",
-   "requirements": [
-    "Experience in aircraft line and heavy maintenance",
-    "Certificate IV in Aeroskills or equivalent experience",
-    "Understanding of flight operations, flight safety and airworthiness",
-    "Strong teamwork and problem-solving skills"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://careers.virginaustralia.com/jobs/aircraft-maintenance-engineer-australia-wide-australia-sydney-nsw",
    "rank": [],
    "typeRating": []
   },
@@ -6250,59 +5984,6 @@
    "featured": false,
    "salary": "",
    "posted": "14 Dec 2026",
-   "closes": "20 Dec 2026",
-   "category": "occ",
-   "company": "Emirates",
-   "logoCode": "EK",
-   "title": "Flight Dispatch Duty Manager",
-   "base": "Dubai (DXB), UAE",
-   "region": "Middle East",
-   "aircraft": [],
-   "license": "GCAA",
-   "contract": "",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Experienced licensed flight dispatcher (GCAA CAAP 17)",
-    "Leads contingency planning for irregular operations and diversions",
-    "Daily liaison with ATC and CFMU to optimise routes"
-   ],
-   "extraInfo": "Senior role overseeing flight dispatch and cost-optimised mission profiles.",
-   "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/27707"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "15 Dec 2026",
-   "category": "occ",
-   "company": "Emirates",
-   "logoCode": "EK",
-   "title": "Maintenance Control Duty Engineer",
-   "base": "Dubai (DXB), UAE",
-   "region": "Middle East",
-   "aircraft": [
-    "B777",
-    "A380",
-    "A350"
-   ],
-   "license": "GCAA",
-   "contract": "",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Bachelor's in aeronautical/mechanical/avionics engineering or a maintenance engineering licence",
-    "At least 8 years in engineering maintenance control",
-    "LAE licence with at least 2 Emirates type approvals (B777/A380/A350)",
-    "Fully conversant with air legislation"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.emiratesgroupcareers.com/search-and-apply/25517"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
    "closes": "",
    "category": "mechanic",
    "company": "Emirates",
@@ -6532,35 +6213,6 @@
    "category": "mechanic",
    "company": "Etihad Airways",
    "logoCode": "EY",
-   "title": "B2 Aircraft Engineer – Base Maintenance",
-   "base": "Abu Dhabi (AUH), UAE",
-   "region": "Middle East",
-   "aircraft": [
-    "A320",
-    "A350",
-    "B787",
-    "B777"
-   ],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Valid AML: GCAA, EASA Part-66 or ICAO (convertible to GCAA)",
-    "7–10 years of aircraft maintenance, incl. 5+ years certifying",
-    "High school certificate, diploma or degree"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000163433058"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Etihad Airways",
-   "logoCode": "EY",
    "title": "Riding Engineer (Line Maintenance International)",
    "base": "Abu Dhabi (AUH), UAE",
    "region": "Middle East",
@@ -6578,53 +6230,6 @@
    ],
    "extraInfo": "Flies with the aircraft to support maintenance at outstations.",
    "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160827397"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Etihad Airways",
-   "logoCode": "EY",
-   "title": "Reliability Engineer",
-   "base": "Abu Dhabi (AUH), UAE",
-   "region": "Middle East",
-   "aircraft": [],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Engineering degree meeting Chartered Engineer eligibility",
-    "3 years in airline engineering, or 5 years in technical commercial aviation with a CAR-66 licence",
-    "Strong analytical skills and knowledge of RCM"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000166912669"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Etihad Airways",
-   "logoCode": "EY",
-   "title": "Production Planning Engineer",
-   "base": "Abu Dhabi (AUH), UAE",
-   "region": "Middle East",
-   "aircraft": [],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Degree in aeronautical, mechanical or electrical/electronic engineering (Chartered Engineer eligible) with 3 years' related experience, or",
-    "A diploma or aircraft licence with relevant experience"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000166404170"
   },
   {
    "featured": false,
@@ -6702,53 +6307,6 @@
    ],
    "extraInfo": "",
    "applyUrl": "https://jobs.smartrecruiters.com/EtihadAirways5/744000160536448"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "occ",
-   "company": "Air Arabia",
-   "logoCode": "G9",
-   "title": "OCC Duty Manager",
-   "base": "Sharjah (SHJ), UAE",
-   "region": "Middle East",
-   "aircraft": [],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Bachelor's degree in aerospace, engineering, aviation operations or related field",
-    "Experience leading airline operations control"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/16703"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "occ",
-   "company": "Air Arabia",
-   "logoCode": "G9",
-   "title": "Flight Monitoring Control (FMC) Agent",
-   "base": "Pune, India",
-   "region": "Asia-Pacific",
-   "aircraft": [],
-   "license": "",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "High secondary diploma or equivalent",
-    "At least 2 years in aviation operational activities",
-    "Fluent English"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/17655"
   },
   {
    "featured": false,
@@ -6946,81 +6504,6 @@
    "category": "mechanic",
    "company": "Air Arabia",
    "logoCode": "G9",
-   "title": "B2 Technician – Base Maintenance",
-   "base": "Sharjah (SHJ), UAE",
-   "region": "Middle East",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "At least 2 years maintaining large commercial aircraft",
-    "Able to obtain a UAE driving licence"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/18286"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Air Arabia",
-   "logoCode": "G9",
-   "title": "Wheel & Brake Technician",
-   "base": "Sharjah (SHJ), UAE",
-   "region": "Middle East",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "At least 2 years maintaining large commercial aircraft",
-    "Able to obtain a UAE driving licence"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/18290"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Air Arabia",
-   "logoCode": "G9",
-   "title": "Cabin Technician – Base Maintenance",
-   "base": "Sharjah (SHJ), UAE",
-   "region": "Middle East",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "GCAA",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "At least 2 years maintaining large commercial aircraft",
-    "Able to obtain a UAE driving licence"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/18184"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "Air Arabia",
-   "logoCode": "G9",
    "title": "B1 Certifying Engineer – Morocco",
    "base": "Morocco",
    "region": "Africa",
@@ -7136,32 +6619,6 @@
    ],
    "extraInfo": "",
    "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/18256"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "cabin",
-   "company": "Air Arabia",
-   "logoCode": "G9",
-   "title": "Cabin Crew Recruitment – Alexandria",
-   "base": "Alexandria, Egypt",
-   "region": "Africa",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Age 20–30 (up to 32 for experienced crew)",
-    "Diploma or Higher Secondary Certificate (travel/tourism diploma a plus)",
-    "Fluent English; other languages an advantage"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://www.airarabiagroupcareers.com/gb/en/job/18260"
   },
   {
    "featured": false,
@@ -7766,32 +7223,7 @@
    "featured": false,
    "salary": "",
    "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "occ",
-   "company": "Hi Fly",
-   "logoCode": "5K",
-   "title": "Crew Controller (H24 shifts)",
-   "base": "Lisbon, Portugal",
-   "region": "Europe",
-   "aircraft": [],
-   "license": "EASA",
-   "contract": "Full-time, shifts",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Aviation industry experience an advantage",
-    "Knowledge of EU-OPS Subpart Q (flight and duty time limitations) an advantage",
-    "Clear communication and multicultural awareness",
-    "Available for 24/7 shifts"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://hifly.factorialhr.pt/job_posting/crew-controller-h24-shifts-68529"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
+   "closes": "30 Dec 2026",
    "category": "pilot",
    "company": "Bulgaria Air",
    "logoCode": "FB",
@@ -7824,7 +7256,7 @@
    "featured": false,
    "salary": "",
    "posted": "14 Dec 2026",
-   "closes": "",
+   "closes": "30 Dec 2026",
    "category": "pilot",
    "company": "Bulgaria Air",
    "logoCode": "FB",
@@ -7885,7 +7317,7 @@
    "featured": false,
    "salary": "",
    "posted": "14 Dec 2026",
-   "closes": "",
+   "closes": "30 Dec 2026",
    "category": "mechanic",
    "company": "Bulgaria Air",
    "logoCode": "FB",
@@ -8170,32 +7602,6 @@
    ],
    "extraInfo": "",
    "applyUrl": "https://mycareer.airasia.com/gb/en/job/JR0024557"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "mechanic",
-   "company": "AirAsia",
-   "logoCode": "AK",
-   "title": "Maintenance Planning Engineer",
-   "base": "Kuala Lumpur (KUL), Sepang, Malaysia",
-   "region": "Asia-Pacific",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "CAAM",
-   "contract": "Full-time",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Bachelor's degree or diploma in engineering or related field",
-    "5+ years in aircraft maintenance planning",
-    "Forecast and control maintenance in line with regulatory and OEM requirements"
-   ],
-   "extraInfo": "",
-   "applyUrl": "https://mycareer.airasia.com/gb/en/job/JR0035664"
   },
   {
    "featured": false,
@@ -8930,34 +8336,6 @@
    "category": "cabin",
    "company": "Jet2.com",
    "logoCode": "LS",
-   "title": "Cabin Crew – Birmingham (Summer 2027)",
-   "base": "Birmingham (BHX), UK",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "B737"
-   ],
-   "license": "UK CAA",
-   "contract": "Fixed term, rostered",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Friendly, safety-focused and customer-minded",
-    "Must live within 50 miles of the base or commute in 75 minutes (standby duties)",
-    "Comfortable with early starts and handling onboard emergencies and first aid",
-    "Right to work in the UK"
-   ],
-   "extraInfo": "4-week CAA-approved paid training course with no upfront cost.",
-   "applyUrl": "https://jet2careers.com/vacancy/7719/"
-  },
-  {
-   "featured": false,
-   "salary": "OTE £35,200+ (pro rata, incl. commission, flight duty and sector pay)",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "cabin",
-   "company": "Jet2.com",
-   "logoCode": "LS",
    "title": "Cabin Crew – Bournemouth (Summer 2027)",
    "base": "Bournemouth (BOH), UK",
    "region": "Europe",
@@ -8977,95 +8355,6 @@
    ],
    "extraInfo": "4-week CAA-approved paid training course with no upfront cost.",
    "applyUrl": "https://jet2careers.com/vacancy/7720/"
-  },
-  {
-   "featured": false,
-   "salary": "OTE £35,200+ (pro rata, incl. commission, flight duty and sector pay)",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "cabin",
-   "company": "Jet2.com",
-   "logoCode": "LS",
-   "title": "Cabin Crew – Belfast (Summer 2027)",
-   "base": "Belfast International (BFS), UK",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "B737"
-   ],
-   "license": "UK CAA",
-   "contract": "Fixed term, rostered",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Friendly, safety-focused and customer-minded",
-    "Must live within 50 miles of the base or commute in 75 minutes (standby duties)",
-    "Comfortable with early starts and handling onboard emergencies and first aid",
-    "Right to work in the UK"
-   ],
-   "extraInfo": "4-week CAA-approved paid training course with no upfront cost.",
-   "applyUrl": "https://jet2careers.com/vacancy/7712/"
-  },
-  {
-   "featured": false,
-   "salary": "OTE £35,200+ (pro rata, incl. commission, flight duty and sector pay)",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "cabin",
-   "company": "Jet2.com",
-   "logoCode": "LS",
-   "title": "Cabin Crew – Manchester (Summer 2027)",
-   "base": "Manchester (MAN), UK",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "B737"
-   ],
-   "license": "UK CAA",
-   "contract": "Fixed term, rostered",
-   "rank": [],
-   "typeRating": [],
-   "requirements": [
-    "Friendly, safety-focused and customer-minded",
-    "Must live within 50 miles of the base or commute in 75 minutes (standby duties)",
-    "Comfortable with early starts and handling onboard emergencies and first aid",
-    "Right to work in the UK"
-   ],
-   "extraInfo": "4-week CAA-approved paid training course with no upfront cost.",
-   "applyUrl": "https://jet2careers.com/vacancy/7713/"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "14 Dec 2026",
-   "closes": "",
-   "category": "pilot",
-   "company": "Jet2.com",
-   "logoCode": "LS",
-   "title": "Non Type-Rated Pilots – 2027 Talent Pool (A320 or B737, all ranks)",
-   "base": "UK bases (confirmed at offer)",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "B737"
-   ],
-   "license": "UK CAA",
-   "contract": "Permanent",
-   "rank": [
-    "captain",
-    "first-officer"
-   ],
-   "typeRating": [
-    "non-rated"
-   ],
-   "requirements": [
-    "UK CAA licence for the rank applied for",
-    "Captains: 3,000 factorised hours incl. 1,000 hrs PIC",
-    "Valid UK Class 1 medical",
-    "Right to live and work in the UK"
-   ],
-   "extraInfo": "High basic salary not tied to hours, stable basing confirmed at offer, and a seniority-based base transfer policy.",
-   "applyUrl": "https://jet2careers.com/vacancy/6905/"
   },
   {
    "featured": false,
@@ -9300,34 +8589,6 @@
     "Living in, or able to live in, Northern Cyprus"
    ],
    "applyUrl": "https://www.kariyer.net/is-ilani/pegasus-havayollari-a-s-kabin-memuru-kibris-4612931"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "15 Dec 2026",
-   "closes": "",
-   "rank": [],
-   "typeRating": [],
-   "extraInfo": "",
-   "contract": "Full-time, on-site",
-   "category": "mechanic",
-   "company": "Volotea",
-   "logoCode": "V7",
-   "title": "Powerplant Engineer (CAMO)",
-   "base": "Barcelona (BCN), Spain",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "EASA",
-   "requirements": [
-    "Bachelor's degree in aircraft engineering or equivalent",
-    "3+ years in a CAMO engineering environment; powerplant experience desirable",
-    "A320, Airbus and CFM manuals experience desirable",
-    "Good knowledge of EASA regulations and AMOS",
-    "English essential, fluent Spanish recommended"
-   ],
-   "applyUrl": "https://volotea.teamtailor.com/jobs/8643466-powerplant-engineer"
   },
   {
    "featured": false,
@@ -10101,37 +9362,6 @@
   },
   {
    "featured": false,
-   "salary": "From €48,674/year (collective agreement)",
-   "posted": "15 Dec 2026",
-   "closes": "",
-   "rank": [],
-   "typeRating": [],
-   "extraInfo": "Coordinates with flight operations and dispatch, keeping pilots' needs in mind.",
-   "contract": "Full-time",
-   "category": "occ",
-   "company": "Austrian Airlines (Lufthansa Group)",
-   "logoCode": "OS",
-   "title": "Flight Operations Officer",
-   "base": "Vienna (VIE), Austria",
-   "region": "Europe",
-   "aircraft": [
-    "A320",
-    "B777",
-    "B787",
-    "Embraer"
-   ],
-   "license": "EASA",
-   "requirements": [
-    "Several years experience in operational aviation",
-    "Valid flight operations officer/dispatcher licence (FAA, European) or ATPL theory",
-    "Basic technical understanding; MS Office",
-    "Confident German and English",
-    "Strong decision-making and analytical skills"
-   ],
-   "applyUrl": "https://apply.lufthansagroup.careers/index.php?ac=jobad&id=136910"
-  },
-  {
-   "featured": false,
    "salary": "",
    "posted": "15 Dec 2026",
    "closes": "",
@@ -10200,37 +9430,6 @@
    "closes": "",
    "rank": [],
    "typeRating": [],
-   "extraInfo": "Works under pressure in the DHL airline MCC at the Leipzig hub.",
-   "contract": "Permanent",
-   "category": "mechanic",
-   "company": "DHL – European Air Transport (EAT) Leipzig",
-   "logoCode": "QY",
-   "title": "MCC Troubleshooter (Maintenance Control Center)",
-   "base": "Leipzig/Halle (LEJ), Germany",
-   "region": "Europe",
-   "aircraft": [
-    "B767",
-    "B777",
-    "A330",
-    "Widebody"
-   ],
-   "license": "EASA",
-   "requirements": [
-    "EASA Part-66 B1 or B2 certifying staff licence",
-    "Minimum 5 years in maintenance work preparation and planning",
-    "Degree plus experience, or extensive aircraft maintenance experience",
-    "Very good English and German",
-    "MS Office; AMOS and/or TRAX desirable"
-   ],
-   "applyUrl": "https://careers.dhl.com/global/en/job/DPDHGLOBALAV364280ENGLOBALEXTERNAL/x"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "15 Dec 2026",
-   "closes": "",
-   "rank": [],
-   "typeRating": [],
    "extraInfo": "Pay according to collective agreement plus meal vouchers.",
    "contract": "Permanent",
    "category": "mechanic",
@@ -10252,70 +9451,6 @@
     "Good MS Office knowledge; works alone and in a team"
    ],
    "applyUrl": "https://careers.dhl.com/global/en/job/DPDHGLOBALAV380562ENGLOBALEXTERNAL/B1-and-or-B2-Aircraft-Technician-m-f-x"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "15 Dec 2026",
-   "closes": "",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
-   ],
-   "extraInfo": "ACMI flying for airline clients around the world. SmartLynx offers a loyalty bonus for First Officers.",
-   "contract": "Full-time",
-   "category": "pilot",
-   "company": "SmartLynx Airlines",
-   "logoCode": "6Y",
-   "title": "EASA A320 First Officer (Type Rated)",
-   "base": "Worldwide ACMI operations (crewing via Riga, Latvia)",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "EASA",
-   "requirements": [
-    "Valid EASA Part-FCL licence with current ME/IR",
-    "Current A320 type rating with minimum 500 block hours on A320",
-    "EASA Class 1 medical; English ICAO Level 4+",
-    "Clean criminal record",
-    "Available for worldwide operations; ETOPS experience is an advantage"
-   ],
-   "applyUrl": "https://careers.smartlynx.aero/jobs/4724470-easa-a320-first-officer"
-  },
-  {
-   "featured": false,
-   "salary": "",
-   "posted": "15 Dec 2026",
-   "closes": "",
-   "rank": [
-    "first-officer"
-   ],
-   "typeRating": [
-    "rated"
-   ],
-   "extraInfo": "Monthly base pay plus block-hour pay, per diems, accommodation and worldwide travel insurance.",
-   "contract": "7–8 month contract",
-   "category": "pilot",
-   "company": "Fly2Sky",
-   "logoCode": "F6",
-   "title": "First Officer A320 (Type Rated, Seasonal Contract)",
-   "base": "Sofia (SOF), Bulgaria & client bases",
-   "region": "Europe",
-   "aircraft": [
-    "A320"
-   ],
-   "license": "EASA",
-   "requirements": [
-    "A320 type rating; EASA licence",
-    "Minimum 1,000 hours total time",
-    "Minimum 500 hours on the A320",
-    "Class 1 medical; English ICAO Level 4+",
-    "Upload CV, licence and medical when applying"
-   ],
-   "applyUrl": "https://careers-page.com/fly2sky/job/QW8R4RX6"
   },
   {
    "featured": false,
