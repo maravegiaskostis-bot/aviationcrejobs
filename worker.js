@@ -8,9 +8,19 @@ const SUPABASE_URL = 'https://ddmzxithlbjnoegiafvv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ZqI5nM9FQSrP0vkOge85Pg_hJ0ip3C7'; // public key, read-only by the database rules
 
 const CATEGORY_PAGES = {
-  'pilot-jobs': { cats: ['pilot'], h1: 'Pilot Jobs', title: 'Pilot Jobs – Captain & First Officer Vacancies Worldwide',
+  'pilot-jobs': { cats: ['pilot'], h1: 'Pilot Jobs', title: 'Pilot Jobs 2027 – Airline Captain & First Officer Jobs Worldwide', guide: ['how-to-become-airline-pilot', 'How to become an airline pilot'],
+    faq: [['Can I get a pilot job without a type rating?', 'Yes. Many airlines hire non-type-rated first officers and train them on the A320, B737 or another type. Look for jobs marked "non-type rated" and tick that filter on the homepage.'],
+      ['How many hours do I need for my first airline job?', 'In Europe many airlines hire first officers with a frozen ATPL and around 200 hours. In the US airline first officers normally need an ATP certificate, which usually means 1,500 hours.'],
+      ['Do I apply through Aviation Crew Jobs?', 'No. Every job links to the airline\'s own careers page, and you always apply directly with the airline. Real airlines never ask you to pay to be considered for a job.'],
+      ['Which aircraft types are hiring most?', 'Airbus A320 family and Boeing 737 jobs are the most common, followed by the B787, A330, ATR and Embraer. Use the aircraft filter on the homepage to see each type.']],
     intro: 'Airline pilot jobs for captains, first officers and cadets: type-rated and non-type-rated roles on Airbus, Boeing, Embraer, ATR and more, at airlines across Europe, the Middle East and Asia.' },
-  'cabin-crew-jobs': { cats: ['cabin'], h1: 'Cabin Crew Jobs', title: 'Cabin Crew Jobs – Flight Attendant Vacancies & Open Days',
+  'flight-attendant-jobs': { cats: ['cabin'], h1: 'Flight Attendant Jobs', title: 'Flight Attendant Jobs – Airlines Hiring Now Worldwide', guide: ['how-to-become-cabin-crew', 'How to become a flight attendant'],
+    intro: 'Flight attendant jobs at airlines hiring now: open days, recruitment events and permanent and seasonal contracts, from Emirates and Qatar Airways to Ryanair, Wizz Air and VIP business jets.',
+    faq: [['Is a flight attendant the same as cabin crew?', 'Yes. "Flight attendant" is the usual word in the US, while airlines in Europe, the Middle East and Asia say "cabin crew". The job is the same: passenger safety first, then service.'],
+      ['Do I need experience to become a flight attendant?', 'Usually not. Most airlines train new flight attendants themselves. Customer service experience in hotels, restaurants or retail helps a lot.'],
+      ['What are the usual requirements?', 'Typically a minimum age of 18 or 21, fluent English, the ability to swim, a passport that lets you travel freely, and reaching the overhead lockers (often an arm-reach test around 208–212 cm).'],
+      ['How do I apply?', 'Click the job you want and apply directly on the airline\'s own website. Many airlines invite you to an open day or assessment day after your online application.']] },
+  'cabin-crew-jobs': { cats: ['cabin'], h1: 'Cabin Crew Jobs', title: 'Cabin Crew Jobs – Flight Attendant Vacancies & Open Days', guide: ['how-to-become-cabin-crew', 'How to become cabin crew'],
     intro: 'Cabin crew and flight attendant jobs, senior cabin crew roles and recruitment days at airlines around the world, with the minimum requirements for each.' },
   'aircraft-engineer-jobs': { cats: ['mechanic'], h1: 'Aircraft Engineer & Technician Jobs', title: 'Aircraft Engineer Jobs – B1, B2 & Technician Vacancies',
     intro: 'Licensed aircraft engineer (B1/B2), mechanic, technician and maintenance planning jobs at airlines and MROs worldwide.' },
@@ -273,8 +283,11 @@ async function categoryPage(request, env, key, cat) {
     <p class="lead">${esc(cat.intro)}${byCompany ? ' Currently hiring: ' + esc(byCompany) + '.' : ''}</p>
     ${promo()}
     ${list(jobs)}
-    <p><a class="btn ghost" href="/">Filter by aircraft, licence and rank on the homepage →</a></p>`;
-  return html(page(cat.title, body, { desc: cat.intro, canonical: `${SITE}/${key}` }));
+    <p><a class="btn ghost" href="/">Filter by aircraft, licence and rank on the homepage →</a></p>
+    ${cat.guide ? `<p>📚 Read our guide: <a href="/guides/${cat.guide[0]}">${esc(cat.guide[1])}</a></p>` : ''}
+    ${cat.faq ? `<h2>Frequently asked questions</h2>${cat.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}`;
+  const jsonld = cat.faq ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cat.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c') : null;
+  return html(page(cat.title, body, { desc: cat.intro, canonical: `${SITE}/${key}`, jsonld }));
 }
 
 async function jobsIndex(request, env) {
@@ -288,7 +301,7 @@ async function jobsIndex(request, env) {
     { desc: `${jobs.length} open pilot, cabin crew, aircraft engineer and airline operations jobs.`, canonical: `${SITE}/jobs` }));
 }
 
-const GUIDES = ['how-to-become-cabin-crew', 'non-type-rated-first-officer-jobs', 'airline-pilot-assessment', 'pilot-cadet-programmes', 'easa-vs-faa-pilot-licence', 'pilot-logbook-easa-fcl-050'];
+const GUIDES = ['how-to-become-airline-pilot', 'how-to-become-cabin-crew', 'non-type-rated-first-officer-jobs', 'airline-pilot-assessment', 'pilot-cadet-programmes', 'easa-vs-faa-pilot-licence', 'pilot-logbook-easa-fcl-050'];
 async function sitemap(request, env) {
   const jobs = await loadJobs(request, env);
   const today = new Date().toISOString().slice(0, 10);
@@ -405,7 +418,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
 <main>${body}</main>
-<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/air-traffic-controller-jobs">Air traffic controller jobs</a> · <a href="/helicopter-pilot-jobs">Helicopter jobs</a> · <a href="/business-jet-jobs">Business jet jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
+<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/flight-attendant-jobs">Flight attendant jobs</a> · <a href="/air-traffic-controller-jobs">Air traffic controller jobs</a> · <a href="/helicopter-pilot-jobs">Helicopter jobs</a> · <a href="/business-jet-jobs">Business jet jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24543fe7fa394bf89953540a20150945"}'></script><!-- End Cloudflare Web Analytics --></body></html>`;
 }
 
