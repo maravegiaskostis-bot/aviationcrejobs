@@ -2,6 +2,476 @@
  "jobs": [
   {
    "featured": false,
+   "category": "occ",
+   "company": "Hi Fly",
+   "logoCode": "5K",
+   "title": "Operations Controller (iOCC)",
+   "base": "Lisbon (LIS), Portugal",
+   "region": "Europe",
+   "aircraft": [
+    "A330",
+    "Widebody"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Experience in airline operations, flight dispatch or handling preferred",
+    "Fluent spoken and written English",
+    "Strong analytical skills and attention to detail",
+    "Able to work 24/7/365 shifts",
+    "Good MS Office skills"
+   ],
+   "extraInfo": "Integrated Operations Control Centre for a widebody A330/A340 wet-lease airline: aircraft movement control, dispatch, maintenance control and crew tracking.",
+   "applyUrl": "https://hifly.factorialhr.pt/job_posting/operations-controller-34485"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Ryanair",
+   "logoCode": "FR",
+   "title": "Crew Controller – Operations Control Centre",
+   "base": "Warsaw (WAW), Poland",
+   "region": "Europe",
+   "aircraft": [
+    "B737"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Track crew flight duties and flight time limits",
+    "Work and communicate well under pressure",
+    "Good problem-solving and telephone manner",
+    "Computer literate (MS Word, Excel)",
+    "Flexible to work shifts"
+   ],
+   "extraInfo": "Shift role in Ryanair's Operations Control Centre, solving day-to-day crewing problems and disruptions.",
+   "applyUrl": "https://careers.ryanair.com/jobs/crew-controller-3/"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Scoot",
+   "logoCode": "TR",
+   "title": "Operations Controller (6-month contract)",
+   "base": "Singapore (SIN), Singapore",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "A320",
+    "B787"
+   ],
+   "license": "",
+   "contract": "Contract",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Bachelor's degree in any discipline (aviation diploma with experience considered)",
+    "12-hour rotating shifts incl. weekends and holidays",
+    "Strong organisation and communication skills",
+    "Willing to learn aviation scheduling software"
+   ],
+   "extraInfo": "Operations control role at Singapore Airlines' low-cost subsidiary.",
+   "applyUrl": "https://talenthub.aeroselect.io/jobs/operations-controller-6-months-contract-singapore-KT9PGP"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "flyadeal",
+   "logoCode": "F3",
+   "title": "MCC Controller (Maintenance Control)",
+   "base": "Jeddah (JED), Saudi Arabia",
+   "region": "Middle East",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "A320 type rating and licence (CFM56/LEAP-1A)",
+    "7+ years certification experience, 5+ on A320",
+    "3+ years MCC experience",
+    "Advanced GACA regulations knowledge",
+    "AirNav X / AMOS-type systems"
+   ],
+   "extraInfo": "Maintenance control centre for Saudia Group's low-cost airline.",
+   "applyUrl": "https://talenthub.aeroselect.io/jobs/mcc-controller-jeddah-5XEXDB"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Widerøe",
+   "logoCode": "WF",
+   "title": "Flight Dispatcher – Part-time",
+   "base": "Brønnøysund (BNN), Norway",
+   "region": "Europe",
+   "aircraft": [
+    "Dash8"
+   ],
+   "license": "EASA",
+   "contract": "Part-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Good Norwegian and English, spoken and written",
+    "Good computer skills",
+    "Norwegian driving licence (class B)",
+    "Police certificate and drug test before hiring"
+   ],
+   "extraInfo": "Interviews held continuously; immediate start preferred.",
+   "applyUrl": "https://talenthub.aeroselect.io/jobs/flight-dispatcher-parttime-brnnysund-ADFKTF"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Allegiant Air",
+   "logoCode": "G4",
+   "title": "Operations Control Center (OCC) Manager",
+   "base": "Las Vegas (LAS), United States",
+   "region": "North America",
+   "aircraft": [
+    "A320",
+    "B737"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "FAA Aircraft Dispatcher certificate, or obtain within 24 months",
+    "Airline operations leadership experience",
+    "On-site in Las Vegas"
+   ],
+   "extraInfo": "Leads the OCC for a US leisure airline flying A320-family and B737 MAX.",
+   "applyUrl": "https://flightinnovation.com/jobs?role=all&sort=newest&page=1&job=49"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Avelo Airlines",
+   "logoCode": "XP",
+   "title": "Aircraft Dispatcher",
+   "base": "Houston (IAH), United States",
+   "region": "North America",
+   "aircraft": [
+    "B737",
+    "E2"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Valid FAA Aircraft Dispatcher (ADX) certificate",
+    "Part 121 dispatch knowledge preferred"
+   ],
+   "extraInfo": "Flight dispatch for a growing US low-cost airline.",
+   "applyUrl": "https://flightinnovation.com/jobs?role=all&sort=newest&page=1&job=46"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Atlas Air",
+   "logoCode": "5Y",
+   "title": "Cargo Operations Controller",
+   "base": "Erlanger (CVG), Kentucky, United States",
+   "region": "North America",
+   "aircraft": [
+    "B747",
+    "B777",
+    "Widebody"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Airline or cargo operations experience",
+    "Strong decision-making under pressure",
+    "Shift work in the operations centre"
+   ],
+   "extraInfo": "Global cargo airline flying B747 and B777 freighters.",
+   "applyUrl": "https://flightinnovation.com/jobs?role=all&sort=newest&page=1&job=51"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Republic Airways",
+   "logoCode": "YX",
+   "title": "SOC Duty Manager",
+   "base": "Carmel (Indianapolis), Indiana, United States",
+   "region": "North America",
+   "aircraft": [
+    "Embraer"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Airline system operations control experience",
+    "Leadership of dispatch / crew / maintenance control teams"
+   ],
+   "extraInfo": "System Operations Control for a large US regional airline flying Embraer E170/E175.",
+   "applyUrl": "https://flightinnovation.com/jobs?role=all&sort=newest&page=1&job=4"
+  },
+  {
+   "featured": false,
+   "category": "occ",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Flight Operations Support Agent",
+   "base": "Athens (ATH), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Good English, computer skills",
+    "Teamwork and working under time pressure",
+    "Shift work"
+   ],
+   "extraInfo": "The station's operations centre at Athens Airport, coordinating all departments for on-time departures. Permanent contract, transport card or €100 fuel card, staff discounts.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/4DCCF18E5B/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Ramp Agent (Aircraft Turnaround Coordinator)",
+   "base": "Athens (ATH), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "No airport experience needed – full training",
+    "Responsible, good time management and teamwork",
+    "Follow safety rules"
+   ],
+   "extraInfo": "Salary €1,200–1,400, permanent contract, €120/month meal vouchers, transport or fuel card, private hospital insurance. Prepares flight documents and supervises boarding and loading.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/DD790B625E/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Driver – Part-time (Athens Airport)",
+   "base": "Athens (ATH), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Part-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Valid driving licence",
+    "Fixed part-time shift",
+    "Safety-minded and reliable"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/592F680D2C/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "GSE Operators – Mykonos Airport",
+   "base": "Mykonos (JMK), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Seasonal",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Operate ground support equipment (loaders, tugs)",
+    "Good physical condition",
+    "Teamwork"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/56F3041331/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "GSE Operators – Skiathos Airport",
+   "base": "Skiathos (JSI), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Seasonal",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Operate ground support equipment (loaders, tugs)",
+    "Good physical condition",
+    "Teamwork"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/5F266028A8/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Check-in Agent – Mykonos Airport",
+   "base": "Mykonos (JMK), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Seasonal",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Good English, customer service attitude",
+    "Basic computer skills",
+    "Teamwork"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/2E05D990B6/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Ramp Agent – Mykonos Airport",
+   "base": "Mykonos (JMK), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Seasonal",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Responsible, good time management",
+    "Good English",
+    "Follow safety rules"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/94B8352FA5/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Aircraft Loaders – Mykonos Airport",
+   "base": "Mykonos (JMK), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Seasonal",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "High school certificate",
+    "Good physical condition",
+    "Follow safety rules, teamwork"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/56FE6ACC9E/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Aircraft Loaders – Kavala Airport",
+   "base": "Kavala (KVA), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Contract",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "High school certificate",
+    "Good physical condition",
+    "Follow safety rules, teamwork"
+   ],
+   "extraInfo": "Goldair Handling is the largest Greek ground handling company. No airport experience needed – full classroom and on-the-job training.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/5152CF6466/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Baggage Loading Agents – Belgrade Airport",
+   "base": "Belgrade (BEG), Serbia",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Contract",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Good physical condition",
+    "Basic English",
+    "Teamwork and safety awareness"
+   ],
+   "extraInfo": "Goldair Handling Serbia at Belgrade Nikola Tesla Airport. Training provided.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/CF05EE712C/"
+  },
+  {
+   "featured": false,
+   "category": "ground",
+   "company": "Goldair Handling",
+   "logoCode": "GH",
+   "title": "Vehicle Mechanic – Athens Airport",
+   "base": "Athens (ATH), Greece",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Vehicle / GSE mechanic experience",
+    "Diesel and hydraulic systems knowledge",
+    "Shift work"
+   ],
+   "extraInfo": "Maintains ground support vehicles at Athens Airport.",
+   "applyUrl": "https://apply.workable.com/goldair-handling-s-dot-a/j/3D09DDB285/"
+  },
+  {
+   "featured": false,
    "category": "pilot",
    "company": "Qatar Airways",
    "logoCode": "QR",

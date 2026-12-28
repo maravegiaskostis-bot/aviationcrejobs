@@ -15,10 +15,12 @@ const CATEGORY_PAGES = {
   'aircraft-engineer-jobs': { cats: ['mechanic'], h1: 'Aircraft Engineer & Technician Jobs', title: 'Aircraft Engineer Jobs – B1, B2 & Technician Vacancies',
     intro: 'Licensed aircraft engineer (B1/B2), mechanic, technician and maintenance planning jobs at airlines and MROs worldwide.' },
   'airline-operations-jobs': { cats: ['occ'], h1: 'Airline Operations Jobs', title: 'Airline Operations Jobs – OCC, Dispatch & Crew Control',
-    intro: 'Operations control, flight dispatch, crew control and maintenance control jobs at airlines worldwide.' }
+    intro: 'Operations control, flight dispatch, crew control and maintenance control jobs at airlines worldwide.' },
+  'ground-handling-jobs': { cats: ['ground'], h1: 'Ground Handling Jobs', title: 'Ground Handling Jobs – Ramp, Check-in & Airport Jobs',
+    intro: 'Airport ground handling jobs: ramp agents, check-in agents, aircraft loaders, GSE operators and drivers, many with full training and no experience needed.' }
 };
-const CAT_LABEL = { pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance & Engineering', occ: 'Operations Control', administrative: 'Administrative', other: 'Other' };
-const CAT_PAGE = { pilot: 'pilot-jobs', cabin: 'cabin-crew-jobs', mechanic: 'aircraft-engineer-jobs', occ: 'airline-operations-jobs' };
+const CAT_LABEL = { pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance & Engineering', occ: 'Operations Control', ground: 'Ground Handling', administrative: 'Administrative', other: 'Other' };
+const CAT_PAGE = { pilot: 'pilot-jobs', cabin: 'cabin-crew-jobs', mechanic: 'aircraft-engineer-jobs', occ: 'airline-operations-jobs', ground: 'ground-handling-jobs' };
 const AIRCRAFT = { A320: 'Airbus A320 Family', B737: 'Boeing 737', B787: 'Boeing 787', B777: 'Boeing 777', B747: 'Boeing 747', B767: 'Boeing 757/767',
   Embraer: 'Embraer E-Jets', E2: 'Embraer E2', ATR: 'ATR 42/72', Dash8: 'Dash 8 / Q400', CRJ: 'CRJ', Widebody: 'Widebody', Helicopter: 'Helicopter' };
 const COUNTRY = { greece: 'GR', cyprus: 'CY', uae: 'AE', 'united arab emirates': 'AE', uk: 'GB', 'united kingdom': 'GB', 'channel islands': 'GB',
@@ -392,7 +394,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
 <main>${body}</main>
-<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
+<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24543fe7fa394bf89953540a20150945"}'></script><!-- End Cloudflare Web Analytics --></body></html>`;
 }
 
