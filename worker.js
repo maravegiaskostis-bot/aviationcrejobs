@@ -22,7 +22,10 @@ const CATEGORY_PAGES = {
 const CAT_LABEL = { pilot: 'Flight Crew', cabin: 'Cabin Crew', mechanic: 'Maintenance & Engineering', occ: 'Operations Control', ground: 'Ground Handling', administrative: 'Administrative', other: 'Other' };
 const CAT_PAGE = { pilot: 'pilot-jobs', cabin: 'cabin-crew-jobs', mechanic: 'aircraft-engineer-jobs', occ: 'airline-operations-jobs', ground: 'ground-handling-jobs' };
 const AIRCRAFT = { A320: 'Airbus A320 Family', B737: 'Boeing 737', B787: 'Boeing 787', B777: 'Boeing 777', B747: 'Boeing 747', B767: 'Boeing 757/767',
-  Embraer: 'Embraer E-Jets', E2: 'Embraer E2', ATR: 'ATR 42/72', Dash8: 'Dash 8 / Q400', CRJ: 'CRJ', Widebody: 'Widebody', Helicopter: 'Helicopter' };
+  Embraer: 'Embraer E-Jets', E2: 'Embraer E2', ATR: 'ATR 42/72', Dash8: 'Dash 8 / Q400', CRJ: 'CRJ', Widebody: 'Widebody', Helicopter: 'Helicopter',
+  A220: 'Airbus A220', A330: 'Airbus A330', A350: 'Airbus A350', A380: 'Airbus A380', PC12: 'Pilatus PC-12', KingAir: 'Beechcraft King Air',
+  Global: 'Bombardier Global', Challenger: 'Bombardier Challenger', Gulfstream: 'Gulfstream', Falcon: 'Dassault Falcon', Citation: 'Cessna Citation',
+  Phenom: 'Embraer Phenom', Praetor: 'Embraer Praetor / Legacy', PC24: 'Pilatus PC-24', HondaJet: 'HondaJet', Learjet: 'Learjet', ACJ: 'ACJ / BBJ', BizJet: 'Business Jet' };
 const COUNTRY = { greece: 'GR', cyprus: 'CY', uae: 'AE', 'united arab emirates': 'AE', uk: 'GB', 'united kingdom': 'GB', 'channel islands': 'GB',
   germany: 'DE', france: 'FR', spain: 'ES', portugal: 'PT', italy: 'IT', netherlands: 'NL', ireland: 'IE', poland: 'PL', lithuania: 'LT', latvia: 'LV',
   estonia: 'EE', bulgaria: 'BG', romania: 'RO', hungary: 'HU', austria: 'AT', switzerland: 'CH', denmark: 'DK', norway: 'NO', sweden: 'SE', finland: 'FI',
@@ -320,7 +323,7 @@ function jobPosting(j, desc) {
   const EXTRA = { 'türkiye': 'TR', turkey: 'TR', belgium: 'BE', jordan: 'JO', bulgaria: 'BG', romania: 'RO', latvia: 'LV', italy: 'IT', italian: 'IT', fiumicino: 'IT', rome: 'IT',
     'gdańsk': 'PL', gdansk: 'PL', warsaw: 'PL', bergen: 'NO', stockholm: 'SE', zagreb: 'HR', zadar: 'HR', uk: 'GB', german: 'DE', germany: 'DE', argentina: 'AR', chile: 'CL',
     luxembourg: 'LU', ethiopia: 'ET', brunei: 'BN', vietnam: 'VN', indonesia: 'ID', 'salt lake city': 'US', auckland: 'NZ',
-    armenia: 'AM', georgia: 'GE', moldova: 'MD', "côte d'ivoire": 'CI', "cote d'ivoire": 'CI' };
+    armenia: 'AM', philippines: 'PH', georgia: 'GE', moldova: 'MD', "côte d'ivoire": 'CI', "cote d'ivoire": 'CI' };
   const lowBase = (j.base || '').toLowerCase();
   const code = COUNTRY[countryName.toLowerCase()] || EXTRA[countryName.toLowerCase()] ||
     Object.entries({ ...COUNTRY, ...EXTRA }).find(([k]) => k.length > 2 && new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(lowBase))?.[1];

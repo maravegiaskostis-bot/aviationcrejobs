@@ -2,6 +2,539 @@
  "jobs": [
   {
    "featured": false,
+   "category": "pilot",
+   "company": "GainJet",
+   "logoCode": "GJ",
+   "title": "First Officer – Gulfstream G550",
+   "base": "Athens (ATH), Greece",
+   "region": "Europe",
+   "aircraft": [
+    "Gulfstream"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "EASA ATPL or frozen ATPL, Class 1 medical",
+    "Valid (or recently expired) G550 type rating",
+    "1,500 hrs total, 500 hrs on type",
+    "Written references"
+   ],
+   "extraInfo": "Athens-based business jet charter operator. Apply to the Head of Training at GainJet SA (contacts on gainjet.com).",
+   "applyUrl": "https://www.avianation.com/jobs/gulfstream-g550-first-officers-4556b57c",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "GainJet Ireland",
+   "logoCode": "GJ",
+   "title": "First Officer – Gulfstream GVII / G500–G650",
+   "base": "Athens (ATH), Greece",
+   "region": "Europe",
+   "aircraft": [
+    "Gulfstream"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "1,500 hrs total",
+    "500 hrs on type",
+    "Permanent contract"
+   ],
+   "extraInfo": "Large-cabin Gulfstream operations from Athens.",
+   "applyUrl": "https://pilotsglobal.com/job/GVII-G500-G650-first-officer-gainjet_ireland-GR-5aFat45ydy",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Comlux",
+   "logoCode": "CX",
+   "title": "Type Rated First Officer – Global 6500",
+   "base": "Astana / Almaty, Kazakhstan",
+   "region": "Central Asia",
+   "aircraft": [
+    "Global"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "22 Feb 2027",
+   "requirements": [
+    "EASA CPL ME/IR or higher, Class 1 medical",
+    "2,000 hrs total, 500 hrs on type",
+    "Bombardier Global type rating",
+    "ICAO English level 4+"
+   ],
+   "extraInfo": "VIP operator, Malta AOC. Kazakhstan-based Global 6500.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/685/type-rated-first-officers-global-astana-kazakhstan-comlux-almaty",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Avcon Jet",
+   "logoCode": "AJ",
+   "title": "First Officer – Global 5000 Vision",
+   "base": "Vienna (VIE), Austria – European home base",
+   "region": "Europe",
+   "aircraft": [
+    "Global"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "21 Feb 2027",
+   "requirements": [
+    "EASA frozen ATPL, Class 1 medical",
+    "1,000 hrs total, 500 hrs on type",
+    "Valid BD700 (Global Vision) type rating",
+    "ICAO English level 4+, unrestricted passport"
+   ],
+   "extraInfo": "Roster 17 days on / 13 days off.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/679/first-officer-bombardier-global-5000-vision-avcon-jet-austria",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Avcon Jet",
+   "logoCode": "AJ",
+   "title": "First Officer – Pilatus PC-24",
+   "base": "Vienna (VIE), Austria",
+   "region": "Europe",
+   "aircraft": [
+    "PC24"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "EASA licence, Class 1 medical",
+    "PC-24 type rating"
+   ],
+   "extraInfo": "Austrian business jet operator.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/672/first-officer-pilatus-pc24-avcon-jet-austria",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Skyside",
+   "logoCode": "SK",
+   "title": "Captain – Pilatus PC-24",
+   "base": "Vienna (VIE), Austria",
+   "region": "Europe",
+   "aircraft": [
+    "PC24"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "17 Feb 2027",
+   "requirements": [
+    "1,500 hrs total, command experience",
+    "Current PC-24 type rating",
+    "EASA ATPL, Class 1 medical",
+    "Right to work in the EU"
+   ],
+   "extraInfo": "Immediate start. Business aviation and short-field experience preferred.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/643/pilatus-pc-24-captain-skyside-austria",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "MJet",
+   "logoCode": "MJ",
+   "title": "Captain – Phenom 100 (type rated or non-type rated)",
+   "base": "Bern (BRN), Switzerland",
+   "region": "Europe",
+   "aircraft": [
+    "Phenom"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "19 Jan 2027",
+   "requirements": [
+    "EASA frozen ATPL",
+    "ICAO English level 5 and fluent German",
+    "Live within 2 hours of Bern Airport",
+    "Type rating not required"
+   ],
+   "extraInfo": "Roster 20 days on / 10 days off, three-pilot base, start Q2 2027.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/670/easa-phenom-100-captain-type-rated-non-type-rated-mjet-bern",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "DAL Aviation",
+   "logoCode": "DA",
+   "title": "Captain – Citation CJ (C525)",
+   "base": "Geneva (GVA), Switzerland",
+   "region": "Europe",
+   "aircraft": [
+    "Citation"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "17 Feb 2027",
+   "requirements": [
+    "EASA ATPL, Class 1 medical",
+    "Valid C525 type rating",
+    "1,500+ hrs PIC, 500+ hrs on type",
+    "EU passport, French a strong advantage"
+   ],
+   "extraInfo": "Permanent contract. Apply by email to careers@dalaviation.aero with CV, licence and medical.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/638/dal-aviation-geneva",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Albinati Aeronautics",
+   "logoCode": "AA",
+   "title": "First Officer – Global 6000 / 6500",
+   "base": "Turin (TRN), Italy",
+   "region": "Europe",
+   "aircraft": [
+    "Global"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "EASA licence, Class 1 medical",
+    "Global 6000/6500 type rating"
+   ],
+   "extraInfo": "Swiss-Italian VIP charter operator.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/640/first-officer-global-60006500-albinati-aeronautics-torino",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Titan Aviation",
+   "logoCode": "TA",
+   "title": "Captain – Gulfstream G650",
+   "base": "Manila (MNL), Philippines",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "Gulfstream"
+   ],
+   "license": "ICAO",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "ICAO ATPL with valid IR and LPC",
+    "Current G650 type rating with PIC time on type",
+    "Class 1 medical"
+   ],
+   "extraInfo": "Southeast Asia-based business jet operation.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/652/captain-gulfstream-g650-titan-aviation-manila",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Jet Linx",
+   "logoCode": "JL",
+   "title": "SIC – Global 5000 (non-type rated)",
+   "base": "Miami Opa-locka (OPF), United States",
+   "region": "North America",
+   "aircraft": [
+    "Global"
+   ],
+   "license": "FAA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "FAA commercial or ATP certificate",
+    "Type rating not required – training provided"
+   ],
+   "extraInfo": "Based at Miami-Opa Locka Executive Airport.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/681/sic-bombardier-global-5000-based-in-djt-jet-linx-opa-locka",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "NovaJet Aviation Group",
+   "logoCode": "NJ",
+   "title": "First Officer – Falcon 900LX (non-type rated)",
+   "base": "St. John's (YYT), Canada",
+   "region": "North America",
+   "aircraft": [
+    "Falcon"
+   ],
+   "license": "TCCA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "17 Feb 2027",
+   "requirements": [
+    "TCCA ATPL, Class 1 medical, Group I IFR",
+    "2,000 hrs total, 500 ME, 500 multi-crew/jet",
+    "Canadian passport",
+    "Type rating not required"
+   ],
+   "extraInfo": "Dedicated three-pilot crew with rotational scheduling.",
+   "applyUrl": "https://bestpilotjobs.com/jobs/636/first-officer-falcon-900-lx-easy-st-johns-cyyt-novajet-aviation-group-canada",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "NetJets Europe",
+   "logoCode": "NJ",
+   "title": "First Officer – Phenom 300 / Citation Latitude",
+   "base": "Europe (home-based, Lisbon HQ)",
+   "region": "Europe",
+   "aircraft": [
+    "Phenom",
+    "Citation"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "EASA ATPL or CPL",
+    "1,500 hrs total"
+   ],
+   "extraInfo": "The world's largest fractional business jet operator.",
+   "applyUrl": "https://www.pilotnetwork.es/en/pilot-jobs-first-officer-and-captain",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "non-rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Global Jet",
+   "logoCode": "GJ",
+   "title": "Captain – Falcon 900EASy",
+   "base": "Open base, Europe",
+   "region": "Europe",
+   "aircraft": [
+    "Falcon"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "EASA ATPL",
+    "3,000 hrs total"
+   ],
+   "extraInfo": "Roster 3 weeks on / 3 weeks off. Luxembourg-based VIP operator.",
+   "applyUrl": "https://www.pilotnetwork.es/en/pilot-jobs-first-officer-and-captain",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Luxaviation UK",
+   "logoCode": "LX",
+   "title": "Captain – Gulfstream G650ER",
+   "base": "Europe-based",
+   "region": "Europe",
+   "aircraft": [
+    "Gulfstream"
+   ],
+   "license": "ICAO",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "ICAO ATPL",
+    "4,000 hrs total"
+   ],
+   "extraInfo": "Ultra-long-range VIP flying.",
+   "applyUrl": "https://www.pilotnetwork.es/en/pilot-jobs-first-officer-and-captain",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Ryanair (Corporate Flight)",
+   "logoCode": "FR",
+   "title": "Captain – Challenger 350/3500",
+   "base": "London Stansted (STN) or Bergamo (BGY)",
+   "region": "Europe",
+   "aircraft": [
+    "Challenger"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "EASA or UK CAA ATPL",
+    "3,000 hrs total"
+   ],
+   "extraInfo": "Ryanair's in-house corporate jet operation.",
+   "applyUrl": "https://www.pilotnetwork.es/en/pilot-jobs-first-officer-and-captain",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "VistaJet",
+   "logoCode": "VJ",
+   "title": "Cabin Host/ess – Europe",
+   "base": "Europe (EU-wide)",
+   "region": "Europe",
+   "aircraft": [
+    "Global",
+    "Challenger"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "1+ year First or Business Class cabin crew, VIP host or yacht crew",
+    "Right to live and work in the EU, Switzerland or UK",
+    "Two passports of the same nationality",
+    "Fluent English, clean background and drug test"
+   ],
+   "extraInfo": "Roster 17 days on / 13 days off. Training in Malta.",
+   "applyUrl": "https://careers-vistaglobal.icims.com/jobs/5648/cabin-host-ess---europe/job"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "VistaJet",
+   "logoCode": "VJ",
+   "title": "Cabin Host/ess – Hong Kong",
+   "base": "Hong Kong (HKG)",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "Global",
+    "Challenger"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Premium cabin, VIP or luxury hospitality experience",
+    "Fluent English",
+    "Willing to hold a second passport"
+   ],
+   "extraInfo": "Global private aviation; training in Malta.",
+   "applyUrl": "https://careers-vistaglobal.icims.com/jobs/5619/2026-5619/job"
+  },
+  {
+   "featured": false,
    "category": "occ",
    "company": "Hi Fly",
    "logoCode": "5K",
@@ -513,7 +1046,9 @@
    "title": "Type Rated Captain – Global (BD700)",
    "base": "Doha (DOH), Qatar",
    "region": "Middle East",
-   "aircraft": [],
+   "aircraft": [
+    "Global"
+   ],
    "license": "ICAO",
    "contract": "Full-time",
    "salary": "",
@@ -923,7 +1458,7 @@
    "region": "Europe",
    "aircraft": [
     "B787",
-    "A321"
+    "A320"
    ],
    "license": "",
    "contract": "Full-time",
@@ -950,7 +1485,7 @@
    "region": "Asia-Pacific",
    "aircraft": [
     "B787",
-    "A321"
+    "A320"
    ],
    "license": "",
    "contract": "Full-time",
@@ -1288,7 +1823,9 @@
    "title": "First Officer Citation XLS+ (UK licence)",
    "base": "Remote – Europe based",
    "region": "Europe",
-   "aircraft": [],
+   "aircraft": [
+    "Citation"
+   ],
    "license": "UK CAA",
    "contract": "Permanent, full-time",
    "salary": "",
@@ -2573,7 +3110,6 @@
    "base": "Leipzig (LEJ), Germany",
    "region": "Europe",
    "aircraft": [
-    "B757",
     "B767"
    ],
    "license": "EASA",
@@ -9643,7 +10179,6 @@
    "base": "Leipzig/Halle (LEJ), Germany",
    "region": "Europe",
    "aircraft": [
-    "B757",
     "B767",
     "B777",
     "A330",
@@ -9674,7 +10209,6 @@
    "base": "Leipzig/Halle (LEJ), Germany",
    "region": "Europe",
    "aircraft": [
-    "B757",
     "B767",
     "B777",
     "A330",
@@ -9706,7 +10240,6 @@
    "base": "Brussels (BRU), Belgium",
    "region": "Europe",
    "aircraft": [
-    "B757",
     "B767",
     "A330",
     "Widebody"
