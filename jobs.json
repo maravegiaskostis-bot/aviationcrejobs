@@ -3,6 +3,597 @@
   {
    "featured": false,
    "category": "pilot",
+   "company": "Qatar Airways",
+   "logoCode": "QR",
+   "title": "Type Rated First Officer – Boeing",
+   "base": "Doha (DOH), Qatar",
+   "region": "Middle East",
+   "aircraft": [
+    "B787",
+    "B777",
+    "B737",
+    "B747"
+   ],
+   "license": "ICAO",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "1 May 2027",
+   "requirements": [
+    "ICAO ATPL or frozen ATPL with IR",
+    "1,000 hrs total multi-crew jet time (MTOW 30 t+)",
+    "500 hrs on B787/B777/B767/B757/B747 or B737NG/MAX",
+    "Last flown on type within 12 months",
+    "Class 1 medical, ICAO English level 4+"
+   ],
+   "extraInfo": "Type-rated Boeing first officers for the Doha fleet. Tax-free package with housing.",
+   "applyUrl": "https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Boeing/68123",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "pilot",
+   "company": "Qatar Executive",
+   "logoCode": "QR",
+   "title": "Type Rated Captain – Global (BD700)",
+   "base": "Doha (DOH), Qatar",
+   "region": "Middle East",
+   "aircraft": [],
+   "license": "ICAO",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "1 Mar 2027",
+   "requirements": [
+    "ATPL (ICAO/EASA/FAA), Class 1 medical",
+    "5,000 hrs total, 2,000 hrs jet",
+    "1,500 hrs PIC multi-crew jet",
+    "500 hrs on BD-700 and current BD-700 captain",
+    "ICAO English level 4+"
+   ],
+   "extraInfo": "Business jet charter division of Qatar Airways Group, flying VIP missions worldwide.",
+   "applyUrl": "https://careers.qatarairways.com/global/JobDetail/Type-Rated-Captain-Qatar-Executive-BD700/626",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ]
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Qatar Executive",
+   "logoCode": "QR",
+   "title": "Executive Cabin Crew (Business Jets)",
+   "base": "Doha (DOH), Qatar",
+   "region": "Middle East",
+   "aircraft": [],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "5 Jan 2027",
+   "requirements": [
+    "Premium hospitality or cabin crew experience",
+    "Fluent English, more languages a plus",
+    "Willing to relocate to Doha"
+   ],
+   "extraInfo": "VIP cabin crew for Qatar Airways' private jet division. Job ref 239897.",
+   "applyUrl": "https://careers.qatarairways.com/global/SearchJobs?keyword=Executive%20Cabin%20Crew"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Ryanair",
+   "logoCode": "FR",
+   "title": "Cabin Crew Recruitment Day – Manchester (21 Jan 2027)",
+   "base": "Manchester (MAN), United Kingdom",
+   "region": "Europe",
+   "aircraft": [
+    "B737"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "20 Jan 2027",
+   "requirements": [
+    "Right to live and work in the EU / travel freely across the Ryanair network",
+    "Height about 157–188 cm",
+    "Able to swim 25 m unaided",
+    "Fluent spoken and written English",
+    "Flexible to work a shift roster"
+   ],
+   "extraInfo": "Run by Cabin Crew International. No experience needed – you are invited once your application is reviewed.",
+   "applyUrl": "https://careers.ryanair.com/jobs/cabin-crew-recruitment-day-manchester-21st-january-2027/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Ryanair",
+   "logoCode": "FR",
+   "title": "Cabin Crew Recruitment Day – London Stansted (15 Jan 2027)",
+   "base": "London Stansted (STN), United Kingdom",
+   "region": "Europe",
+   "aircraft": [
+    "B737"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "14 Jan 2027",
+   "requirements": [
+    "Right to live and work in the EU / travel freely across the Ryanair network",
+    "Height about 157–188 cm",
+    "Able to swim 25 m unaided",
+    "Fluent spoken and written English",
+    "Flexible to work a shift roster"
+   ],
+   "extraInfo": "Run by Cabin Crew International. No experience needed – you are invited once your application is reviewed.",
+   "applyUrl": "https://careers.ryanair.com/jobs/cabin-crew-recruitment-day-stansted-15th-january-2027/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Ryanair",
+   "logoCode": "FR",
+   "title": "Cabin Crew Recruitment Day – Bologna (14 Jan 2027)",
+   "base": "Bologna (BLQ), Italy",
+   "region": "Europe",
+   "aircraft": [
+    "B737"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "13 Jan 2027",
+   "requirements": [
+    "Right to live and work in the EU / travel freely across the Ryanair network",
+    "Height about 157–188 cm",
+    "Able to swim 25 m unaided",
+    "Fluent spoken and written English",
+    "Flexible to work a shift roster"
+   ],
+   "extraInfo": "Run by Crewlink. No experience needed and the cabin crew training is free.",
+   "applyUrl": "https://jobs.smartrecruiters.com/oneclick-ui/company/RyanairGroupHoldings/publication/51831f73-5112-498d-ac0f-8daa8aa97b23"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – Yerevan (13 Jan 2027)",
+   "base": "Yerevan (EVN), Armenia",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "12 Jan 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the Yerevan base on 13 Jan 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Yerevan-Cabin-Crew-Recruitment-Day-Yerevan-for-Yerevan-Base-13-January-2027-0010/1468949933/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – Kutaisi (15 Jan 2027)",
+   "base": "Kutaisi (KUT), Georgia",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "14 Jan 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the Kutaisi base on 15 Jan 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Kutaisi-Cabin-Crew-Recruitment-Day-Kutaisi-for-Kutaisi-Base-15-January-2027-4600/1468957133/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – Chisinau (15 Jan 2027)",
+   "base": "Chisinau (KIV), Moldova",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "14 Jan 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the Chisinau base on 15 Jan 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Chisinau-Cabin-Crew-Recruitment-Day-Chisinau-15-January-2027-2026/1458472233/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – Chisinau (26 Jan 2027)",
+   "base": "Chisinau (KIV), Moldova",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "25 Jan 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the Chisinau base on 26 Jan 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Chisinau-Cabin-Crew-Recruitment-Day-Chisinau-26-January-2027-2026/1458475133/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – Tirana (15 Jan 2027)",
+   "base": "Tirana (TIA), Albania",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "14 Jan 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the Tirana base on 15 Jan 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Rinas-Cabin-Crew-Recruitment-Day-Tirana-%28for-Tirana%29-15-January-2027-1504/1461073133/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – Larnaca (28 Jan 2027)",
+   "base": "Larnaca (LCA), Cyprus",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "27 Jan 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the Larnaca base on 28 Jan 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Nicosia-Cabin-Crew-Recruitment-Day-Larnaca-for-Larnaca-Base-28-January-2027-1070/1464282233/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Wizz Air",
+   "logoCode": "W6",
+   "title": "Cabin Crew Recruitment Day – London Luton (16 Feb 2027)",
+   "base": "London Luton (LTN), United Kingdom",
+   "region": "Europe",
+   "aircraft": [
+    "A320"
+   ],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "15 Feb 2027",
+   "requirements": [
+    "At least 18 years old, height 160–190 cm",
+    "Fluent English (B2), local language a plus",
+    "Able to swim",
+    "Bring an English CV with photo"
+   ],
+   "extraInfo": "Recruitment day for the London Luton base on 16 Feb 2027, 10:00 sharp. Applications close 24 hours before the event. Paid from day 1 of training.",
+   "applyUrl": "https://careers.wizzair.com/job/Luton-Cabin-Crew-Recruitment-Day-London-Luton-16-February-2027-LU2-9LY/1467309633/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Emirates",
+   "logoCode": "EK",
+   "title": "Cabin Crew Open Day – Glasgow (7 Jan 2027)",
+   "base": "Glasgow (GLA), United Kingdom – based in Dubai",
+   "region": "Europe",
+   "aircraft": [
+    "A380",
+    "B777"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "7 Jan 2027",
+   "requirements": [
+    "At least 21 years old, high school (Grade 12) education",
+    "Arm reach 212 cm on tiptoes (min height 160 cm)",
+    "Fluent English",
+    "No visible tattoos in uniform",
+    "Bring CV, passport copy and certificates on your phone"
+   ],
+   "extraInfo": "Open day starts 9:00 AM. Successful candidates relocate to Dubai with tax-free salary, free housing and transport.",
+   "applyUrl": "https://www.emiratesgroupcareers.com/cabin-crew/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Emirates",
+   "logoCode": "EK",
+   "title": "Cabin Crew Open Day – London (6 Jan 2027)",
+   "base": "London (LHR), United Kingdom – based in Dubai",
+   "region": "Europe",
+   "aircraft": [
+    "A380",
+    "B777"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "6 Jan 2027",
+   "requirements": [
+    "At least 21 years old, high school (Grade 12) education",
+    "Arm reach 212 cm on tiptoes (min height 160 cm)",
+    "Fluent English",
+    "No visible tattoos in uniform"
+   ],
+   "extraInfo": "Open day starts 9:00 AM. Relocation to Dubai with tax-free salary and free housing.",
+   "applyUrl": "https://www.emiratesgroupcareers.com/cabin-crew/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Emirates",
+   "logoCode": "EK",
+   "title": "Cabin Crew Open Day – Copenhagen (22 Jan 2027)",
+   "base": "Copenhagen (CPH), Denmark – based in Dubai",
+   "region": "Europe",
+   "aircraft": [
+    "A380",
+    "B777"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "22 Jan 2027",
+   "requirements": [
+    "At least 21 years old, high school (Grade 12) education",
+    "Arm reach 212 cm on tiptoes (min height 160 cm)",
+    "Fluent English"
+   ],
+   "extraInfo": "Open day starts 9:00 AM. Relocation to Dubai with tax-free salary and free housing.",
+   "applyUrl": "https://www.emiratesgroupcareers.com/cabin-crew/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Emirates",
+   "logoCode": "EK",
+   "title": "Cabin Crew Open Day – Trieste (3 Jan 2027)",
+   "base": "Trieste (TRS), Italy – based in Dubai",
+   "region": "Europe",
+   "aircraft": [
+    "A380",
+    "B777"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "3 Jan 2027",
+   "requirements": [
+    "At least 21 years old, high school (Grade 12) education",
+    "Arm reach 212 cm on tiptoes (min height 160 cm)",
+    "Fluent English"
+   ],
+   "extraInfo": "Open day starts 9:00 AM. Relocation to Dubai with tax-free salary and free housing.",
+   "applyUrl": "https://www.emiratesgroupcareers.com/cabin-crew/"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Riyadh Air",
+   "logoCode": "RX",
+   "title": "Cabin Crew Recruitment – Lisbon",
+   "base": "Lisbon (LIS), Portugal – based in Riyadh",
+   "region": "Europe",
+   "aircraft": [
+    "B787",
+    "A321"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "At least 21, high school certificate or higher",
+    "1 year hospitality or customer-facing experience",
+    "Height 160 cm+, arm reach 212 cm",
+    "Fluent English, confident swimmer",
+    "Willing to relocate to Riyadh"
+   ],
+   "extraInfo": "Full salary during training, global travel and career paths beyond the cabin.",
+   "applyUrl": "https://www.linkedin.com/jobs/view/4505509743"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Riyadh Air",
+   "logoCode": "RX",
+   "title": "Cabin Crew Recruitment Event – Bangkok",
+   "base": "Bangkok (BKK), Thailand – based in Riyadh",
+   "region": "Asia-Pacific",
+   "aircraft": [
+    "B787",
+    "A321"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "At least 21, high school certificate or higher",
+    "1 year hospitality or customer-facing experience",
+    "Height 160 cm+, arm reach 212 cm",
+    "Fluent English, confident swimmer",
+    "Willing to relocate to Riyadh"
+   ],
+   "extraInfo": "Recruitment event in Bangkok for Saudi Arabia's new national airline.",
+   "applyUrl": "https://www.cabincrewhub.net/2026/12/riyadh-air-cabin-crew-recruitment-event-bangkok.html"
+  },
+  {
+   "featured": false,
+   "category": "cabin",
+   "company": "Air Côte d'Ivoire",
+   "logoCode": "HF",
+   "title": "Cabin Crew (PNC) – Abidjan",
+   "base": "Abidjan (ABJ), Côte d'Ivoire",
+   "region": "Africa",
+   "aircraft": [
+    "A320",
+    "A330"
+   ],
+   "license": "",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "Bac+2/3 in communication, marketing, business or similar",
+    "Age 21–27 on 31 Dec 2026",
+    "Height 1.65–1.80 m (women) / 1.75–1.85 m (men)",
+    "Swim test (eliminatory), very good English",
+    "No visible tattoos or piercings"
+   ],
+   "extraInfo": "Send one complete file: CV, cover letter, diplomas, ID copy and a full-length photo.",
+   "applyUrl": "https://jobs.aircotedivoire.com/jobs/8556807-prenez-votre-envol-avec-nous-nous-recrutons-notre-personnel-navigant-commercial-pnc-h-f"
+  },
+  {
+   "featured": false,
+   "category": "mechanic",
+   "company": "TSMG",
+   "logoCode": "TS",
+   "title": "B1 Licensed Aircraft Engineer",
+   "base": "Manchester (MAN), United Kingdom",
+   "region": "Europe",
+   "aircraft": [],
+   "license": "UK CAA",
+   "contract": "Contract",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "UK CAA / EASA Part-66 B1 licence (or FAA A&P)",
+    "Type ratings on Airbus, Boeing or Bombardier",
+    "3+ years aircraft maintenance experience",
+    "Valid human factors training"
+   ],
+   "extraInfo": "Line maintenance, troubleshooting and inspections; mentoring junior technicians.",
+   "applyUrl": "https://jobs.lever.co/tsmg/ca9458d6-d50e-4bc7-ad1d-29c04158eceb"
+  },
+  {
+   "featured": false,
+   "category": "mechanic",
+   "company": "Jet Aviation",
+   "logoCode": "JA",
+   "title": "B1 Licensed Aircraft Maintenance Engineer",
+   "base": "Singapore (SIN), Singapore",
+   "region": "Asia-Pacific",
+   "aircraft": [],
+   "license": "EASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "B1 licence (Part-66 / CAAS) with business jet types",
+    "Scheduled and unscheduled maintenance experience",
+    "Strong troubleshooting skills"
+   ],
+   "extraInfo": "Business jet MRO at Seletar, part of General Dynamics. Requisition 5521.",
+   "applyUrl": "https://gd.com/careers/b1-licensed-aircraft-maintenance-engineer-singapore-other-sg-5521-jet-opportunity"
+  },
+  {
+   "featured": false,
+   "category": "mechanic",
+   "company": "Jet Aviation",
+   "logoCode": "JA",
+   "title": "B1 Licensed Aircraft Maintenance Engineer (LAME)",
+   "base": "Cairns (CNS), Australia",
+   "region": "Asia-Pacific",
+   "aircraft": [],
+   "license": "CASA",
+   "contract": "Full-time",
+   "salary": "",
+   "posted": "28 Dec 2026",
+   "closes": "",
+   "requirements": [
+    "CASA B1 licence",
+    "Hangar maintenance and certification experience",
+    "Work to CASA regulations"
+   ],
+   "extraInfo": "Hangar projects in Cairns, Queensland. Job ID 5768.",
+   "applyUrl": "https://gd.com/careers/b1-licensed-aircraft-maintenance-engineer-cairns-queensland-au-5768-jet-opportunity"
+  },
+  {
+   "featured": false,
+   "category": "pilot",
    "company": "Compass Cargo Airlines",
    "logoCode": "CP",
    "title": "First Officer B737-800SF (Cargo)",
