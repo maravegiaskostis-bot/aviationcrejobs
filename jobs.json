@@ -2,6 +2,529 @@
  "jobs": [
   {
    "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "31 Dec 2026",
+   "contract": "Full-time",
+   "extraInfo": "Apply on the Cyprus Airways careers portal with reference CY10627. Email applications are not accepted.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "A320"
+   ],
+   "requirements": [
+    "EASA ATPL(A) or frozen ATPL with IR(A)",
+    "A320 type rating on your EASA licence",
+    "Minimum 500 hours on the A320, last flight within 18 months",
+    "ICAO English Level 5, EASA Class 1 medical",
+    "EU citizenship or right to live and work in the EU"
+   ],
+   "category": "pilot",
+   "company": "Cyprus Airways",
+   "logoCode": "CY",
+   "title": "A320 Experienced First Officer",
+   "base": "Larnaca (LCA), Cyprus",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://recruit.exelsyslive.com/jobs/aaa9"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "31 Dec 2026",
+   "contract": "Full-time",
+   "extraInfo": "No type rating needed to apply, but successful candidates must obtain an A320 type rating before starting initial training. Reference CY10827.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "A320"
+   ],
+   "requirements": [
+    "EASA ATPL(A) or frozen ATPL with IR(A) and ME",
+    "Minimum 250 hours total time",
+    "MCC (APS MCC preferred) and Advanced UPRT",
+    "Average of at least 82% in the ATPL theory exams",
+    "ICAO English Level 5, EASA Class 1 medical, EU right to work"
+   ],
+   "category": "pilot",
+   "company": "Cyprus Airways",
+   "logoCode": "CY",
+   "title": "First Officer – Low-Hour Pilots (A320)",
+   "base": "Larnaca (LCA), Cyprus",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "non-rated"
+   ],
+   "applyUrl": "https://recruit.exelsyslive.com/jobs/aaa9"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "31 Dec 2026",
+   "contract": "Full-time",
+   "extraInfo": "Reference CY10727.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "A220"
+   ],
+   "requirements": [
+    "EASA ATPL(A) or frozen ATPL with IR(A)",
+    "Airbus A220 type rating on your EASA licence",
+    "Minimum 500 hours on the A220",
+    "ICAO English Level 5, EASA Class 1 medical",
+    "EU citizenship or right to live and work in the EU"
+   ],
+   "category": "pilot",
+   "company": "Cyprus Airways",
+   "logoCode": "CY",
+   "title": "A220 Experienced First Officer",
+   "base": "Larnaca (LCA), Cyprus",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://recruit.exelsyslive.com/jobs/aaa9"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "15 Jan 2027",
+   "contract": "Full-time",
+   "extraInfo": "Full training provided. Reference CY14740 – apply with copies of your passport and ID.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [],
+   "requirements": [
+    "High school certificate",
+    "Fluent Greek and English",
+    "Able to swim unaided, clean criminal record",
+    "Completed military service (male candidates)",
+    "EU citizenship or right to live and work in the EU"
+   ],
+   "category": "cabin",
+   "company": "Cyprus Airways",
+   "logoCode": "CY",
+   "title": "Cabin Crew Member – No Experience Needed",
+   "base": "Larnaca (LCA), Cyprus",
+   "applyUrl": "https://recruit.exelsyslive.com/jobs/aaa9",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "15 Jan 2027",
+   "contract": "Full-time",
+   "extraInfo": "Reference CY14230.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [],
+   "requirements": [
+    "Previous cabin crew experience",
+    "EASA cabin crew attestation",
+    "Fluent Greek and English",
+    "EU citizenship or right to live and work in the EU"
+   ],
+   "category": "cabin",
+   "company": "Cyprus Airways",
+   "logoCode": "CY",
+   "title": "Experienced Cabin Crew Member",
+   "base": "Larnaca (LCA), Cyprus",
+   "applyUrl": "https://recruit.exelsyslive.com/jobs/aaa9",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "Reference CY12117.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [],
+   "requirements": [
+    "Customer service experience",
+    "Fluent Greek and English",
+    "Shift work, including weekends"
+   ],
+   "category": "ground",
+   "company": "Cyprus Airways",
+   "logoCode": "CY",
+   "title": "Airport Ticketing Agent",
+   "base": "Larnaca (LCA), Cyprus",
+   "applyUrl": "https://recruit.exelsyslive.com/jobs/aaa9",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "Selection: psychometric test, interview, simulator check and pre-employment medical. Immediate joiners preferred.",
+   "region": "Asia-Pacific",
+   "license": "DGCA",
+   "aircraft": [
+    "A320"
+   ],
+   "requirements": [
+    "Valid CPL/ATPL with current IR and PPC, FRTOL and RTR",
+    "A320 P2 endorsement with 500+ hours on type after line release",
+    "Class I medical, ICAO English Level 4+",
+    "Indian national or OCI holder, maximum age 40",
+    "Accident and incident free record"
+   ],
+   "category": "pilot",
+   "company": "Air India Express",
+   "logoCode": "IX",
+   "title": "A320 Type Rated First Officer / Senior First Officer",
+   "base": "Gurugram, India – base as per company needs",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://careers.airindia.com/job/Gurugram-A320-Type-Rated-Co-Pilots-(First-Officer-Senior-First-Officer)-Guru/52901044/"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Contract (commuting)",
+   "extraInfo": "ACMI flying with commuting contracts and accommodation at the base. ETOPS experience is an advantage.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "A320"
+   ],
+   "requirements": [
+    "EASA ATPL(A) or CPL(A), ME/IR with PBN",
+    "Current A320 type rating with 500+ block hours on type",
+    "EASA Class 1 medical, ICAO English Level 4+",
+    "Clean criminal record, available for worldwide operations"
+   ],
+   "category": "pilot",
+   "company": "SmartLynx Airlines",
+   "logoCode": "6Y",
+   "title": "A320 First Officer (EASA, type rated)",
+   "base": "Riga (RIX), Latvia – worldwide operations",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://careers.smartlynx.aero/jobs/4724470-easa-a320-first-officer"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "A320"
+   ],
+   "requirements": [
+    "EASA or ICAO Part-FCL ATPL, Class 1 medical",
+    "Current A320 type rating",
+    "5,000 hours on CS-25 aircraft",
+    "EASA: 1,000 PIC hours on A320 or 1,500 PIC on CS-25",
+    "English Level 5 or higher"
+   ],
+   "category": "pilot",
+   "company": "KM Malta Airlines",
+   "logoCode": "KM",
+   "title": "A320 Direct Entry Captain (Type Rated)",
+   "base": "Malta (MLA)",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://kmmaltairlines.com/en/careers/A320-Direct-Entry-Captain-Type-Rated"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "A320"
+   ],
+   "requirements": [
+    "EASA or ICAO Part-FCL ATPL, Class 1 medical",
+    "5,000 hours on CS-25 aircraft",
+    "1,500 hours as PIC",
+    "English Level 5 or higher"
+   ],
+   "category": "pilot",
+   "company": "KM Malta Airlines",
+   "logoCode": "KM",
+   "title": "A320 Direct Entry Captain (Non Type Rated)",
+   "base": "Malta (MLA)",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "non-rated"
+   ],
+   "applyUrl": "https://kmmaltairlines.com/en/careers/A320-Direct-Entry-Captain-Non-Type-Rated"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "31 Dec 2026",
+   "contract": "Full-time, indefinite",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [],
+   "requirements": [
+    "Minimum age 18",
+    "Five O levels (grade 1–5 / A–C) or MQF equivalent",
+    "Fluent spoken and written English",
+    "Able to swim, minimum arm reach 207 cm"
+   ],
+   "category": "cabin",
+   "company": "KM Malta Airlines",
+   "logoCode": "KM",
+   "title": "Cabin Crew (Full-time)",
+   "base": "Malta (MLA)",
+   "applyUrl": "https://kmmaltairlines.com/en/careers/Cabin-Crew",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [],
+   "requirements": [
+    "Senior airline operations control experience",
+    "Leadership of OCC teams",
+    "Strong knowledge of EASA operations"
+   ],
+   "category": "occ",
+   "company": "KM Malta Airlines",
+   "logoCode": "KM",
+   "title": "Director Operations Control",
+   "base": "Malta (MLA)",
+   "applyUrl": "https://kmmaltairlines.com/en/careers/Director-Operations-control",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "New C680A fleet entering service with LUMINAIR, a German business jet charter operator.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "Citation"
+   ],
+   "requirements": [
+    "CPL(A) with ATPL theory (frozen ATPL) and UPRT",
+    "EASA Class 1 medical",
+    "1,000 hours total, 500 on high-performance aircraft (>5.7 t)",
+    "German security clearance (ZÜP)"
+   ],
+   "category": "pilot",
+   "company": "LUMINAIR",
+   "logoCode": "LU",
+   "title": "First Officer – Citation Latitude C680A",
+   "base": "Hamburg (HAM), Germany – remote/home based",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated",
+    "non-rated"
+   ],
+   "applyUrl": "https://luminair.jobs.personio.com/job/2544380"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "Citation"
+   ],
+   "requirements": [
+    "C680A type rating, EASA ATPL(A)",
+    "EASA Class 1 medical",
+    "2,500 hours total, 1,000 PIC on high-performance CS-25 aircraft",
+    "German security clearance (ZÜP)"
+   ],
+   "category": "pilot",
+   "company": "LUMINAIR",
+   "logoCode": "LU",
+   "title": "Captain – Citation Latitude C680A",
+   "base": "Hamburg (HAM), Germany – remote/home based",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://luminair.jobs.personio.com/job/2544372"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "Citation"
+   ],
+   "requirements": [
+    "C560XL/XLS type rating",
+    "CPL(A) with ATPL theory (frozen ATPL)",
+    "1,000 hours total, 500 multi-crew",
+    "EASA Class 1 medical, German security clearance (ZÜP)"
+   ],
+   "category": "pilot",
+   "company": "LUMINAIR",
+   "logoCode": "LU",
+   "title": "First Officer – Citation XLS (C560XL)",
+   "base": "Germany – remote/home based",
+   "rank": [
+    "first-officer"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://luminair.jobs.personio.com/job/1644863"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "Citation"
+   ],
+   "requirements": [
+    "C560XL/XLS type rating, EASA ATPL(A)",
+    "EASA Class 1 medical",
+    "2,500 hours total, 500 on high-performance aircraft",
+    "German security clearance (ZÜP)"
+   ],
+   "category": "pilot",
+   "company": "LUMINAIR",
+   "logoCode": "LU",
+   "title": "Captain – Citation XLS (C560XL)",
+   "base": "Hamburg (HAM), Germany – remote/home based",
+   "rank": [
+    "captain"
+   ],
+   "typeRating": [
+    "rated"
+   ],
+   "applyUrl": "https://luminair.jobs.personio.com/job/1644835"
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "GlobeAir operates Europe's largest Citation Mustang private jet fleet.",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [],
+   "requirements": [
+    "Experience with dispatch software (e.g. PPS, Jeppesen)",
+    "Very good English, more languages a plus",
+    "Shift work including weekends",
+    "Right to live and work in Austria"
+   ],
+   "category": "occ",
+   "company": "GlobeAir",
+   "logoCode": "GA",
+   "title": "Flight Dispatcher / Flight Operations Officer",
+   "base": "Linz (LNZ), Austria",
+   "applyUrl": "https://globeair.jobs.personio.com/job/2798434",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
+   "salary": "",
+   "posted": "29 Dec 2026",
+   "closes": "",
+   "contract": "Full-time",
+   "extraInfo": "",
+   "region": "Europe",
+   "license": "EASA",
+   "aircraft": [
+    "Citation"
+   ],
+   "requirements": [
+    "EASA Part-66 B1 licence",
+    "Basic knowledge of engineering software",
+    "English B2 / ICAO Level 5",
+    "Right to live and work in Austria"
+   ],
+   "category": "mechanic",
+   "company": "GlobeAir",
+   "logoCode": "GA",
+   "title": "Certifying Staff Aircraft Engineer B1",
+   "base": "Linz (LNZ), Austria",
+   "applyUrl": "https://globeair.jobs.personio.com/job/2729465",
+   "rank": [],
+   "typeRating": []
+  },
+  {
+   "featured": false,
    "category": "pilot",
    "salary": "",
    "posted": "28 Dec 2026",
@@ -2314,50 +2837,6 @@
    ],
    "extraInfo": "Line maintenance, troubleshooting and inspections; mentoring junior technicians.",
    "applyUrl": "https://jobs.lever.co/tsmg/ca9458d6-d50e-4bc7-ad1d-29c04158eceb"
-  },
-  {
-   "featured": false,
-   "category": "mechanic",
-   "company": "Jet Aviation",
-   "logoCode": "JA",
-   "title": "B1 Licensed Aircraft Maintenance Engineer",
-   "base": "Singapore (SIN), Singapore",
-   "region": "Asia-Pacific",
-   "aircraft": [],
-   "license": "EASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "28 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "B1 licence (Part-66 / CAAS) with business jet types",
-    "Scheduled and unscheduled maintenance experience",
-    "Strong troubleshooting skills"
-   ],
-   "extraInfo": "Business jet MRO at Seletar, part of General Dynamics. Requisition 5521.",
-   "applyUrl": "https://gd.com/careers/b1-licensed-aircraft-maintenance-engineer-singapore-other-sg-5521-jet-opportunity"
-  },
-  {
-   "featured": false,
-   "category": "mechanic",
-   "company": "Jet Aviation",
-   "logoCode": "JA",
-   "title": "B1 Licensed Aircraft Maintenance Engineer (LAME)",
-   "base": "Cairns (CNS), Australia",
-   "region": "Asia-Pacific",
-   "aircraft": [],
-   "license": "CASA",
-   "contract": "Full-time",
-   "salary": "",
-   "posted": "28 Dec 2026",
-   "closes": "",
-   "requirements": [
-    "CASA B1 licence",
-    "Hangar maintenance and certification experience",
-    "Work to CASA regulations"
-   ],
-   "extraInfo": "Hangar projects in Cairns, Queensland. Job ID 5768.",
-   "applyUrl": "https://gd.com/careers/b1-licensed-aircraft-maintenance-engineer-cairns-queensland-au-5768-jet-opportunity"
   },
   {
    "featured": false,
