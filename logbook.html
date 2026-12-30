@@ -67,6 +67,22 @@
         .pb td.l{text-align:left}
         .pb tr.t td{font-weight:800;background:#f1f5f9}
         .pb .foot{display:flex;justify-content:space-between;font-size:8.5px;margin-top:8px}
+        /* Modern two-page print layout (left: times, right: instrument, training, remarks) */
+        #printbook .ffp{font-family:Inter,system-ui,sans-serif;color:#1e293b}
+        #printbook .ffp table{width:100%;border-collapse:collapse;table-layout:fixed}
+        #printbook .ffp th{background:none;border:0;white-space:normal;font-size:7.5px;font-weight:500;color:#64748b;padding:2px 2px 4px;text-align:center;vertical-align:bottom;line-height:1.15;border:0}
+        #printbook .ffp th.grp{font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:#64748b;border-bottom:1px solid #cbd5e1;padding-bottom:2px}
+        #printbook .ffp td{font-size:8.5px;padding:0 4px;height:11.5mm;border-left:1px solid #e2e8f0;border-top:1px solid #e2e8f0;text-align:right;vertical-align:middle;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-right:0;border-bottom:0;font-variant-numeric:tabular-nums}
+        #printbook .ffp td:first-child{border-left:0}
+        #printbook .ffp td.l{text-align:left;white-space:normal;line-height:1.25}
+        #printbook .ffp tbody tr:nth-child(odd):not(.t) td{background:#f3f5f9}
+        #printbook .ffp tr.t td{height:auto;padding:2px 4px;font-size:8px;font-weight:600;color:#334155;background:#f8fafc;border-top:1px solid #94a3b8}
+        #printbook .ffp tr.t td.lab{text-align:left;font-weight:700;text-transform:uppercase;font-size:7.5px;color:#475569}
+        #printbook .ffp tr.t td.blank{background:transparent;border:0}
+        #printbook .ffp .ffoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:8px;color:#94a3b8}
+        #printbook .ffp .ffoot b{color:#0f294a;font-size:10px}
+        #printbook .ffp .ffoot img{width:22px;height:22px;border-radius:5px;margin-right:6px}
+        #printbook .ffp .rem{font-size:13px;color:#475569;text-align:center;font-weight:400;vertical-align:bottom;padding-bottom:6px}
         @page{size:A4 landscape;margin:9mm}
         @media print{
             body{background:#fff!important}
@@ -122,6 +138,7 @@
                         <select id="fmt" class="bg-transparent font-bold text-navy-900 py-2.5 pr-1 focus:outline-none" onchange="saveFmt(); render()">
                             <option value="easa">EASA</option>
                             <option value="faa">FAA</option>
+                            <option value="ff">Modern (2-page)</option>
                         </select>
                     </label>
                     <button onclick="exportCsv()" class="bg-white border border-slate-200 hover:bg-slate-100 text-navy-900 text-sm font-semibold px-4 py-2.5 rounded-xl">Download (Excel)</button>
@@ -647,14 +664,14 @@
         }
 
         // ---------- Export: EASA or FAA logbook format ----------
-        try { const f0 = localStorage.getItem('lb_fmt'); if (f0 === 'faa' || f0 === 'easa') $('fmt').value = f0; } catch (e) {}
+        try { const f0 = localStorage.getItem('lb_fmt'); if (f0 === 'faa' || f0 === 'easa' || f0 === 'ff') $('fmt').value = f0; } catch (e) {}
         function saveFmt() { try { localStorage.setItem('lb_fmt', $('fmt').value); } catch (e) {} }
         const dec = m => m ? (m / 60).toFixed(1) : '';          // FAA style: decimal hours
         const hmb = m => m ? hm(m) : '';                        // EASA style: hours:minutes
         const sp = f => !f.multi_pilot;
         // Each column: group heading, column heading, value, and how to total it ('t' = time, 'n' = number)
         function columns(kind) {
-            if (kind === 'faa') {
+            if (kind === 'faa' || kind === 'ff') {
                 const d = iso => { const [y, m, dd] = iso.split('-'); return `${m}/${dd}/${y.slice(2)}`; };
                 return { title: 'Pilot Logbook (FAA, 14 CFR 61.51)', time: dec, cols: [
                     ['', 'Date', f => d(f.flight_date), null, 7],
@@ -725,6 +742,7 @@
         }
         // Printable logbook pages, like a paper logbook: 18 lines a page, with page totals carried forward
         function buildPrint() {
+            if ($('fmt').value === 'ff') return buildPrintModern();
             const list = filtered().slice().reverse();
             const L = columns($('fmt').value), per = 18, cols = L.cols;
             const groups = []; cols.forEach(c => { const g = groups[groups.length - 1]; if (g && g.name === c[0] && c[0] && !/^\d+$/.test(c[0])) g.n++; else groups.push({ name: c[0], n: 1, single: !c[0] || /^\d+$/.test(c[0]), col: c }); });
@@ -749,6 +767,67 @@
                 return `<div class="pb-page"><h1>${esc(L.title)} · ${esc(who)}</h1><table>${colgroup}${thead}<tbody>${rows}
                     ${sumRow('Total this page', pg)}${sumRow('From previous pages', before)}${sumRow('Total time', upto)}</tbody></table>
                     <div class="foot"><span>I certify that the entries in this log are true.  Signature: ____________________</span><span>Page ${k + 1} of ${pages.length} · aviationcrewjobs.com</span></div></div>`;
+            }).join('');
+        }
+        // Modern two-page layout: each logbook page is printed as a left sheet (flight times) and a right sheet (instrument, training, remarks)
+        function buildPrintModern() {
+            const list = filtered().slice().reverse(), per = 12, T = dec;
+            const d = iso => { const [y, m, dd] = iso.split('-'); return `${m}/${dd}/${y.slice(2)}`; };
+            const t = v => v ? T(v) : '';
+            const pic = f => f.role === 'pic' || f.role === 'instructor' ? f.total_min : 0;
+            const L = [
+                ['', 'Date', f => d(f.flight_date), null, 6.5, 'l'],
+                ['', 'Aircraft', f => isSim(f) ? (f.fstd_type || 'FSTD') : [f.ac_reg, f.ac_type ? '(' + f.ac_type + ')' : ''].filter(Boolean).join(' '), null, 11, 'l'],
+                ['', 'Route', f => isSim(f) ? '' : [f.dep, f.arr].filter(Boolean).join(' - '), null, 19, 'l'],
+                ['', 'Total Time', f => isSim(f) ? 0 : f.total_min, 't', 5.5],
+                ['Type of piloting time', 'PIC', pic, 't', 5],
+                ['Type of piloting time', 'SIC', f => f.role === 'copilot' ? f.total_min : 0, 't', 5],
+                ['Type of piloting time', 'Solo', () => 0, 't', 5],
+                ['Type of piloting time', 'Night', f => f.night_min, 't', 5],
+                ['Type of piloting time', 'Night XC', () => 0, 't', 5],
+                ['Type of piloting time', 'Total XC', () => 0, 't', 5],
+                ['Category / class', 'ASEL', f => !isSim(f) && !f.multi_engine ? f.total_min : 0, 't', 5],
+                ['Category / class', 'AMEL', f => !isSim(f) && f.multi_engine ? f.total_min : 0, 't', 5],
+                ['Category / class', '', () => 0, 't', 5],
+                ['Category / class', '', () => 0, 't', 5],
+                ['Landings', 'Full Stop D', f => f.landings_day || 0, 'n', 5],
+                ['Landings', 'Full Stop N', f => f.landings_night || 0, 'n', 5],
+                ['Landings', 'All', f => (f.landings_day || 0) + (f.landings_night || 0), 'n', 5]
+            ];
+            const R = [
+                ['Instrument', 'Actual', f => f.ifr_min, 't', 4.2],
+                ['Instrument', 'Sim', () => 0, 't', 4.2],
+                ['Instrument', 'Holds', () => 0, 'n', 4.2],
+                ['Instrument', 'Aprch', () => 0, 'n', 4.2],
+                ['Training', 'Ground', () => 0, 't', 4.2],
+                ['Training', 'Ground Gvn', () => 0, 't', 4.2],
+                ['Training', 'Dual Gvn', f => f.role === 'instructor' ? f.total_min : 0, 't', 4.2],
+                ['Training', 'Dual Rcvd', f => f.role === 'dual' ? f.total_min : 0, 't', 4.2],
+                ['Training', 'Sim Flight', f => f.fstd_min || 0, 't', 4.2],
+                ['', 'Additional Comments and Remarks', f => [f.pic_name && f.role !== 'pic' && f.role !== 'instructor' ? 'PIC: ' + f.pic_name : '', f.remarks].filter(Boolean).join(' · '), null, 40, 'l']
+            ];
+            const val = (c, f) => { const v = c[2](f); return c[3] === 't' ? t(v) : c[3] === 'n' ? (v || '') : (v || ''); };
+            const sum = (c, arr) => { const v = arr.reduce((a, f) => a + (+c[2](f) || 0), 0); return c[3] === 't' ? (v ? T(v) : '') : (v || ''); };
+            const head = cols => {
+                const groups = []; cols.forEach(c => { const g = groups[groups.length - 1]; if (g && c[0] && g.name === c[0]) g.n++; else groups.push({ name: c[0], n: 1, c }); });
+                return '<colgroup>' + cols.map(c => `<col style="width:${c[4]}%">`).join('') + '</colgroup><thead><tr>' +
+                    groups.map(g => g.name ? `<th class="grp" colspan="${g.n}">${esc(g.name)}</th>` : `<th rowspan="2" class="${g.c[1].startsWith('Additional') ? 'rem' : ''}">${esc(g.c[1]).replace(' ', g.c[1] === 'Total Time' ? '<br>' : ' ')}</th>`).join('') +
+                    '</tr><tr>' + cols.filter(c => c[0]).map(c => `<th>${esc(c[1]).replace(' ', '<br>')}</th>`).join('') + '</tr></thead>';
+            };
+            const sheet = (cols, pg, upto, left, k, n) => {
+                const lead = left ? 3 : 0;   // date, aircraft, route sit under the totals labels on the left sheet
+                const rows = pg.map(f => '<tr>' + cols.map(c => `<td class="${c[5] || ''}">${esc(String(val(c, f)))}</td>`).join('') + '</tr>').join('');
+                const tot = (lab, arr) => '<tr class="t">' + (left ? `<td class="blank" colspan="2"></td><td class="lab">${lab}</td>` : '') +
+                    cols.slice(lead).map(c => c[3] ? `<td>${sum(c, arr)}</td>` : `<td class="blank"></td>`).join('') + '</tr>';
+                return `<div class="pb-page ffp"><table>${head(cols)}<tbody>${rows}${tot('Totals this page', pg)}${tot('Totals to date', upto)}</tbody></table>
+                    ${left ? `<div class="ffoot"><span style="display:flex;align-items:center"><img src="/icon-192.png" alt=""><span><b>Aviation Crew Jobs</b><br>Exported from Aviation Crew Jobs Logbook${me ? ' · ' + esc(me.email) : ''}</span></span><span style="font-size:10px;color:#334155">${k + 1}</span></div>`
+                        : `<div class="ffoot"><span>I certify that the entries in this log are true.  Signature: ____________________</span><span>aviationcrewjobs.com</span></div>`}</div>`;
+            };
+            const pages = [];
+            for (let i = 0; i < Math.max(list.length, 1); i += per) pages.push(list.slice(i, i + per));
+            $('printbook').innerHTML = pages.map((pg, k) => {
+                const upto = list.slice(0, k * per + pg.length);
+                return sheet(L, pg, upto, true, k, pages.length) + sheet(R, pg, upto, false, k, pages.length);
             }).join('');
         }
         function printBook() {
@@ -883,7 +962,7 @@
                 if (+m[1] > 12) dayFirst++; if (+m[2] > 12) monthFirst++;
             }
             if (dayFirst !== monthFirst) return dayFirst > monthFirst;
-            return $('fmt').value !== 'faa';
+            return !['faa', 'ff'].includes($('fmt').value);
         }
         function toDate(v, dmy) {
             if (v instanceof Date && !isNaN(v)) return new Date(v.getTime() - v.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
