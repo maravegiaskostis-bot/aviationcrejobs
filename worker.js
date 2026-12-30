@@ -32,6 +32,18 @@ const CATEGORY_PAGES = {
     intro: 'Trainee air traffic controller programmes and ATC jobs worldwide. Most need no aviation experience – training is paid.' },
   'helicopter-pilot-jobs': { cats: ['pilot'], ac: ['H125','H135','H145','H160','AW109','AW139','AW169','AW189','S76','S92','S61','Bell','Robinson','Helicopter'], h1: 'Helicopter Pilot Jobs', title: 'Helicopter Pilot Jobs – HEMS, Offshore, SAR & Utility',
     intro: 'Helicopter pilot jobs: HEMS air ambulance, offshore, search and rescue, firefighting and instructor roles on the H135, H145, AW139, AW169, S-92 and more.' },
+  'aviation-jobs-greece': { cats: ['pilot','cabin','mechanic','occ','ground','atc','administrative','other'], where: 'Greece|Athens|Thessaloniki|Mykonos|Skiathos|Kavala|Heraklion|Rhodes|Corfu|Chania', h1: 'Aviation Jobs in Greece', title: 'Aviation Jobs in Greece – Cabin Crew, Pilot & Airport Jobs',
+    intro: 'Aviation jobs in Greece: cabin crew, pilot, engineer, operations and airport ground handling jobs in Athens, Mykonos, Skiathos, Kavala and the Greek islands, at airlines such as Aegean, SKY express and Marathon and handling companies such as Goldair.',
+    faq: [['How do I become cabin crew in Greece?', 'Aegean Airlines and SKY express recruit cabin crew in Athens. Some, like SKY express, hire candidates without an EASA cabin crew attestation and train them. You usually need to be at least 18, speak Greek and English, and be able to work in the EU.'],
+      ['Do I need to speak Greek?', 'For cabin crew and airport jobs in Greece, Greek and English are usually both required. Some pilot and business jet roles only ask for English.'],
+      ['Are there seasonal airport jobs in Greece?', 'Yes. Ground handling companies hire ramp agents, check-in agents, aircraft loaders and GSE operators every summer for the islands, for example Mykonos, Skiathos and Kavala. Many of these jobs include training.'],
+      ['How do I apply?', 'Click the job and apply directly on the airline\'s or company\'s own website. Applying is always free.']] },
+  'cabin-crew-jobs-middle-east': { cats: ['cabin'], where: 'Middle East|UAE|Dubai|Abu Dhabi|Sharjah|Doha|Qatar|Saudi|Riyadh|Jeddah|Dammam|Bahrain|Kuwait|Oman|Muscat', h1: 'Cabin Crew Jobs in the Middle East', title: 'Cabin Crew Jobs in Dubai & the Middle East – Emirates, Qatar, Etihad',
+    intro: 'Cabin crew jobs and open days for airlines based in Dubai, Abu Dhabi, Doha, Sharjah and Riyadh, including Emirates, Etihad, flydubai, Air Arabia, Riyadh Air and Qatar.',
+    faq: [['Do I need experience to become cabin crew in Dubai?', 'Usually not. Emirates, flydubai, Etihad and Air Arabia train new cabin crew themselves. Customer service experience, for example in hotels or restaurants, helps.'],
+      ['What are the usual requirements?', 'Typically a minimum age of 21, fluent English, a minimum arm reach (often 210–212 cm on tiptoes), no visible tattoos in uniform, and being able to live in the UAE, Qatar or Saudi Arabia.'],
+      ['Is accommodation included?', 'Most Gulf airlines provide free shared accommodation or a housing allowance, plus transport to the airport. Salaries in the UAE and Qatar are usually tax-free.'],
+      ['What is a cabin crew open day?', 'An open day is a recruitment event in a city outside the Gulf. You bring your CV and photos, and the airline runs group tasks and interviews the same day. Many airlines now ask you to apply online first.']] },
   'business-jet-jobs': { cats: ['pilot','cabin'], ac: ['Global','Challenger','Gulfstream','Falcon','Citation','Phenom','Praetor','PC24','HondaJet','Learjet','ACJ','BizJet'], h1: 'Business Jet Jobs', title: 'Business Jet Pilot & Cabin Host Jobs',
     intro: 'Business aviation jobs: corporate and charter pilots on the Global, Challenger, Gulfstream, Falcon, Citation and Phenom, plus VIP cabin hosts.' }
 };
@@ -360,11 +372,12 @@ async function jobPage(request, env, slug) {
     ${promo()}
     ${related.length ? `<h2>Similar jobs</h2>${list(related)}` : ''}
     <p><a class="btn ghost" href="/">← Back to all ${jobs.length} jobs</a></p>`;
-  return html(page(title, body, { desc, canonical: `${SITE}/jobs/${j.slug}`, jsonld: jobPosting(j, desc) }));
+  return html(page(title, body, { desc, img: ogImg(j), canonical: `${SITE}/jobs/${j.slug}`, jsonld: jobPosting(j, desc) }));
 }
 
 async function categoryPage(request, env, key, cat) {
-  const jobs = (await loadJobs(request, env)).filter(j => cat.cats.includes(j.category) && (!cat.ac || (j.aircraft || []).some(a => cat.ac.includes(a))));
+  const where = cat.where ? new RegExp(cat.where, 'i') : null;
+  const jobs = (await loadJobs(request, env)).filter(j => cat.cats.includes(j.category || 'other') && (!cat.ac || (j.aircraft || []).some(a => cat.ac.includes(a))) && (!where || where.test((j.base || '') + ' ' + (j.region || ''))));
   const byCompany = [...new Set(jobs.map(j => j.company))].slice(0, 20).join(', ');
   const body = `<nav class="crumbs"><a href="/">All jobs</a></nav>
     <h1>${esc(cat.h1)} <span class="count">${jobs.length}</span></h1>
@@ -375,7 +388,7 @@ async function categoryPage(request, env, key, cat) {
     ${cat.guide ? `<p>📚 Read our guide: <a href="/guides/${cat.guide[0]}">${esc(cat.guide[1])}</a></p>` : ''}
     ${cat.faq ? `<h2>Frequently asked questions</h2>${cat.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}`;
   const jsonld = cat.faq ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cat.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c') : null;
-  return html(page(cat.title, body, { desc: cat.intro, canonical: `${SITE}/${key}`, jsonld }));
+  return html(page(cat.title, body, { desc: cat.intro, img: key.startsWith('helicopter') ? 'helicopter' : key.startsWith('business') ? 'bizjet' : (cat.cats.length === 1 ? (OG_CAT[cat.cats[0]] || 'jobs') : 'jobs'), canonical: `${SITE}/${key}`, jsonld }));
 }
 
 async function jobsIndex(request, env) {
@@ -473,13 +486,23 @@ function list(jobs) {
     <span>${esc(j.company)}${j.base ? ' · ' + esc(j.base) : ''}</span></a></li>`).join('')}</ul>`;
 }
 
+const OG_CAT = { pilot: 'pilot', cabin: 'cabin', mechanic: 'mechanic', occ: 'occ', ground: 'ground', atc: 'atc' };
+const HELI = ['H125','H135','H145','H160','AW109','AW139','AW169','AW189','S76','S92','S61','Bell','Robinson','Helicopter'];
+const BIZ = ['Global','Challenger','Gulfstream','Falcon','Citation','Phenom','Praetor','PC24','HondaJet','Learjet','ACJ','BizJet'];
+function ogImg(j) {
+  const ac = j.aircraft || [];
+  if (j.category === 'pilot' && ac.some(a => HELI.includes(a))) return 'helicopter';
+  if ((j.category === 'pilot' || j.category === 'cabin') && ac.length && ac.every(a => BIZ.includes(a))) return 'bizjet';
+  return OG_CAT[j.category] || 'jobs';
+}
+
 function page(title, body, o = {}) {
   const t = esc(title) + ' | Aviation Crew Jobs';
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t}</title>${o.desc ? `<meta name="description" content="${esc(o.desc.slice(0, 160))}">` : ''}
 ${o.canonical ? `<link rel="canonical" href="${o.canonical}"><meta property="og:url" content="${o.canonical}">` : ''}
 ${o.robots ? `<meta name="robots" content="${o.robots}">` : ''}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Aviation Crew Jobs"><meta property="og:title" content="${esc(title)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aviation Crew Jobs"><meta property="og:title" content="${esc(title)}"><meta property="og:image" content="${SITE}/og-${o.img || 'jobs'}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
 ${o.desc ? `<meta property="og:description" content="${esc(o.desc.slice(0, 200))}">` : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${o.jsonld ? `<script type="application/ld+json">${o.jsonld}</script>` : ''}
@@ -506,7 +529,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:24px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="/"><img src="/favicon.svg" alt="">Aviation Crew Jobs</a><nav class="nav"><a href="/">Jobs</a><a href="/training.html">Training</a><a href="/logbook.html">Logbook</a></nav></div></header>
 <main>${body}</main>
-<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/flight-attendant-jobs">Flight attendant jobs</a> · <a href="/air-traffic-controller-jobs">Air traffic controller jobs</a> · <a href="/helicopter-pilot-jobs">Helicopter jobs</a> · <a href="/business-jet-jobs">Business jet jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="https://www.linkedin.com/company/aviation-crew-jobs/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline;vertical-align:-2px"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
+<footer>Aviation Crew Jobs · <a href="/pilot-jobs">Pilot jobs</a> · <a href="/cabin-crew-jobs">Cabin crew jobs</a> · <a href="/aircraft-engineer-jobs">Engineer jobs</a> · <a href="/airline-operations-jobs">Operations jobs</a> · <a href="/ground-handling-jobs">Ground handling jobs</a> · <a href="/flight-attendant-jobs">Flight attendant jobs</a> · <a href="/air-traffic-controller-jobs">Air traffic controller jobs</a> · <a href="/helicopter-pilot-jobs">Helicopter jobs</a> · <a href="/aviation-jobs-greece">Jobs in Greece</a> · <a href="/cabin-crew-jobs-middle-east">Cabin crew Middle East</a> · <a href="/business-jet-jobs">Business jet jobs</a> · <a href="/guides/">Career guides</a> · <a href="/privacy.html">Privacy</a> · <a href="https://www.linkedin.com/company/aviation-crew-jobs/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline;vertical-align:-2px"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a> · <a href="mailto:info@aviationcrewjobs.com">info@aviationcrewjobs.com</a></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24543fe7fa394bf89953540a20150945"}'></script><!-- End Cloudflare Web Analytics --></body></html>`;
 }
 
